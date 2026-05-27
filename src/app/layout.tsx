@@ -1,34 +1,18 @@
 'use client';
-
-import { Playfair_Display, Inter } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-});
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const serif = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' });
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <head>
         <title>Javea Home | Luxury Modular Homes</title>
-        <meta name="description" content="Precision-engineered luxury modular homes by Javea Home. Redefining modern living with sustainable, premium craftsmanship." />
+        <meta name="description" content="Precision-engineered luxury modular homes by Yusuf. Delivered in weeks, not years." />
       </head>
-      <body className={`${playfair.variable} ${inter.variable} font-sans bg-midnight text-white antialiased`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,104 +1,48 @@
 'use client';
-
 import Link from 'next/link';
-import { Send, ExternalLink, ArrowRight } from 'lucide-react';
-
-const footerLinks = {
-  Models: [
-    { name: 'Aurora', href: '/models/luxury/aurora' },
-    { name: 'Zenith', href: '/models/luxury/zenith' },
-    { name: 'Nomad', href: '/models/compact/nomad' },
-    { name: 'Horizon', href: '/models/family/horizon' },
-    { name: 'All Models', href: '/models' },
-  ],
-  Company: [
-    { name: 'About Us', href: '/about' },
-    { name: 'Our Founder', href: '/founder' },
-    { name: 'Sustainability', href: '/sustainability' },
-    { name: 'Careers', href: '#' },
-  ],
-  Resources: [
-    { name: 'Blog', href: '/blog' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'FAQ', href: '/faq' },
-    { name: 'Process', href: '/process' },
-  ],
-  Support: [
-    { name: 'Contact', href: '/contact' },
-    { name: 'Consultation', href: '/consultation' },
-    { name: 'Client Portal', href: '/client/dashboard' },
-    { name: 'Privacy Policy', href: '#' },
-  ],
-};
+import { ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-midnight-light border-t border-surface-border/30">
-      {/* Newsletter */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 border-b border-surface-border/30">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <h3 className="text-2xl font-serif text-white mb-2">Stay Inspired</h3>
-            <p className="text-white/60">Get updates on new models and design innovations.</p>
+    <footer className="border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="flex flex-col lg:flex-row gap-16 mb-16">
+          <div className="lg:w-1/3">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C9A96E] to-[#8B6D3F] flex items-center justify-center">
+                <span className="text-white font-bold">J</span>
+              </div>
+              <span className="text-white font-semibold tracking-wider text-sm uppercase">Javea Home</span>
+            </div>
+            <p className="text-white/40 text-sm leading-relaxed mb-6">Redefining modern living through precision-engineered modular homes. Where luxury meets sustainability.</p>
+            <div className="space-y-3 text-sm">
+              <a href="tel:+919876543210" className="flex items-center gap-3 text-white/50 hover:text-white"><Phone className="w-4 h-4 text-[#C9A96E]" />+91 98765 43210</a>
+              <a href="mailto:hello@javeahome.com" className="flex items-center gap-3 text-white/50 hover:text-white"><Mail className="w-4 h-4 text-[#C9A96E]" />hello@javeahome.com</a>
+              <div className="flex items-start gap-3 text-white/50"><MapPin className="w-4 h-4 text-[#C9A96E] mt-0.5" /><span>Innovation District, Bangalore 560001</span></div>
+            </div>
           </div>
-          <div className="flex gap-3 w-full md:w-auto">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="flex-1 md:w-80 px-5 py-3 bg-surface border border-surface-border rounded-full text-white placeholder:text-white/40 focus:outline-none focus:border-gold/50 transition-colors"
-            />
-            <button className="px-6 py-3 bg-gold text-midnight rounded-full font-medium hover:bg-gold-light transition-colors flex items-center gap-2">
-              <Send className="w-4 h-4" />
-              <span className="hidden sm:inline">Subscribe</span>
-            </button>
+          <div className="lg:w-2/3 grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { title: 'Models', links: ['Luxury Villas', 'Smart Homes', 'Tiny Homes', 'Resort Cabins', 'Office Pods', 'Farm Houses'] },
+              { title: 'Company', links: ['About Us', 'Founder', 'Process', 'Sustainability', 'Careers', 'Press'] },
+              { title: 'Resources', links: ['Blog', 'Gallery', 'FAQ', 'Brochure', 'Investors', 'Franchise'] },
+              { title: 'Portals', links: ['Admin Panel', 'Sales CRM', 'Client Portal', 'Vendor Portal', 'Factory Mgmt', 'Finance'] },
+            ].map(col => (
+              <div key={col.title}>
+                <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-4">{col.title}</h4>
+                <ul className="space-y-2.5">
+                  {col.links.map(l => <li key={l}><span className="text-white/40 hover:text-[#C9A96E] text-sm cursor-pointer transition-colors">{l}</span></li>)}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-
-      {/* Links */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-16">
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h4 className="text-sm font-medium text-gold uppercase tracking-wider mb-6">{category}</h4>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-white/60 hover:text-white transition-colors duration-300"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 border-t border-surface-border/30">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-md bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
-              <span className="text-midnight font-serif font-bold text-sm">J</span>
-            </div>
-            <p className="text-sm text-white/50">
-              &copy; {new Date().getFullYear()} Javea Home. Founded by Yusuf. All rights reserved.
-            </p>
-          </div>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-white/50 hover:text-gold transition-colors flex items-center gap-1 text-sm">
-              <ExternalLink className="w-3.5 h-3.5" /> Portfolio
-            </a>
-            <a href="#" className="text-white/50 hover:text-gold transition-colors flex items-center gap-1 text-sm">
-              <ExternalLink className="w-3.5 h-3.5" /> Social
-            </a>
-            <a href="#" className="text-white/50 hover:text-gold transition-colors flex items-center gap-1 text-sm">
-              <ExternalLink className="w-3.5 h-3.5" /> Media
-            </a>
+        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-white/30 text-sm">&copy; 2024 Javea Home. All rights reserved. Founded by Yusuf.</p>
+          <div className="flex gap-4">
+            {['IG', 'LI', 'YT', 'TW'].map(s => (
+              <div key={s} className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 text-xs font-bold cursor-pointer transition-all">{s}</div>
+            ))}
           </div>
         </div>
       </div>

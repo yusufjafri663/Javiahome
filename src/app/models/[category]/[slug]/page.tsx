@@ -1,203 +1,110 @@
 'use client';
-
+import { useState } from 'react';
 import { useParams } from 'next/navigation';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Bed, Bath, Maximize, Zap, Shield, Leaf, CheckCircle, ArrowRight, ArrowLeft } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowLeft, Bed, Bath, Maximize, Zap, CheckCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const modelsData: Record<string, {
-  name: string; tagline: string; category: string; area: string; beds: number; baths: number;
-  price: string; emi: string; description: string; features: string[];
-}> = {
-  aurora: {
-    name: 'Aurora', tagline: 'Luxury Redefined', category: 'Luxury', area: '2,400 sq ft', beds: 4, baths: 3,
-    price: '₹85,00,000', emi: '₹62,500/mo',
-    description: 'The Aurora represents the pinnacle of modular luxury. Expansive living spaces flow seamlessly into private retreats, all wrapped in premium finishes and smart home technology. Every detail is considered, from the Italian marble countertops to the automated climate control.',
-    features: ['Smart Home Integration', 'Italian Marble Flooring', 'Solar Panel Ready', 'EV Charging Point', 'Rainwater Harvesting', 'Home Theater Room', 'Walk-in Closets', 'Designer Kitchen'],
-  },
-  zenith: {
-    name: 'Zenith', tagline: 'Peak Living', category: 'Premium', area: '3,200 sq ft', beds: 5, baths: 4,
-    price: '₹1,20,00,000', emi: '₹88,000/mo',
-    description: 'The Zenith is our flagship residence, designed for those who accept nothing but the absolute best. With sprawling interiors, a private office suite, and resort-style amenities, this is not just a home — it is a lifestyle statement.',
-    features: ['Private Office Suite', 'Infinity Pool Ready', 'Smart Glass Windows', 'Biometric Security', 'Wine Cellar', 'Rooftop Garden', 'Guest Suite', 'Gym Space'],
-  },
-  nomad: {
-    name: 'Nomad', tagline: 'Compact Elegance', category: 'Compact', area: '800 sq ft', beds: 2, baths: 1,
-    price: '₹32,00,000', emi: '₹23,500/mo',
-    description: 'The Nomad proves that luxury has no size constraint. Perfect for young professionals or weekend retreats, this compact masterpiece maximizes every square foot with clever design and premium materials.',
-    features: ['Space-Saving Design', 'Murphy Bed System', 'Compact Kitchen', 'Solar Ready', 'Fast Assembly', 'Relocatable', 'Eco Materials', 'Minimalist Design'],
-  },
-  horizon: {
-    name: 'Horizon', tagline: 'Family First', category: 'Family', area: '1,800 sq ft', beds: 3, baths: 2,
-    price: '₹62,00,000', emi: '₹45,500/mo',
-    description: 'Designed with families at its heart, the Horizon balances open social spaces with private retreats for every family member. Safe, smart, and sustainably built for growing families.',
-    features: ['Child-Safe Design', 'Open Plan Living', 'Study Nook', 'Garden Access', 'Smart Storage', 'Energy Efficient', 'Modular Expansion', 'Safety Sensors'],
-  },
-  vertex: {
-    name: 'Vertex', tagline: 'Architectural Marvel', category: 'Premium', area: '2,800 sq ft', beds: 4, baths: 3,
-    price: '₹95,00,000', emi: '₹69,800/mo',
-    description: 'The Vertex is where architecture meets art. Bold geometric lines, double-height ceilings, and floor-to-ceiling glass create a living sculpture that is as functional as it is beautiful.',
-    features: ['Double-Height Ceiling', 'Floor-to-Ceiling Glass', 'Geometric Design', 'Heated Flooring', 'Automated Blinds', 'Sound System', 'Spa Bathroom', 'Chef Kitchen'],
-  },
-  terra: {
-    name: 'Terra', tagline: 'Earth Inspired', category: 'Eco', area: '1,200 sq ft', beds: 3, baths: 2,
-    price: '₹48,00,000', emi: '₹35,200/mo',
-    description: 'The Terra is our most sustainable model, built entirely from recycled and renewable materials. Living walls, passive cooling, and solar integration make this home as gentle on the earth as it is beautiful.',
-    features: ['100% Recycled Materials', 'Living Green Wall', 'Passive Cooling', 'Solar Powered', 'Composting System', 'Natural Ventilation', 'Bamboo Flooring', 'Net Zero Ready'],
-  },
-};
+const allModels = [
+  { slug: 'villa-moderna', category: 'villas', emoji: '🏡', name: 'Villa Moderna', tagline: 'Contemporary luxury redefined', area: '3200', beds: 4, baths: 4, price: 8500000, desc: 'The Villa Moderna is our flagship luxury model, combining open-plan living with modular precision. Soaring ceilings, floor-to-ceiling glass, and smart home integration create a living experience that rivals any bespoke build.', features: ['Smart Home Automation', 'Solar Panel Ready', 'Double-height Living Room', 'Italian Kitchen Fittings', 'Heated Flooring', 'EV Charging Point'] },
+  { slug: 'smart-compact', category: 'smart', emoji: '🏠', name: 'Smart Compact', tagline: 'Intelligent small living', area: '1200', beds: 2, baths: 2, price: 3800000, desc: 'The Smart Compact proves that intelligent design can deliver luxury in a smaller footprint. Every square foot is optimized with multi-functional furniture zones and full smart home integration.', features: ['Voice-Controlled Lighting', 'Space-Saving Furniture Zones', 'Smart Climate Control', 'Modular Storage Systems', 'Rainwater Harvesting', 'Energy Monitoring'] },
+  { slug: 'tiny-zen', category: 'tiny', emoji: '🛖', name: 'Tiny Zen', tagline: 'Minimalist perfection', area: '600', beds: 1, baths: 1, price: 2200000, desc: 'The Tiny Zen is for those who believe less is more. A beautifully crafted micro-home that maximizes light, air, and livability in a compact footprint.', features: ['Japanese-Inspired Design', 'Natural Ventilation', 'Bamboo Flooring', 'Composting Toilet Option', 'Off-Grid Capable', 'Loft Bedroom'] },
+  { slug: 'forest-cabin', category: 'cabins', emoji: '🌲', name: 'Forest Cabin', tagline: 'Wilderness retreat', area: '900', beds: 2, baths: 1, price: 3200000, desc: 'Designed for nature lovers, the Forest Cabin blends seamlessly into wooded settings with its natural timber cladding and panoramic windows.', features: ['Timber Frame Construction', 'Wraparound Deck', 'Wood Stove Ready', 'Panoramic Windows', 'Wildlife-Friendly Design', 'Natural Insulation'] },
+  { slug: 'urban-pod', category: 'pods', emoji: '⚡', name: 'Urban Pod', tagline: 'Future of city living', area: '450', beds: 1, baths: 1, price: 1800000, desc: 'The Urban Pod is a revolutionary micro-living concept designed for city dwellers who want premium quality in a compact, efficient space.', features: ['Modular Expandability', 'Rooftop Garden Ready', 'Fast Assembly (5 days)', 'Stackable Design', 'Solar Powered', 'Smart Lock System'] },
+  { slug: 'grand-estate', category: 'villas', emoji: '🏛️', name: 'Grand Estate', tagline: 'Palatial modular living', area: '5000', beds: 5, baths: 6, price: 18000000, desc: 'The Grand Estate is our ultimate expression of modular luxury. A sprawling residence with separate wings, entertainment areas, and premium finishes throughout.', features: ['Private Pool Integration', 'Home Theater Room', 'Wine Cellar', 'Staff Quarters', 'Landscaped Courtyard', 'Premium Stone Finishes'] },
+];
 
 export default function ModelDetailPage() {
   const params = useParams();
-  const slug = params?.slug as string;
-  const model = modelsData[slug];
+  const [months, setMonths] = useState(120);
+  const model = allModels.find(m => m.slug === params.slug && m.category === params.category);
 
   if (!model) {
     return (
-      <main className="bg-midnight min-h-screen">
-        <Navbar />
-        <div className="pt-40 text-center">
-          <h1 className="text-3xl font-serif text-white">Model not found</h1>
-          <Link href="/models" className="mt-4 text-gold inline-block">Back to Models</Link>
+      <div className="min-h-screen bg-[#080810] text-white flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="font-serif text-3xl mb-4">Model Not Found</h1>
+          <Link href="/models" className="text-[#C9A96E] hover:underline">← Back to Models</Link>
         </div>
-        <Footer />
-      </main>
+      </div>
     );
   }
 
-  return (
-    <main className="bg-midnight min-h-screen">
-      <Navbar />
+  const emi = Math.round(model.price / months);
 
-      {/* Hero */}
-      <section className="pt-40 pb-20 px-6">
-        <div className="max-w-5xl mx-auto">
-          <Link href="/models" className="inline-flex items-center gap-2 text-white/50 hover:text-gold transition-colors mb-8">
+  return (
+    <div className="min-h-screen bg-[#080810] text-white">
+      <Navbar />
+      <section className="pt-32 pb-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <Link href="/models" className="inline-flex items-center gap-2 text-white/50 hover:text-white text-sm mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to Models
           </Link>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="px-3 py-1 text-xs bg-gold/10 text-gold rounded-full border border-gold/20">{model.category}</span>
-            <h1 className="mt-4 text-5xl md:text-7xl font-serif font-light text-white">{model.name}</h1>
-            <p className="mt-2 text-xl text-gold">{model.tagline}</p>
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="text-6xl mb-4">{model.emoji}</div>
+            <h1 className="font-serif text-4xl md:text-5xl mb-2">{model.name}</h1>
+            <p className="text-white/50 text-lg">{model.tagline}</p>
           </motion.div>
 
-          {/* Specs Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-10 flex flex-wrap gap-6 p-6 bg-surface border border-surface-border rounded-2xl"
-          >
-            <div className="flex items-center gap-2 text-white/70">
-              <Maximize className="w-5 h-5 text-gold" />
-              <span>{model.area}</span>
+          <div className="grid sm:grid-cols-4 gap-4 mt-10">
+            {[
+              { icon: Maximize, label: 'Area', val: `${model.area} sq ft` },
+              { icon: Bed, label: 'Bedrooms', val: `${model.beds}` },
+              { icon: Bath, label: 'Bathrooms', val: `${model.baths}` },
+              { icon: Zap, label: 'Build Time', val: '12-16 weeks' },
+            ].map(s => (
+              <div key={s.label} className="glass rounded-xl p-4 text-center">
+                <s.icon className="w-5 h-5 text-[#C9A96E] mx-auto mb-2" />
+                <p className="text-white/40 text-xs">{s.label}</p>
+                <p className="text-white font-medium">{s.val}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 mt-16">
+            <div>
+              <h2 className="font-serif text-2xl mb-4">About This Model</h2>
+              <p className="text-white/60 leading-relaxed mb-8">{model.desc}</p>
+              <h3 className="font-serif text-xl mb-4">Key Features</h3>
+              <div className="space-y-3">
+                {model.features.map(f => (
+                  <div key={f} className="flex items-center gap-3">
+                    <CheckCircle className="w-4 h-4 text-[#C9A96E] shrink-0" />
+                    <span className="text-white/70 text-sm">{f}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="flex items-center gap-2 text-white/70">
-              <Bed className="w-5 h-5 text-gold" />
-              <span>{model.beds} Bedrooms</span>
+
+            <div>
+              <div className="glass rounded-2xl p-8">
+                <h3 className="font-serif text-2xl mb-2">Pricing</h3>
+                <p className="text-[#C9A96E] font-serif text-4xl mb-6">₹{(model.price / 100000).toFixed(0)}L</p>
+                <div className="border-t border-white/5 pt-6">
+                  <p className="text-white/40 text-sm mb-3">EMI Calculator</p>
+                  <label className="text-white/60 text-sm">Tenure: {months} months</label>
+                  <input type="range" min={60} max={240} step={12} value={months} onChange={e => setMonths(Number(e.target.value))} className="w-full mt-2 accent-[#C9A96E]" />
+                  <div className="flex justify-between text-xs text-white/40 mt-1">
+                    <span>5 yrs</span><span>20 yrs</span>
+                  </div>
+                  <div className="mt-4 glass rounded-xl p-4 text-center">
+                    <p className="text-white/40 text-xs">Estimated EMI</p>
+                    <p className="text-[#C9A96E] font-serif text-2xl">₹{emi.toLocaleString('en-IN')}/mo</p>
+                  </div>
+                </div>
+                <div className="flex gap-3 mt-6">
+                  <Link href="/consultation" className="btn-gold flex-1 justify-center">Book Consultation</Link>
+                  <Link href="/contact" className="btn-outline flex-1 justify-center">Contact Us</Link>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center gap-2 text-white/70">
-              <Bath className="w-5 h-5 text-gold" />
-              <span>{model.baths} Bathrooms</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/70">
-              <Zap className="w-5 h-5 text-gold" />
-              <span>Smart Home Ready</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/70">
-              <Shield className="w-5 h-5 text-gold" />
-              <span>25yr Warranty</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/70">
-              <Leaf className="w-5 h-5 text-gold" />
-              <span>Eco Certified</span>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </section>
-
-      {/* Description + Features */}
-      <section className="py-20 px-6">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl font-serif text-white mb-6">About This Model</h2>
-            <p className="text-white/70 leading-relaxed">{model.description}</p>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h2 className="text-3xl font-serif text-white mb-6">Features</h2>
-            <ul className="space-y-3">
-              {model.features.map((f) => (
-                <li key={f} className="flex items-center gap-3 text-white/70">
-                  <CheckCircle className="w-4 h-4 text-gold flex-shrink-0" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Pricing Card */}
-      <section className="py-20 px-6 bg-midnight-light">
-        <div className="max-w-lg mx-auto">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="bg-surface border border-gold/20 rounded-3xl p-10 text-center"
-          >
-            <h3 className="text-2xl font-serif text-white mb-2">Pricing</h3>
-            <div className="text-4xl font-serif text-gold mt-4">{model.price}</div>
-            <p className="text-white/50 mt-2">Starting from</p>
-            <div className="mt-4 p-4 bg-gold/5 rounded-xl border border-gold/10">
-              <p className="text-sm text-white/60">EMI starting at</p>
-              <p className="text-xl font-serif text-gold">{model.emi}</p>
-            </div>
-            <div className="mt-8 space-y-3">
-              <Link
-                href="/consultation"
-                className="w-full block px-8 py-4 bg-gold text-midnight font-medium rounded-full hover:bg-gold-light transition-all duration-300"
-              >
-                Book Consultation
-              </Link>
-              <Link
-                href="/contact"
-                className="w-full block px-8 py-4 border border-surface-border text-white rounded-full hover:border-gold/50 transition-all duration-300"
-              >
-                Request Details
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -1,131 +1,70 @@
 'use client';
-
 import { motion } from 'framer-motion';
-import { Target, Heart, Layers, Award, Building2, Globe, Users } from 'lucide-react';
+import { Target, Heart, Layers } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const values = [
-  { icon: Target, title: 'Mission', desc: 'To make premium, sustainable living accessible through innovative modular construction that respects both people and planet.' },
-  { icon: Heart, title: 'Vision', desc: 'A world where every family lives in a home that inspires them daily — built with precision, powered by purpose.' },
-  { icon: Layers, title: 'Values', desc: 'Craftsmanship, sustainability, transparency, and relentless innovation guide every decision we make.' },
+const cards = [
+  { icon: Target, title: 'Mission', text: 'To democratize luxury living through innovative modular construction that is sustainable, affordable, and delivered with uncompromising quality.' },
+  { icon: Heart, title: 'Vision', text: 'A world where every family lives in a home that enhances their wellbeing, respects the planet, and stands as a testament to human ingenuity.' },
+  { icon: Layers, title: 'Values', text: 'Precision engineering, environmental stewardship, client-centric design, and relentless innovation drive every decision we make.' },
 ];
 
 const stats = [
-  { value: '200+', label: 'Homes Delivered', icon: Building2 },
-  { value: '50+', label: 'Cities Reached', icon: Globe },
-  { value: '12', label: 'Week Avg. Build', icon: Award },
-  { value: '500+', label: 'Happy Families', icon: Users },
+  { val: '200+', label: 'Homes Delivered' },
+  { val: '8', label: 'States Covered' },
+  { val: '25yr', label: 'Warranty' },
+  { val: '350+', label: 'Happy Families' },
 ];
 
 export default function AboutPage() {
   return (
-    <main className="bg-midnight min-h-screen">
+    <div className="min-h-screen bg-[#080810] text-white">
       <Navbar />
-
-      {/* Hero */}
-      <section className="pt-40 pb-20 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-5xl md:text-7xl font-serif font-light"
-          >
-            Building The <span className="text-gold">Future</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-6 text-lg text-white/60 max-w-2xl mx-auto"
-          >
-            At Javea Home, we believe everyone deserves a home that is beautiful, sustainable, and built to last. We are pioneering the future of housing.
-          </motion.p>
-        </div>
-      </section>
-
-      {/* Story */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-surface border border-surface-border rounded-3xl p-10 md:p-16"
-          >
-            <h2 className="text-3xl font-serif text-gold mb-6">Our Story</h2>
-            <div className="space-y-4 text-white/70 leading-relaxed">
-              <p>
-                Founded by Yusuf with a bold vision to revolutionize the housing industry, Javea Home emerged from a simple observation: traditional construction is slow, wasteful, and inconsistent.
-              </p>
-              <p>
-                We set out to prove that homes could be built better — with factory precision, sustainable materials, and a design-first philosophy that puts the homeowner at the center of every decision.
-              </p>
-              <p>
-                Today, Javea Home stands as a testament to what&apos;s possible when you combine architectural artistry with manufacturing excellence. Every home we deliver is a promise fulfilled — on time, on budget, and beyond expectations.
-              </p>
-            </div>
+      <section className="pt-32 pb-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl">
+            <p className="text-[#C9A96E] text-sm uppercase tracking-[0.3em] mb-4">About Us</p>
+            <h1 className="font-serif text-4xl md:text-6xl mb-8">Building Tomorrow&apos;s Homes Today</h1>
+            <p className="text-white/60 text-lg leading-relaxed mb-6">
+              Javea Home was born from a simple conviction: families deserve luxury homes that don&apos;t take years to build or cost the earth—literally. We combine cutting-edge factory precision with timeless design philosophy to deliver homes that are faster, greener, and built to outlast conventional construction.
+            </p>
+            <p className="text-white/60 text-lg leading-relaxed">
+              Founded by Yusuf, a visionary who saw the inefficiency of traditional construction and dared to reimagine it from scratch, Javea Home has grown into India&apos;s premier modular home brand, trusted by families across 8 states.
+            </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Mission/Vision/Values */}
-      <section className="py-20 px-6 bg-midnight-light">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8">
-            {values.map((item, i) => (
-              <motion.div
-                key={item.title}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.15 }}
-                className="bg-surface border border-surface-border rounded-2xl p-8 text-center"
-              >
-                <div className="w-14 h-14 mx-auto rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center mb-6">
-                  <item.icon className="w-6 h-6 text-gold" />
+      <section className="py-24 border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-6">
+            {cards.map(c => (
+              <motion.div key={c.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-6">
+                <div className="w-12 h-12 rounded-xl bg-[#C9A96E]/10 flex items-center justify-center mb-4">
+                  <c.icon className="w-5 h-5 text-[#C9A96E]" />
                 </div>
-                <h3 className="text-xl font-serif text-white mb-4">{item.title}</h3>
-                <p className="text-sm text-white/60 leading-relaxed">{item.desc}</p>
+                <h3 className="font-serif text-xl mb-3">{c.title}</h3>
+                <p className="text-white/50 text-sm leading-relaxed">{c.text}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-20 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-24 border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="text-center p-8 bg-surface border border-surface-border rounded-2xl"
-              >
-                <stat.icon className="w-8 h-8 text-gold mx-auto mb-4" />
-                <div className="text-3xl font-serif text-white">{stat.value}</div>
-                <div className="mt-2 text-sm text-white/50">{stat.label}</div>
+            {stats.map(s => (
+              <motion.div key={s.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center">
+                <p className="text-4xl font-serif text-[#C9A96E]">{s.val}</p>
+                <p className="text-white/40 text-sm mt-2">{s.label}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
-
       <Footer />
-    </main>
+    </div>
   );
 }

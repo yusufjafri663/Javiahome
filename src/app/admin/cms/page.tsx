@@ -1,107 +1,61 @@
 'use client';
-
 import { motion } from 'framer-motion';
-import { Plus, Edit3, Eye, Trash2, Image, FileText, Globe } from 'lucide-react';
+import { FileText, Monitor, Layers, Edit3, Eye } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const pages = [
-  { title: 'Homepage', slug: '/', status: 'Published', updated: 'Nov 15, 2024', views: '12,450' },
-  { title: 'About Us', slug: '/about', status: 'Published', updated: 'Nov 12, 2024', views: '3,200' },
-  { title: 'Models', slug: '/models', status: 'Published', updated: 'Nov 14, 2024', views: '8,900' },
-  { title: 'Process', slug: '/process', status: 'Published', updated: 'Nov 10, 2024', views: '4,100' },
-  { title: 'Sustainability', slug: '/sustainability', status: 'Draft', updated: 'Nov 8, 2024', views: '1,800' },
-  { title: 'Gallery', slug: '/gallery', status: 'Published', updated: 'Nov 13, 2024', views: '6,300' },
-  { title: 'Blog', slug: '/blog', status: 'Published', updated: 'Nov 15, 2024', views: '5,600' },
+const mediaStats = [
+  { label: 'Total Pages', val: '7', icon: FileText },
+  { label: 'Published', val: '6', icon: Monitor },
+  { label: 'Drafts', val: '1', icon: Edit3 },
+  { label: 'Components', val: '42', icon: Layers },
 ];
 
-const mediaStats = [
-  { icon: Image, label: 'Images', value: '248' },
-  { icon: FileText, label: 'Documents', value: '32' },
-  { icon: Globe, label: 'Pages', value: '14' },
+const pages = [
+  { name: 'Homepage', status: 'Published', sections: 7, lastEdit: '2 hours ago' },
+  { name: 'About', status: 'Published', sections: 4, lastEdit: '1 day ago' },
+  { name: 'Models Catalog', status: 'Published', sections: 3, lastEdit: '3 days ago' },
+  { name: 'Process', status: 'Published', sections: 2, lastEdit: '1 week ago' },
+  { name: 'Blog', status: 'Published', sections: 3, lastEdit: '2 days ago' },
+  { name: 'Contact', status: 'Published', sections: 2, lastEdit: '5 days ago' },
+  { name: 'Sustainability (v2)', status: 'Draft', sections: 5, lastEdit: '4 hours ago' },
 ];
 
 export default function CMSPage() {
   return (
     <AdminShell>
-      <div className="space-y-8">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-serif text-white">Content Management</h1>
-            <p className="text-white/50 text-sm mt-1">Manage your website pages and content.</p>
-          </div>
-          <button className="px-5 py-2.5 bg-gold text-midnight text-sm font-medium rounded-full hover:bg-gold-light transition-all flex items-center gap-2">
-            <Plus className="w-4 h-4" /> New Page
-          </button>
-        </div>
+      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <h1 className="font-serif text-2xl mb-8">Content Management</h1>
 
-        {/* Media Stats */}
-        <div className="grid grid-cols-3 gap-6">
-          {mediaStats.map((stat) => (
-            <motion.div
-              key={stat.label}
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              className="bg-surface border border-surface-border rounded-xl p-5 flex items-center gap-4"
-            >
-              <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center">
-                <stat.icon className="w-5 h-5 text-gold" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {mediaStats.map(s => (
+            <div key={s.label} className="glass rounded-2xl p-6">
+              <div className="w-10 h-10 rounded-lg bg-[#C9A96E]/10 flex items-center justify-center mb-3">
+                <s.icon className="w-5 h-5 text-[#C9A96E]" />
               </div>
-              <div>
-                <div className="text-lg font-serif text-white">{stat.value}</div>
-                <div className="text-xs text-white/50">{stat.label}</div>
-              </div>
-            </motion.div>
+              <p className="text-2xl font-serif text-white">{s.val}</p>
+              <p className="text-white/40 text-sm mt-1">{s.label}</p>
+            </div>
           ))}
         </div>
 
-        {/* Pages Table */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5 }}
-          className="bg-surface border border-surface-border rounded-xl p-6"
-        >
-          <h2 className="text-lg font-serif text-white mb-4">All Pages</h2>
+        <div className="glass rounded-2xl p-6">
+          <h3 className="font-serif text-lg mb-4">Pages</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-surface-border">
-                  <th className="text-left py-3 text-white/40 font-normal">Title</th>
-                  <th className="text-left py-3 text-white/40 font-normal">Slug</th>
-                  <th className="text-left py-3 text-white/40 font-normal">Status</th>
-                  <th className="text-left py-3 text-white/40 font-normal">Updated</th>
-                  <th className="text-left py-3 text-white/40 font-normal">Views</th>
-                  <th className="text-right py-3 text-white/40 font-normal">Actions</th>
-                </tr>
-              </thead>
+              <thead><tr className="text-white/40 text-left"><th className="pb-3">Page</th><th className="pb-3">Status</th><th className="pb-3">Sections</th><th className="pb-3">Last Edit</th><th className="pb-3">Actions</th></tr></thead>
               <tbody>
-                {pages.map((page) => (
-                  <tr key={page.slug} className="border-b border-surface-border/50">
-                    <td className="py-3 text-white font-medium">{page.title}</td>
-                    <td className="py-3 text-white/50 font-mono text-xs">{page.slug}</td>
+                {pages.map(p => (
+                  <tr key={p.name} className="border-b border-white/5">
+                    <td className="py-3 text-white font-medium">{p.name}</td>
                     <td className="py-3">
-                      <span className={`px-2 py-1 text-xs rounded-full border ${
-                        page.status === 'Published'
-                          ? 'bg-green-500/10 text-green-400 border-green-500/20'
-                          : 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
-                      }`}>
-                        {page.status}
-                      </span>
+                      <span className={`px-2.5 py-1 rounded-full text-xs ${p.status === 'Published' ? 'bg-green-500/10 text-green-400' : 'bg-yellow-500/10 text-yellow-400'}`}>{p.status}</span>
                     </td>
-                    <td className="py-3 text-white/50">{page.updated}</td>
-                    <td className="py-3 text-white/50">{page.views}</td>
+                    <td className="py-3 text-white/60">{p.sections}</td>
+                    <td className="py-3 text-white/40">{p.lastEdit}</td>
                     <td className="py-3">
-                      <div className="flex items-center justify-end gap-2">
-                        <button className="p-2 text-white/40 hover:text-gold transition-colors"><Edit3 className="w-4 h-4" /></button>
-                        <button className="p-2 text-white/40 hover:text-gold transition-colors"><Eye className="w-4 h-4" /></button>
-                        <button className="p-2 text-white/40 hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
+                      <div className="flex items-center gap-2">
+                        <button className="p-1.5 rounded-lg hover:bg-white/5"><Edit3 className="w-4 h-4 text-white/40" /></button>
+                        <button className="p-1.5 rounded-lg hover:bg-white/5"><Eye className="w-4 h-4 text-white/40" /></button>
                       </div>
                     </td>
                   </tr>
@@ -109,8 +63,8 @@ export default function CMSPage() {
               </tbody>
             </table>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
     </AdminShell>
   );
 }

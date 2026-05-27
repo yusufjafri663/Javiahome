@@ -1,115 +1,63 @@
 'use client';
-
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Bed, Maximize, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Bed, Maximize } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
+const categories = ['All', 'Villas', 'Smart', 'Tiny', 'Cabins', 'Pods'];
 
-const categories = ['All', 'Luxury', 'Family', 'Compact', 'Premium', 'Eco'];
-
-const allModels = [
-  { name: 'Aurora', slug: 'aurora', category: 'Luxury', tagline: 'Luxury Redefined', area: '2,400 sq ft', beds: 4, price: '₹85L', emoji: '🏛️' },
-  { name: 'Zenith', slug: 'zenith', category: 'Premium', tagline: 'Peak Living', area: '3,200 sq ft', beds: 5, price: '₹1.2Cr', emoji: '✨' },
-  { name: 'Nomad', slug: 'nomad', category: 'Compact', tagline: 'Compact Elegance', area: '800 sq ft', beds: 2, price: '₹32L', emoji: '🌿' },
-  { name: 'Horizon', slug: 'horizon', category: 'Family', tagline: 'Family First', area: '1,800 sq ft', beds: 3, price: '₹62L', emoji: '🏠' },
-  { name: 'Vertex', slug: 'vertex', category: 'Premium', tagline: 'Architectural Marvel', area: '2,800 sq ft', beds: 4, price: '₹95L', emoji: '💎' },
-  { name: 'Terra', slug: 'terra', category: 'Eco', tagline: 'Earth Inspired', area: '1,200 sq ft', beds: 3, price: '₹48L', emoji: '🌍' },
+const models = [
+  { emoji: '🏡', name: 'Villa Moderna', tagline: 'Contemporary luxury redefined', area: '3200 sq ft', beds: '4 BHK', price: '₹85L', category: 'Villas', slug: 'villa-moderna', catSlug: 'villas' },
+  { emoji: '🏠', name: 'Smart Compact', tagline: 'Intelligent small living', area: '1200 sq ft', beds: '2 BHK', price: '₹38L', category: 'Smart', slug: 'smart-compact', catSlug: 'smart' },
+  { emoji: '🛖', name: 'Tiny Zen', tagline: 'Minimalist perfection', area: '600 sq ft', beds: '1 BHK', price: '₹22L', category: 'Tiny', slug: 'tiny-zen', catSlug: 'tiny' },
+  { emoji: '🌲', name: 'Forest Cabin', tagline: 'Wilderness retreat', area: '900 sq ft', beds: '2 BHK', price: '₹32L', category: 'Cabins', slug: 'forest-cabin', catSlug: 'cabins' },
+  { emoji: '⚡', name: 'Urban Pod', tagline: 'Future of city living', area: '450 sq ft', beds: 'Studio', price: '₹18L', category: 'Pods', slug: 'urban-pod', catSlug: 'pods' },
+  { emoji: '🏛️', name: 'Grand Estate', tagline: 'Palatial modular living', area: '5000 sq ft', beds: '5 BHK', price: '₹1.8Cr', category: 'Villas', slug: 'grand-estate', catSlug: 'villas' },
 ];
 
 export default function ModelsPage() {
   const [active, setActive] = useState('All');
-
-  const filtered = active === 'All' ? allModels : allModels.filter(m => m.category === active);
+  const filtered = active === 'All' ? models : models.filter(m => m.category === active);
 
   return (
-    <main className="bg-midnight min-h-screen">
+    <div className="min-h-screen bg-[#080810] text-white">
       <Navbar />
-
-      <section className="pt-40 pb-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-5xl md:text-6xl font-serif font-light">
-              Our <span className="text-gold">Collection</span>
-            </h1>
-            <p className="mt-4 text-white/60 max-w-xl mx-auto">
-              Discover the perfect home for your lifestyle. Each model is customizable to your vision.
-            </p>
+      <section className="pt-32 pb-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+            <p className="text-[#C9A96E] text-sm uppercase tracking-[0.3em] mb-4">Our Models</p>
+            <h1 className="font-serif text-4xl md:text-5xl">Find Your Perfect Home</h1>
           </motion.div>
 
-          {/* Filters */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap justify-center gap-3 mb-16"
-          >
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`px-6 py-2.5 rounded-full text-sm transition-all duration-300 ${
-                  active === cat
-                    ? 'bg-gold text-midnight font-medium'
-                    : 'bg-surface border border-surface-border text-white/60 hover:border-gold/30 hover:text-white'
-                }`}
-              >
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            {categories.map(cat => (
+              <button key={cat} onClick={() => setActive(cat)} className={`px-5 py-2.5 rounded-full text-sm transition-all ${active === cat ? 'bg-[#C9A96E] text-black font-medium' : 'bg-white/5 text-white/60 hover:bg-white/10'}`}>
                 {cat}
               </button>
             ))}
-          </motion.div>
+          </div>
 
-          {/* Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filtered.map((model, i) => (
-              <motion.div
-                key={model.slug}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="group bg-surface border border-surface-border rounded-2xl p-8 hover:border-gold/30 transition-all duration-500 hover:scale-[1.02]"
-              >
-                <div className="text-5xl mb-6">{model.emoji}</div>
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="text-2xl font-serif text-white">{model.name}</h3>
-                    <p className="text-gold/80 text-sm mt-1">{model.tagline}</p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map(m => (
+              <Link key={m.slug} href={`/models/${m.catSlug}/${m.slug}`}>
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass glass-hover rounded-2xl p-6 border border-transparent hover:border-[#C9A96E]/30 transition-all">
+                  <div className="text-4xl mb-4">{m.emoji}</div>
+                  <h3 className="font-serif text-xl text-white mb-1">{m.name}</h3>
+                  <p className="text-white/40 text-sm mb-4">{m.tagline}</p>
+                  <div className="flex items-center gap-4 text-xs text-white/50 mb-4">
+                    <span className="flex items-center gap-1"><Maximize className="w-3 h-3" />{m.area}</span>
+                    <span className="flex items-center gap-1"><Bed className="w-3 h-3" />{m.beds}</span>
                   </div>
-                  <span className="px-3 py-1 text-xs bg-gold/10 text-gold rounded-full border border-gold/20">{model.category}</span>
-                </div>
-                <div className="mt-6 flex items-center gap-4 text-sm text-white/50">
-                  <span className="flex items-center gap-1"><Maximize className="w-3.5 h-3.5" /> {model.area}</span>
-                  <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5" /> {model.beds} Beds</span>
-                </div>
-                <div className="mt-6 flex items-center justify-between">
-                  <span className="text-2xl font-serif text-gold">{model.price}</span>
-                  <Link
-                    href={`/models/${model.category.toLowerCase()}/${model.slug}`}
-                    className="px-4 py-2 bg-gold/10 text-gold text-sm rounded-full border border-gold/20 hover:bg-gold hover:text-midnight transition-all duration-300 flex items-center gap-1"
-                  >
-                    View <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </motion.div>
+                  <p className="text-[#C9A96E] font-serif text-lg">{m.price}</p>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-
       <Footer />
-    </main>
+    </div>
   );
 }

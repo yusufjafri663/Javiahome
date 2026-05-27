@@ -1,115 +1,84 @@
 'use client';
-
 import { motion } from 'framer-motion';
+import { Lock, Mail, Eye } from 'lucide-react';
 import Link from 'next/link';
-import { Lock, Mail, ArrowRight } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
+const demos = [
+  { role: 'Super Admin', email: 'admin@javeahome.com', pass: 'admin123' },
+  { role: 'CRM Manager', email: 'crm@javeahome.com', pass: 'crm123' },
+  { role: 'Client Portal', email: 'client@javeahome.com', pass: 'client123' },
+  { role: 'Vendor Portal', email: 'vendor@javeahome.com', pass: 'vendor123' },
+];
 
 export default function LoginPage() {
   return (
-    <main className="bg-midnight min-h-screen flex">
-      {/* Left Panel - Branding */}
-      <div className="hidden lg:flex flex-1 flex-col justify-between p-12 bg-gradient-to-br from-midnight via-midnight-light to-surface relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(201,169,110,0.08)_0%,_transparent_60%)]" />
-        
-        <div className="relative z-10">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
-              <span className="text-midnight font-serif font-bold text-lg">J</span>
+    <div className="min-h-screen bg-[#080810] text-white flex">
+      {/* Left Panel */}
+      <div className="hidden lg:flex lg:w-1/2 bg-[#0d0d18] flex-col justify-center px-16 border-r border-white/5">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <Link href="/" className="flex items-center gap-3 mb-12">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C9A96E] to-[#8B6D3F] flex items-center justify-center">
+              <span className="text-white font-bold text-lg">J</span>
             </div>
-            <span className="text-sm tracking-[0.3em] uppercase text-white">JAVEA HOME</span>
+            <span className="text-white font-semibold tracking-wider text-sm uppercase">Javea Home</span>
           </Link>
-        </div>
+          <h2 className="font-serif text-3xl mb-4">Welcome Back</h2>
+          <p className="text-white/50 mb-10">Access your dashboard to manage projects, leads, and operations.</p>
 
-        <div className="relative z-10">
-          <h1 className="text-4xl font-serif font-light leading-tight">
-            Welcome to the
-            <br />
-            <span className="text-gold">Command Center</span>
-          </h1>
-          <p className="mt-4 text-white/50 max-w-sm">
-            Manage your projects, track leads, and oversee operations from one powerful dashboard.
-          </p>
-
-          {/* Demo Credentials */}
-          <div className="mt-8 p-5 bg-surface/50 border border-surface-border rounded-xl">
-            <p className="text-xs text-gold uppercase tracking-wider mb-3">Demo Credentials</p>
-            <div className="space-y-2 text-sm">
-              <p className="text-white/70">Email: <span className="text-white">admin@javeahome.com</span></p>
-              <p className="text-white/70">Password: <span className="text-white">demo123</span></p>
-            </div>
+          <div className="space-y-3">
+            <p className="text-white/40 text-xs uppercase tracking-wider mb-2">Demo Credentials</p>
+            {demos.map(d => (
+              <div key={d.role} className="glass rounded-xl p-4">
+                <p className="text-white text-sm font-medium">{d.role}</p>
+                <p className="text-white/40 text-xs mt-1">{d.email} / {d.pass}</p>
+              </div>
+            ))}
           </div>
-        </div>
-
-        <div className="relative z-10 text-sm text-white/30">
-          &copy; {new Date().getFullYear()} Javea Home. All rights reserved.
-        </div>
-      </div>
-
-      {/* Right Panel - Login Form */}
-      <div className="flex-1 flex items-center justify-center p-8">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.6 }}
-          className="w-full max-w-md"
-        >
-          <div className="lg:hidden flex items-center gap-3 mb-12">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
-              <span className="text-midnight font-serif font-bold text-lg">J</span>
-            </div>
-            <span className="text-sm tracking-[0.3em] uppercase text-white">JAVEA HOME</span>
-          </div>
-
-          <h2 className="text-3xl font-serif text-white mb-2">Sign In</h2>
-          <p className="text-white/50 mb-8">Enter your credentials to access the admin panel.</p>
-
-          <form className="space-y-5">
-            <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
-              <input
-                type="email"
-                placeholder="Email Address"
-                defaultValue="admin@javeahome.com"
-                className="w-full pl-12 pr-5 py-4 bg-surface border border-surface-border rounded-xl text-white placeholder:text-white/40 focus:outline-none focus:border-gold/50 transition-colors"
-              />
-            </div>
-            <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
-              <input
-                type="password"
-                placeholder="Password"
-                defaultValue="demo123"
-                className="w-full pl-12 pr-5 py-4 bg-surface border border-surface-border rounded-xl text-white placeholder:text-white/40 focus:outline-none focus:border-gold/50 transition-colors"
-              />
-            </div>
-
-            <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center gap-2 text-white/50">
-                <input type="checkbox" className="rounded" defaultChecked />
-                Remember me
-              </label>
-              <a href="#" className="text-gold hover:text-gold-light transition-colors">Forgot password?</a>
-            </div>
-
-            <Link
-              href="/admin/dashboard"
-              className="w-full block text-center px-8 py-4 bg-gold text-midnight font-medium rounded-full hover:bg-gold-light transition-all duration-300"
-            >
-              Sign In
-            </Link>
-          </form>
-
-          <p className="mt-8 text-center text-sm text-white/40">
-            Back to <Link href="/" className="text-gold hover:text-gold-light">website</Link>
-          </p>
         </motion.div>
       </div>
-    </main>
+
+      {/* Right Panel */}
+      <div className="flex-1 flex items-center justify-center px-6">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="w-full max-w-md">
+          <div className="lg:hidden mb-8">
+            <Link href="/" className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C9A96E] to-[#8B6D3F] flex items-center justify-center">
+                <span className="text-white font-bold text-lg">J</span>
+              </div>
+              <span className="text-white font-semibold tracking-wider text-sm uppercase">Javea Home</span>
+            </Link>
+          </div>
+
+          <h1 className="font-serif text-3xl mb-2">Sign In</h1>
+          <p className="text-white/50 mb-8">Enter your credentials to access the portal</p>
+
+          <div className="space-y-4">
+            <div>
+              <label className="text-white/40 text-sm block mb-1.5">Email Address</label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                <input type="email" className="input-dark w-full pl-10" placeholder="you@email.com" />
+              </div>
+            </div>
+            <div>
+              <label className="text-white/40 text-sm block mb-1.5">Password</label>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                <input type="password" className="input-dark w-full pl-10 pr-10" placeholder="••••••••" />
+                <Eye className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 cursor-pointer" />
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" className="rounded border-white/20 bg-white/5" />
+                <span className="text-white/50 text-sm">Remember me</span>
+              </label>
+              <span className="text-[#C9A96E] text-sm cursor-pointer hover:underline">Forgot password?</span>
+            </div>
+            <Link href="/admin/dashboard" className="btn-gold w-full justify-center mt-2">Sign In</Link>
+          </div>
+        </motion.div>
+      </div>
+    </div>
   );
 }

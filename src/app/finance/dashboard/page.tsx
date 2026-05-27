@@ -1,141 +1,90 @@
 'use client';
-
 import { motion } from 'framer-motion';
-import { DollarSign, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { DollarSign, TrendingUp, TrendingDown, Activity } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
 const kpis = [
-  { title: 'Total Revenue', value: '₹4.2Cr', change: '+12.5%', trend: 'up' },
-  { title: 'Total Expenses', value: '₹2.8Cr', change: '+8.3%', trend: 'up' },
-  { title: 'Net Profit', value: '₹1.4Cr', change: '+18.2%', trend: 'up' },
-  { title: 'Pending Payments', value: '₹65L', change: '-5.1%', trend: 'down' },
+  { label: 'Total Revenue', val: '₹4.2Cr', change: '+12%', up: true, icon: DollarSign },
+  { label: 'Net Profit', val: '₹68.5L', change: '+8%', up: true, icon: TrendingUp },
+  { label: 'Expenses', val: '₹3.52Cr', change: '+5%', up: false, icon: TrendingDown },
+  { label: 'Pending Receivables', val: '₹42L', change: '-15%', up: true, icon: Activity },
 ];
 
-const revenueData = [
-  { month: 'Jun', revenue: 45, expense: 30 },
-  { month: 'Jul', revenue: 52, expense: 35 },
-  { month: 'Aug', revenue: 48, expense: 32 },
-  { month: 'Sep', revenue: 61, expense: 38 },
-  { month: 'Oct', revenue: 58, expense: 36 },
-  { month: 'Nov', revenue: 72, expense: 42 },
+const monthlyRevenue = [
+  { month: 'Jul', val: 52 },
+  { month: 'Aug', val: 68 },
+  { month: 'Sep', val: 45 },
+  { month: 'Oct', val: 78 },
+  { month: 'Nov', val: 82 },
+  { month: 'Dec', val: 95 },
 ];
 
 const transactions = [
-  { desc: 'Payment from Vikram Patel - Aurora', amount: '+₹25,50,000', date: 'Nov 15', type: 'income' },
-  { desc: 'Vendor Payment - Steel Supplier', amount: '-₹8,20,000', date: 'Nov 14', type: 'expense' },
-  { desc: 'Payment from Suresh Kumar - Horizon', amount: '+₹17,00,000', date: 'Nov 13', type: 'income' },
-  { desc: 'Factory Electricity & Utilities', amount: '-₹3,45,000', date: 'Nov 12', type: 'expense' },
-  { desc: 'Payment from Ananya Gupta - Zenith', amount: '+₹34,00,000', date: 'Nov 11', type: 'income' },
-  { desc: 'Employee Salaries - November', amount: '-₹12,80,000', date: 'Nov 10', type: 'expense' },
+  { desc: 'Milestone Payment – Mehta', type: 'income', amount: '+₹21.25L', date: 'Dec 10' },
+  { desc: 'Steel Vendor – Order #2401', type: 'expense', amount: '-₹4.8L', date: 'Dec 9' },
+  { desc: 'Consultation Fee – Patel', type: 'income', amount: '+₹50K', date: 'Dec 8' },
+  { desc: 'Factory Utilities – Nov', type: 'expense', amount: '-₹2.4L', date: 'Dec 7' },
+  { desc: 'Booking – New Client (Singh)', type: 'income', amount: '+₹3.2L', date: 'Dec 5' },
+  { desc: 'Marketing – Google Ads', type: 'expense', amount: '-₹1.8L', date: 'Dec 4' },
 ];
+
+const maxVal = Math.max(...monthlyRevenue.map(m => m.val));
 
 export default function FinanceDashboard() {
   return (
     <AdminShell>
-      <div className="space-y-8">
-        <div>
-          <h1 className="text-2xl font-serif text-white">Finance Overview</h1>
-          <p className="text-white/50 text-sm mt-1">Revenue, expenses, and financial health.</p>
-        </div>
+      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <h1 className="font-serif text-2xl mb-8">Finance Overview</h1>
 
-        {/* KPIs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {kpis.map((kpi, i) => (
-            <motion.div
-              key={kpi.title}
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-surface border border-surface-border rounded-xl p-6"
-            >
-              <DollarSign className="w-5 h-5 text-gold mb-3" />
-              <div className="text-2xl font-serif text-white">{kpi.value}</div>
-              <div className="flex items-center justify-between mt-2">
-                <span className="text-xs text-white/40">{kpi.title}</span>
-                <span className={`flex items-center gap-0.5 text-xs ${kpi.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
-                  {kpi.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                  {kpi.change}
-                </span>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {kpis.map(k => (
+            <div key={k.label} className="glass rounded-2xl p-6">
+              <div className="flex items-center justify-between mb-3">
+                <div className="w-10 h-10 rounded-lg bg-[#C9A96E]/10 flex items-center justify-center">
+                  <k.icon className="w-5 h-5 text-[#C9A96E]" />
+                </div>
+                <span className={`text-xs ${k.up ? 'text-green-400' : 'text-red-400'}`}>{k.change}</span>
               </div>
-            </motion.div>
+              <p className="text-2xl font-serif text-white">{k.val}</p>
+              <p className="text-white/40 text-sm mt-1">{k.label}</p>
+            </div>
           ))}
         </div>
 
-        {/* Revenue Chart (Simplified bars) */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-surface border border-surface-border rounded-xl p-6"
-        >
-          <h2 className="text-lg font-serif text-white mb-6">Revenue vs Expenses (₹ Lakhs)</h2>
-          <div className="flex items-end gap-4 h-48">
-            {revenueData.map((d) => (
-              <div key={d.month} className="flex-1 flex flex-col items-center gap-2">
-                <div className="w-full flex gap-1 items-end justify-center h-40">
-                  <div
-                    className="w-5 bg-gold rounded-t"
-                    style={{ height: `${(d.revenue / 80) * 100}%` }}
-                    title={`Revenue: ₹${d.revenue}L`}
-                  />
-                  <div
-                    className="w-5 bg-white/20 rounded-t"
-                    style={{ height: `${(d.expense / 80) * 100}%` }}
-                    title={`Expense: ₹${d.expense}L`}
-                  />
-                </div>
-                <span className="text-xs text-white/40">{d.month}</span>
-              </div>
-            ))}
-          </div>
-          <div className="flex items-center gap-6 mt-4 justify-center">
-            <div className="flex items-center gap-2 text-xs text-white/50">
-              <div className="w-3 h-3 rounded-sm bg-gold" /> Revenue
-            </div>
-            <div className="flex items-center gap-2 text-xs text-white/50">
-              <div className="w-3 h-3 rounded-sm bg-white/20" /> Expenses
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Recent Transactions */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="bg-surface border border-surface-border rounded-xl p-6"
-        >
-          <h2 className="text-lg font-serif text-white mb-6">Recent Transactions</h2>
-          <div className="space-y-3">
-            {transactions.map((t, i) => (
-              <div key={i} className="flex items-center justify-between p-3 bg-midnight rounded-lg border border-surface-border">
-                <div className="flex items-center gap-3">
-                  {t.type === 'income' ? (
-                    <TrendingUp className="w-4 h-4 text-green-400" />
-                  ) : (
-                    <TrendingDown className="w-4 h-4 text-red-400" />
-                  )}
-                  <div>
-                    <p className="text-sm text-white/80">{t.desc}</p>
-                    <p className="text-xs text-white/30">{t.date}</p>
+        <div className="grid lg:grid-cols-2 gap-6">
+          {/* Revenue Chart */}
+          <div className="glass rounded-2xl p-6">
+            <h3 className="font-serif text-lg mb-6">Monthly Revenue (₹L)</h3>
+            <div className="flex items-end gap-4 h-48">
+              {monthlyRevenue.map(m => (
+                <div key={m.month} className="flex-1 flex flex-col items-center gap-2">
+                  <span className="text-white/40 text-xs">{m.val}L</span>
+                  <div className="w-full bg-[#C9A96E]/20 rounded-t-lg relative overflow-hidden" style={{ height: `${(m.val / maxVal) * 100}%` }}>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#C9A96E] to-[#C9A96E]/50 rounded-t-lg" />
                   </div>
+                  <span className="text-white/40 text-xs">{m.month}</span>
                 </div>
-                <span className={`text-sm font-medium ${t.type === 'income' ? 'text-green-400' : 'text-red-400'}`}>
-                  {t.amount}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </motion.div>
-      </div>
+
+          {/* Transactions */}
+          <div className="glass rounded-2xl p-6">
+            <h3 className="font-serif text-lg mb-4">Recent Transactions</h3>
+            <div className="space-y-3">
+              {transactions.map((t, i) => (
+                <div key={i} className="flex items-center justify-between py-2 border-b border-white/5">
+                  <div>
+                    <p className="text-white/70 text-sm">{t.desc}</p>
+                    <p className="text-white/30 text-xs">{t.date}</p>
+                  </div>
+                  <span className={`font-mono text-sm ${t.type === 'income' ? 'text-green-400' : 'text-red-400'}`}>{t.amount}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </AdminShell>
   );
 }

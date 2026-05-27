@@ -1,141 +1,101 @@
 'use client';
-
 import { motion } from 'framer-motion';
-import { CheckCircle, Clock, AlertCircle } from 'lucide-react';
+import { Building2, Calendar } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
 const timeline = [
-  { step: 'Consultation', status: 'complete', date: 'Oct 1, 2024' },
-  { step: 'Design Approval', status: 'complete', date: 'Oct 15, 2024' },
-  { step: 'Site Preparation', status: 'complete', date: 'Oct 28, 2024' },
-  { step: 'Manufacturing', status: 'current', date: 'Nov 5, 2024' },
-  { step: 'Transport', status: 'pending', date: 'Est. Dec 1' },
-  { step: 'Assembly', status: 'pending', date: 'Est. Dec 10' },
-  { step: 'Handover', status: 'pending', date: 'Est. Dec 20' },
+  { phase: 'Discovery & Planning', status: 'completed' },
+  { phase: 'Design Approval', status: 'completed' },
+  { phase: 'Permits & Approvals', status: 'completed' },
+  { phase: 'Site Preparation', status: 'completed' },
+  { phase: 'Factory Manufacturing', status: 'in-progress' },
+  { phase: 'Transportation', status: 'upcoming' },
+  { phase: 'On-Site Assembly', status: 'upcoming' },
+  { phase: 'Handover', status: 'upcoming' },
 ];
 
 const payments = [
-  { desc: 'Booking Amount', amount: '₹25,50,000', date: 'Oct 1, 2024', status: 'Paid' },
-  { desc: 'Manufacturing Start', amount: '₹34,00,000', date: 'Nov 5, 2024', status: 'Paid' },
-  { desc: 'On Assembly', amount: '₹17,00,000', date: 'Dec 10, 2024', status: 'Upcoming' },
-  { desc: 'Final Handover', amount: '₹8,50,000', date: 'Dec 20, 2024', status: 'Upcoming' },
+  { milestone: 'Booking Amount (10%)', amount: '₹8.5L', status: 'Paid', date: 'Oct 15, 2024' },
+  { milestone: 'Design Approval (15%)', amount: '₹12.75L', status: 'Paid', date: 'Nov 1, 2024' },
+  { milestone: 'Factory Start (25%)', amount: '₹21.25L', status: 'Paid', date: 'Nov 20, 2024' },
+  { milestone: 'Mid-Production (25%)', amount: '₹21.25L', status: 'Due', date: 'Dec 15, 2024' },
+  { milestone: 'Handover (25%)', amount: '₹21.25L', status: 'Upcoming', date: 'Feb 2025' },
 ];
+
+const statusColor: Record<string, string> = {
+  Paid: 'bg-green-500/10 text-green-400',
+  Due: 'bg-yellow-500/10 text-yellow-400',
+  Upcoming: 'bg-white/5 text-white/40',
+};
 
 export default function ClientDashboard() {
   return (
     <AdminShell>
-      <div className="space-y-8">
-        <div>
-          <h1 className="text-2xl font-serif text-white">My Project</h1>
-          <p className="text-white/50 text-sm mt-1">Track your home construction progress.</p>
+      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <h1 className="font-serif text-2xl mb-8">My Project</h1>
+
+        {/* Project Overview */}
+        <div className="glass rounded-2xl p-6 mb-6">
+          <div className="flex items-start gap-4 mb-6">
+            <div className="w-12 h-12 rounded-xl bg-[#C9A96E]/10 flex items-center justify-center">
+              <Building2 className="w-6 h-6 text-[#C9A96E]" />
+            </div>
+            <div>
+              <h3 className="text-white font-serif text-xl">Villa Moderna</h3>
+              <p className="text-white/40 text-sm">Project ID: JH-2024-0847</p>
+            </div>
+          </div>
+          <div className="mb-4">
+            <div className="flex justify-between text-sm mb-2">
+              <span className="text-white/60">Overall Progress</span>
+              <span className="text-[#C9A96E]">62%</span>
+            </div>
+            <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-[#C9A96E] to-[#8B6D3F] rounded-full" style={{ width: '62%' }} />
+            </div>
+          </div>
+          <div className="flex items-center gap-6 text-xs text-white/40">
+            <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />Started: Oct 15, 2024</span>
+            <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />Est. Completion: Feb 2025</span>
+          </div>
         </div>
 
-        {/* Project Card */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="bg-surface border border-gold/20 rounded-xl p-8"
-        >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            <div>
-              <h2 className="text-xl font-serif text-white">Project #JH-042</h2>
-              <p className="text-gold mt-1">Aurora - Luxury Model</p>
+        <div className="grid lg:grid-cols-2 gap-6">
+          {/* Timeline */}
+          <div className="glass rounded-2xl p-6">
+            <h3 className="font-serif text-lg mb-4">Project Timeline</h3>
+            <div className="space-y-4">
+              {timeline.map((t, i) => (
+                <div key={i} className="flex items-center gap-4">
+                  <div className={`w-3 h-3 rounded-full shrink-0 ${t.status === 'completed' ? 'bg-green-400' : t.status === 'in-progress' ? 'bg-[#C9A96E] animate-pulse' : 'bg-white/20'}`} />
+                  <span className={`text-sm ${t.status === 'completed' ? 'text-white/40' : t.status === 'in-progress' ? 'text-white font-medium' : 'text-white/30'}`}>{t.phase}</span>
+                  {t.status === 'in-progress' && <span className="px-2 py-0.5 rounded-full bg-[#C9A96E]/10 text-[#C9A96E] text-xs ml-auto">Active</span>}
+                </div>
+              ))}
             </div>
-            <span className="px-4 py-1.5 bg-gold/10 text-gold text-sm rounded-full border border-gold/20">
-              In Manufacturing
-            </span>
           </div>
-          <div className="mb-3 flex items-center justify-between text-sm">
-            <span className="text-white/50">Overall Progress</span>
-            <span className="text-gold font-medium">62%</span>
-          </div>
-          <div className="w-full h-3 bg-midnight rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-gold-dark to-gold rounded-full" style={{ width: '62%' }} />
-          </div>
-        </motion.div>
 
-        {/* Construction Timeline */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-surface border border-surface-border rounded-xl p-6"
-        >
-          <h2 className="text-lg font-serif text-white mb-6">Construction Timeline</h2>
-          <div className="space-y-4">
-            {timeline.map((item, i) => (
-              <div key={item.step} className="flex items-center gap-4">
-                <div className="flex flex-col items-center">
-                  {item.status === 'complete' ? (
-                    <CheckCircle className="w-5 h-5 text-green-400" />
-                  ) : item.status === 'current' ? (
-                    <Clock className="w-5 h-5 text-gold" />
-                  ) : (
-                    <AlertCircle className="w-5 h-5 text-white/20" />
-                  )}
-                  {i < timeline.length - 1 && (
-                    <div className={`w-px h-8 mt-1 ${item.status === 'complete' ? 'bg-green-400/30' : 'bg-surface-border'}`} />
-                  )}
-                </div>
-                <div className="flex-1 flex items-center justify-between pb-4">
-                  <span className={`text-sm ${item.status === 'complete' ? 'text-white/60' : item.status === 'current' ? 'text-gold font-medium' : 'text-white/30'}`}>
-                    {item.step}
-                  </span>
-                  <span className="text-xs text-white/40">{item.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Payment Schedule */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="bg-surface border border-surface-border rounded-xl p-6"
-        >
-          <h2 className="text-lg font-serif text-white mb-6">Payment Schedule</h2>
-          <div className="overflow-x-auto">
+          {/* Payment Schedule */}
+          <div className="glass rounded-2xl p-6">
+            <h3 className="font-serif text-lg mb-4">Payment Schedule</h3>
             <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-surface-border">
-                  <th className="text-left py-3 text-white/40 font-normal">Description</th>
-                  <th className="text-left py-3 text-white/40 font-normal">Amount</th>
-                  <th className="text-left py-3 text-white/40 font-normal">Date</th>
-                  <th className="text-left py-3 text-white/40 font-normal">Status</th>
-                </tr>
-              </thead>
+              <thead><tr className="text-white/40 text-left"><th className="pb-3">Milestone</th><th className="pb-3">Amount</th><th className="pb-3">Status</th></tr></thead>
               <tbody>
-                {payments.map((p) => (
-                  <tr key={p.desc} className="border-b border-surface-border/50">
-                    <td className="py-3 text-white/70">{p.desc}</td>
-                    <td className="py-3 text-gold">{p.amount}</td>
-                    <td className="py-3 text-white/50">{p.date}</td>
-                    <td className="py-3">
-                      <span className={`px-2 py-1 text-xs rounded-full border ${
-                        p.status === 'Paid'
-                          ? 'bg-green-500/10 text-green-400 border-green-500/20'
-                          : 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
-                      }`}>
-                        {p.status}
-                      </span>
+                {payments.map(p => (
+                  <tr key={p.milestone} className="border-b border-white/5">
+                    <td className="py-2.5">
+                      <span className="text-white/70 text-xs">{p.milestone}</span>
+                      <p className="text-white/30 text-xs">{p.date}</p>
                     </td>
+                    <td className="py-2.5 text-white/60">{p.amount}</td>
+                    <td className="py-2.5"><span className={`px-2.5 py-1 rounded-full text-xs ${statusColor[p.status]}`}>{p.status}</span></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
     </AdminShell>
   );
 }
