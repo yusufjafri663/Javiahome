@@ -2,122 +2,69 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useAuthStore } from '@/store/authStore';
-import {
-  LayoutDashboard, Users, FileText, Settings, LogOut, Building2, Factory,
-  Palette, PieChart, Briefcase, BookOpen, DollarSign, Package, MessageCircle,
-  TrendingUp, Monitor, Globe
-} from 'lucide-react';
+import { LayoutDashboard, Users, FileText, TrendingUp, Search, BookOpen, Package, Building2, DollarSign, Settings, LogOut, PieChart, Briefcase, Bell, Factory, Palette, MessageCircle } from 'lucide-react';
 
-const sidebarConfig: Record<string, { label: string; icon: any; href: string }[]> = {
-  super_admin: [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/admin/dashboard' },
-    { label: 'CMS Pages', icon: FileText, href: '/admin/cms' },
-    { label: 'Leads', icon: Users, href: '/admin/leads' },
-    { label: 'Analytics', icon: PieChart, href: '/admin/analytics' },
-    { label: 'SEO', icon: Globe, href: '/admin/seo' },
-    { label: 'Settings', icon: Settings, href: '/admin/settings' },
-  ],
-  admin: [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/admin/dashboard' },
-    { label: 'CMS Pages', icon: FileText, href: '/admin/cms' },
-    { label: 'Leads', icon: Users, href: '/admin/leads' },
-    { label: 'Analytics', icon: PieChart, href: '/admin/analytics' },
-  ],
-  sales: [
-    { label: 'CRM Dashboard', icon: LayoutDashboard, href: '/crm/dashboard' },
-    { label: 'Leads', icon: Users, href: '/admin/leads' },
-    { label: 'Pipeline', icon: TrendingUp, href: '/crm/dashboard' },
-    { label: 'Messages', icon: MessageCircle, href: '/crm/dashboard' },
-  ],
-  client: [
-    { label: 'My Dashboard', icon: LayoutDashboard, href: '/client/dashboard' },
-    { label: 'My Projects', icon: Building2, href: '/client/dashboard' },
-    { label: 'Documents', icon: FileText, href: '/client/dashboard' },
-    { label: 'Messages', icon: MessageCircle, href: '/client/dashboard' },
-  ],
-  vendor: [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/vendor/dashboard' },
-    { label: 'Orders', icon: Package, href: '/vendor/dashboard' },
-    { label: 'Invoices', icon: DollarSign, href: '/vendor/dashboard' },
-    { label: 'Catalog', icon: BookOpen, href: '/vendor/dashboard' },
-  ],
-  architect: [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/architect/dashboard' },
-    { label: 'Projects', icon: Palette, href: '/architect/dashboard' },
-    { label: 'Library', icon: BookOpen, href: '/architect/dashboard' },
-    { label: 'Reviews', icon: Monitor, href: '/architect/dashboard' },
-  ],
-  factory_manager: [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/factory/dashboard' },
-    { label: 'Production', icon: Factory, href: '/factory/dashboard' },
-    { label: 'Quality', icon: Briefcase, href: '/factory/dashboard' },
-    { label: 'Dispatch', icon: Package, href: '/factory/dashboard' },
-  ],
-  finance: [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/finance/dashboard' },
-    { label: 'Revenue', icon: DollarSign, href: '/finance/dashboard' },
-    { label: 'Reports', icon: PieChart, href: '/finance/dashboard' },
-    { label: 'Invoices', icon: FileText, href: '/finance/dashboard' },
-  ],
-};
+const navLinks = [
+  { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
+  { name: 'CMS', href: '/admin/cms', icon: FileText },
+  { name: 'Leads', href: '/admin/leads', icon: Users },
+  { name: 'Analytics', href: '/admin/analytics', icon: PieChart },
+  { name: 'SEO', href: '/admin/seo', icon: Search },
+  { name: 'CRM', href: '/crm/dashboard', icon: TrendingUp },
+  { name: 'Client Portal', href: '/client/dashboard', icon: Building2 },
+  { name: 'Vendor Portal', href: '/vendor/dashboard', icon: Package },
+  { name: 'Factory', href: '/factory/dashboard', icon: Factory },
+  { name: 'Architect', href: '/architect/dashboard', icon: Palette },
+  { name: 'Finance', href: '/finance/dashboard', icon: DollarSign },
+];
 
 export default function AdminSidebar() {
   const pathname = usePathname();
-  const { user, logout } = useAuthStore();
-  const role = user?.role || 'client';
-  const links = sidebarConfig[role] || sidebarConfig.client;
 
   return (
-    <aside className="w-64 h-screen bg-dark-800 border-r border-white/5 flex flex-col fixed left-0 top-0">
+    <aside className="fixed left-0 top-0 h-screen w-64 bg-[#111118] border-r border-white/5 flex flex-col z-50">
       {/* Logo */}
       <div className="p-6 border-b border-white/5">
         <Link href="/" className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-luxury-gold to-luxury-bronze flex items-center justify-center">
-            <span className="text-white font-display text-sm font-bold">J</span>
+          <div className="w-9 h-9 bg-gradient-to-br from-[#C9A96E] to-[#B08D57] rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold">J</span>
           </div>
-          <span className="text-lg font-display text-white">
-            Javea <span className="text-luxury-gold">Home</span>
-          </span>
+          <div>
+            <h1 className="text-base font-semibold text-white">Javea Home</h1>
+            <p className="text-[9px] text-[#C9A96E] tracking-[0.2em] uppercase">Admin Panel</p>
+          </div>
         </Link>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 py-6 px-3 space-y-1 overflow-y-auto">
-        {links.map((link) => {
-          const Icon = link.icon;
-          const isActive = pathname === link.href;
-          return (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={isActive ? 'admin-sidebar-link-active' : 'admin-sidebar-link'}
-            >
-              <Icon className="w-5 h-5" />
-              <span className="text-sm">{link.label}</span>
-            </Link>
-          );
-        })}
+      <nav className="flex-1 overflow-y-auto py-4 px-3">
+        <div className="space-y-1">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                  isActive
+                    ? 'bg-[#C9A96E]/10 text-[#C9A96E] border border-[#C9A96E]/20'
+                    : 'text-white/60 hover:bg-white/5 hover:text-white'
+                }`}
+              >
+                <link.icon className="w-4 h-4" />
+                <span className="text-sm">{link.name}</span>
+              </Link>
+            );
+          })}
+        </div>
       </nav>
 
-      {/* User & Logout */}
+      {/* Bottom */}
       <div className="p-4 border-t border-white/5">
-        <div className="flex items-center gap-3 px-3 py-2 mb-2">
-          <div className="w-8 h-8 rounded-full bg-luxury-gold/20 flex items-center justify-center text-luxury-gold text-sm font-bold">
-            {user?.name?.charAt(0) || 'U'}
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm text-white truncate">{user?.name || 'User'}</p>
-            <p className="text-xs text-white/40 capitalize">{role.replace('_', ' ')}</p>
-          </div>
-        </div>
-        <button
-          onClick={logout}
-          className="admin-sidebar-link w-full text-red-400 hover:text-red-300 hover:bg-red-500/10"
-        >
-          <LogOut className="w-5 h-5" />
-          <span className="text-sm">Logout</span>
-        </button>
+        <Link href="/" className="flex items-center gap-2 px-3 py-2 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors text-sm">
+          <LogOut className="w-4 h-4" />
+          Back to Website
+        </Link>
       </div>
     </aside>
   );

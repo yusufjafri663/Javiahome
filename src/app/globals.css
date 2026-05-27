@@ -4,28 +4,61 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-dark-900 text-white antialiased; }
+  body {
+    background-color: #0A0A0F;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
   ::selection { background-color: rgba(201, 169, 110, 0.3); }
 }
 
 @layer components {
   .luxury-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 transition-all duration-500 hover:border-luxury-gold/30 hover:shadow-2xl;
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 transition-all duration-500;
+  }
+  .luxury-card:hover {
+    border-color: rgba(201, 169, 110, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(201, 169, 110, 0.05);
   }
   .luxury-button {
-    @apply px-8 py-4 bg-luxury-gold text-white font-medium rounded-full transition-all duration-300 hover:bg-luxury-bronze hover:shadow-lg hover:-translate-y-0.5 inline-flex items-center gap-2;
+    @apply px-8 py-4 bg-[#C9A96E] text-white font-medium rounded-full transition-all duration-300 inline-flex items-center gap-2;
+  }
+  .luxury-button:hover {
+    background-color: #B08D57;
+    box-shadow: 0 10px 25px rgba(201, 169, 110, 0.2);
+    transform: translateY(-2px);
   }
   .luxury-button-outline {
-    @apply px-8 py-4 border-2 border-luxury-gold text-luxury-gold font-medium rounded-full transition-all duration-300 hover:bg-luxury-gold hover:text-white inline-flex items-center gap-2;
+    @apply px-8 py-4 border-2 border-[#C9A96E] text-[#C9A96E] font-medium rounded-full transition-all duration-300 inline-flex items-center gap-2;
+  }
+  .luxury-button-outline:hover {
+    background-color: #C9A96E;
+    color: #ffffff;
   }
   .luxury-input {
-    @apply w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/40 focus:outline-none focus:border-luxury-gold/50 focus:ring-2 focus:ring-luxury-gold/20 transition-all duration-300;
+    @apply w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white transition-all duration-300;
+  }
+  .luxury-input::placeholder { color: rgba(255,255,255,0.4); }
+  .luxury-input:focus {
+    outline: none;
+    border-color: rgba(201, 169, 110, 0.5);
+    box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.1);
   }
   .section-padding { @apply px-4 sm:px-6 lg:px-8 xl:px-16 2xl:px-24; }
-  .heading-xl { @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-light tracking-tight leading-none; }
-  .heading-lg { @apply text-4xl sm:text-5xl md:text-6xl font-display font-light tracking-tight; }
-  .heading-md { @apply text-3xl sm:text-4xl md:text-5xl font-display font-light tracking-tight; }
-  .text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-luxury-gold via-luxury-champagne to-luxury-gold; }
-  .admin-sidebar-link { @apply flex items-center gap-3 px-4 py-3 rounded-lg text-white/60 hover:bg-white/5 hover:text-white transition-colors; }
-  .admin-sidebar-link-active { @apply flex items-center gap-3 px-4 py-3 rounded-lg bg-luxury-gold/10 text-luxury-gold border border-luxury-gold/20; }
+  .heading-xl { @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight leading-none; font-family: var(--font-display), serif; }
+  .heading-lg { @apply text-4xl sm:text-5xl md:text-6xl font-light tracking-tight; font-family: var(--font-display), serif; }
+  .heading-md { @apply text-3xl sm:text-4xl md:text-5xl font-light tracking-tight; font-family: var(--font-display), serif; }
+  .text-gradient {
+    background: linear-gradient(135deg, #C9A96E 0%, #F7E7CE 50%, #C9A96E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201, 169, 110, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201, 169, 110, 0.5); }
