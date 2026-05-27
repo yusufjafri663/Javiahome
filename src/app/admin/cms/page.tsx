@@ -1,145 +1,107 @@
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import AdminLayout from '@/components/layout/AdminLayout';
-import { Plus, Edit3, Trash2, Eye, MoreVertical, Search, FileText, Globe, CheckCircle } from 'lucide-react';
+import { Plus, Edit3, Eye, Trash2, Image, FileText, Globe } from 'lucide-react';
+import AdminShell from '@/components/AdminShell';
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
 
 const pages = [
-  { id: 1, title: 'Home Page', slug: '/', status: 'Published', lastModified: '2024-12-15', author: 'Yusuf', views: 12450 },
-  { id: 2, title: 'About Us', slug: '/about', status: 'Published', lastModified: '2024-12-10', author: 'Yusuf', views: 3200 },
-  { id: 3, title: 'Models Catalog', slug: '/models', status: 'Published', lastModified: '2024-12-14', author: 'Admin', views: 8900 },
-  { id: 4, title: 'Process', slug: '/process', status: 'Published', lastModified: '2024-12-08', author: 'Admin', views: 2100 },
-  { id: 5, title: 'Sustainability', slug: '/sustainability', status: 'Draft', lastModified: '2024-12-12', author: 'Admin', views: 0 },
-  { id: 6, title: 'Gallery', slug: '/gallery', status: 'Published', lastModified: '2024-12-11', author: 'Yusuf', views: 5600 },
-  { id: 7, title: 'Blog Landing', slug: '/blog', status: 'Published', lastModified: '2024-12-09', author: 'Admin', views: 4300 },
-  { id: 8, title: 'Contact', slug: '/contact', status: 'Published', lastModified: '2024-12-07', author: 'Admin', views: 1800 },
+  { title: 'Homepage', slug: '/', status: 'Published', updated: 'Nov 15, 2024', views: '12,450' },
+  { title: 'About Us', slug: '/about', status: 'Published', updated: 'Nov 12, 2024', views: '3,200' },
+  { title: 'Models', slug: '/models', status: 'Published', updated: 'Nov 14, 2024', views: '8,900' },
+  { title: 'Process', slug: '/process', status: 'Published', updated: 'Nov 10, 2024', views: '4,100' },
+  { title: 'Sustainability', slug: '/sustainability', status: 'Draft', updated: 'Nov 8, 2024', views: '1,800' },
+  { title: 'Gallery', slug: '/gallery', status: 'Published', updated: 'Nov 13, 2024', views: '6,300' },
+  { title: 'Blog', slug: '/blog', status: 'Published', updated: 'Nov 15, 2024', views: '5,600' },
+];
+
+const mediaStats = [
+  { icon: Image, label: 'Images', value: '248' },
+  { icon: FileText, label: 'Documents', value: '32' },
+  { icon: Globe, label: 'Pages', value: '14' },
 ];
 
 export default function CMSPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [filterStatus, setFilterStatus] = useState('all');
-
-  const filtered = pages.filter((page) => {
-    const matchesSearch = page.title.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = filterStatus === 'all' || page.status.toLowerCase() === filterStatus;
-    return matchesSearch && matchesStatus;
-  });
-
   return (
-    <AdminLayout>
+    <AdminShell>
       <div className="space-y-8">
-        {/* Header */}
-        <motion.div
-          className="flex items-center justify-between"
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-        >
+        <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-display text-white">CMS Pages</h1>
-            <p className="text-white/50 mt-1">Manage website content and pages</p>
+            <h1 className="text-2xl font-serif text-white">Content Management</h1>
+            <p className="text-white/50 text-sm mt-1">Manage your website pages and content.</p>
           </div>
-          <button className="luxury-button text-sm !px-5 !py-3">
+          <button className="px-5 py-2.5 bg-gold text-midnight text-sm font-medium rounded-full hover:bg-gold-light transition-all flex items-center gap-2">
             <Plus className="w-4 h-4" /> New Page
           </button>
-        </motion.div>
+        </div>
 
-        {/* Filters */}
-        <motion.div
-          className="flex flex-col md:flex-row gap-4"
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          transition={{ delay: 0.1 }}
-        >
-          <div className="relative flex-1 max-w-sm">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-            <input
-              type="text"
-              placeholder="Search pages..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="luxury-input !pl-11 !py-3 text-sm"
-            />
-          </div>
-          <div className="flex gap-2">
-            {['all', 'published', 'draft'].map((status) => (
-              <button
-                key={status}
-                onClick={() => setFilterStatus(status)}
-                className={`px-4 py-2 rounded-lg text-sm capitalize transition-all ${
-                  filterStatus === status
-                    ? 'bg-luxury-gold text-white'
-                    : 'bg-white/5 border border-white/10 text-white/60 hover:border-white/30'
-                }`}
-              >
-                {status}
-              </button>
-            ))}
-          </div>
-        </motion.div>
+        {/* Media Stats */}
+        <div className="grid grid-cols-3 gap-6">
+          {mediaStats.map((stat) => (
+            <motion.div
+              key={stat.label}
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              className="bg-surface border border-surface-border rounded-xl p-5 flex items-center gap-4"
+            >
+              <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center">
+                <stat.icon className="w-5 h-5 text-gold" />
+              </div>
+              <div>
+                <div className="text-lg font-serif text-white">{stat.value}</div>
+                <div className="text-xs text-white/50">{stat.label}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
         {/* Pages Table */}
         <motion.div
-          className="luxury-card !p-0 overflow-hidden"
+          variants={fadeUp}
           initial="hidden"
           animate="visible"
-          variants={fadeUp}
-          transition={{ delay: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="bg-surface border border-surface-border rounded-xl p-6"
         >
+          <h2 className="text-lg font-serif text-white mb-4">All Pages</h2>
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/5 bg-white/[0.02]">
-                  <th className="text-left text-xs text-white/40 font-medium py-4 px-6">Page</th>
-                  <th className="text-left text-xs text-white/40 font-medium py-4 px-6">Status</th>
-                  <th className="text-left text-xs text-white/40 font-medium py-4 px-6">Author</th>
-                  <th className="text-left text-xs text-white/40 font-medium py-4 px-6">Views</th>
-                  <th className="text-left text-xs text-white/40 font-medium py-4 px-6">Modified</th>
-                  <th className="text-left text-xs text-white/40 font-medium py-4 px-6">Actions</th>
+                <tr className="border-b border-surface-border">
+                  <th className="text-left py-3 text-white/40 font-normal">Title</th>
+                  <th className="text-left py-3 text-white/40 font-normal">Slug</th>
+                  <th className="text-left py-3 text-white/40 font-normal">Status</th>
+                  <th className="text-left py-3 text-white/40 font-normal">Updated</th>
+                  <th className="text-left py-3 text-white/40 font-normal">Views</th>
+                  <th className="text-right py-3 text-white/40 font-normal">Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((page) => (
-                  <tr key={page.id} className="border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-luxury-gold/10 rounded-lg flex items-center justify-center">
-                          <FileText className="w-4 h-4 text-luxury-gold" />
-                        </div>
-                        <div>
-                          <p className="text-sm text-white font-medium">{page.title}</p>
-                          <p className="text-xs text-white/40">{page.slug}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs ${
+                {pages.map((page) => (
+                  <tr key={page.slug} className="border-b border-surface-border/50">
+                    <td className="py-3 text-white font-medium">{page.title}</td>
+                    <td className="py-3 text-white/50 font-mono text-xs">{page.slug}</td>
+                    <td className="py-3">
+                      <span className={`px-2 py-1 text-xs rounded-full border ${
                         page.status === 'Published'
-                          ? 'bg-green-500/10 text-green-400'
-                          : 'bg-yellow-500/10 text-yellow-400'
+                          ? 'bg-green-500/10 text-green-400 border-green-500/20'
+                          : 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'
                       }`}>
-                        {page.status === 'Published' ? <Globe className="w-3 h-3" /> : <CheckCircle className="w-3 h-3" />}
                         {page.status}
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-sm text-white/60">{page.author}</td>
-                    <td className="py-4 px-6 text-sm text-white/60">{page.views.toLocaleString()}</td>
-                    <td className="py-4 px-6 text-sm text-white/50">{page.lastModified}</td>
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-2">
-                        <button className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-colors">
-                          <Eye className="w-4 h-4" />
-                        </button>
-                        <button className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-colors">
-                          <Edit3 className="w-4 h-4" />
-                        </button>
-                        <button className="p-2 rounded-lg hover:bg-white/5 text-white/40 hover:text-red-400 transition-colors">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                    <td className="py-3 text-white/50">{page.updated}</td>
+                    <td className="py-3 text-white/50">{page.views}</td>
+                    <td className="py-3">
+                      <div className="flex items-center justify-end gap-2">
+                        <button className="p-2 text-white/40 hover:text-gold transition-colors"><Edit3 className="w-4 h-4" /></button>
+                        <button className="p-2 text-white/40 hover:text-gold transition-colors"><Eye className="w-4 h-4" /></button>
+                        <button className="p-2 text-white/40 hover:text-red-400 transition-colors"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     </td>
                   </tr>
@@ -149,6 +111,6 @@ export default function CMSPage() {
           </div>
         </motion.div>
       </div>
-    </AdminLayout>
+    </AdminShell>
   );
 }

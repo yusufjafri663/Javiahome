@@ -2,87 +2,96 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import { faqs } from '@/data/models';
-import { ChevronDown, ArrowRight, MessageCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const faqs = [
+  {
+    question: 'What is a modular home and how is it different from traditional construction?',
+    answer: 'A modular home is built in sections (modules) in a controlled factory environment, then transported and assembled on your site. Unlike traditional brick-and-mortar construction, modular homes offer superior quality control, faster build times (8-12 weeks vs 12-18 months), less waste, and consistent premium finishes.',
+  },
+  {
+    question: 'How long does the entire process take from consultation to move-in?',
+    answer: 'Our standard timeline is 12 weeks from design approval to key handover. This includes 2-3 weeks for design, 4-5 weeks for manufacturing, and 2-3 weeks for site preparation and assembly. Custom or larger homes may take 14-16 weeks.',
+  },
+  {
+    question: 'What warranty do you provide?',
+    answer: 'We provide a comprehensive 25-year structural warranty covering the frame, walls, roof, and all structural components. Additionally, we offer a 10-year warranty on electrical and plumbing systems, and a 5-year warranty on fixtures and finishes.',
+  },
+  {
+    question: 'Can I customize the design of my modular home?',
+    answer: 'Absolutely. Every Javea Home is customizable. You can modify layouts, choose from our curated material palette, add or remove rooms, and personalize finishes. Our architects work closely with you to ensure your home reflects your unique style and needs.',
+  },
+  {
+    question: 'What are the financing options available?',
+    answer: 'We partner with leading banks to offer home loans at competitive rates. EMI options start from ₹23,500/month depending on the model. We also offer a flexible payment schedule tied to project milestones — 30% booking, 40% at manufacturing, 30% at handover.',
+  },
+  {
+    question: 'Do modular homes hold their value and are they durable?',
+    answer: 'Yes. Javea Homes are built to exceed IS standards for structural integrity. Our homes use galvanized steel frames rated for 100+ years, and the modular construction method actually results in stronger joints than traditional building. Property values appreciate at the same or better rates as conventional homes.',
+  },
+];
 
 export default function FAQPage() {
-  const [openId, setOpenId] = useState<string | null>('1');
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <main className="bg-dark-900 min-h-screen">
+    <main className="bg-midnight min-h-screen">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 section-padding">
-        <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">FAQ</span>
-            <h1 className="heading-lg text-white mt-4">
-              Frequently Asked <span className="text-gradient">Questions</span>
+      <section className="pt-40 pb-20 px-6">
+        <div className="max-w-3xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h1 className="text-5xl md:text-6xl font-serif font-light">
+              Frequently <span className="text-gold">Asked</span>
             </h1>
-            <p className="text-xl text-white/60 mt-4 max-w-2xl">
-              Everything you need to know about modular homes, our process, and working with Javea Home.
+            <p className="mt-4 text-white/60">
+              Everything you need to know about Javea Home and modular construction.
             </p>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Accordion */}
-      <section className="pb-24 section-padding">
-        <div className="max-w-3xl mx-auto space-y-4">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={faq.id}
-              className="luxury-card !p-0 overflow-hidden"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-            >
-              <button
-                onClick={() => setOpenId(openId === faq.id ? null : faq.id)}
-                className="w-full flex items-center justify-between p-6 text-left"
+          <div className="space-y-4">
+            {faqs.map((faq, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.08 }}
+                className="bg-surface border border-surface-border rounded-2xl overflow-hidden"
               >
-                <span className="text-white font-medium pr-4">{faq.question}</span>
-                <ChevronDown
-                  className={`w-5 h-5 text-luxury-gold flex-shrink-0 transition-transform ${
-                    openId === faq.id ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {openId === faq.id && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  className="px-6 pb-6"
+                <button
+                  onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                  className="w-full flex items-center justify-between p-6 text-left"
                 >
-                  <p className="text-white/70 border-t border-white/5 pt-4">{faq.answer}</p>
-                </motion.div>
-              )}
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="pb-24 section-padding">
-        <div className="max-w-4xl mx-auto text-center luxury-card !p-12">
-          <MessageCircle className="w-10 h-10 text-luxury-gold mx-auto mb-4" />
-          <h2 className="text-2xl font-display text-white mb-4">Still Have Questions?</h2>
-          <p className="text-white/60 mb-8">Our team is here to help. Get in touch for personalized answers.</p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact" className="luxury-button">
-              Contact Us <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link href="/consultation" className="luxury-button-outline">
-              Book a Call
-            </Link>
+                  <span className="text-white font-medium pr-4">{faq.question}</span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-gold flex-shrink-0 transition-transform duration-300 ${
+                      openIndex === i ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                <div
+                  className={`overflow-hidden transition-all duration-300 ${
+                    openIndex === i ? 'max-h-96 pb-6' : 'max-h-0'
+                  }`}
+                >
+                  <p className="px-6 text-sm text-white/60 leading-relaxed">{faq.answer}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

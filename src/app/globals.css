@@ -2,63 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html { scroll-behavior: smooth; }
-  body {
-    background-color: #0A0A0F;
-    color: #ffffff;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  ::selection { background-color: rgba(201, 169, 110, 0.3); }
+body {
+  background-color: #0B0B12;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer components {
-  .luxury-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 transition-all duration-500;
-  }
-  .luxury-card:hover {
-    border-color: rgba(201, 169, 110, 0.3);
-    box-shadow: 0 25px 50px -12px rgba(201, 169, 110, 0.05);
-  }
-  .luxury-button {
-    @apply px-8 py-4 bg-[#C9A96E] text-white font-medium rounded-full transition-all duration-300 inline-flex items-center gap-2;
-  }
-  .luxury-button:hover {
-    background-color: #B08D57;
-    box-shadow: 0 10px 25px rgba(201, 169, 110, 0.2);
-    transform: translateY(-2px);
-  }
-  .luxury-button-outline {
-    @apply px-8 py-4 border-2 border-[#C9A96E] text-[#C9A96E] font-medium rounded-full transition-all duration-300 inline-flex items-center gap-2;
-  }
-  .luxury-button-outline:hover {
-    background-color: #C9A96E;
-    color: #ffffff;
-  }
-  .luxury-input {
-    @apply w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white transition-all duration-300;
-  }
-  .luxury-input::placeholder { color: rgba(255,255,255,0.4); }
-  .luxury-input:focus {
-    outline: none;
-    border-color: rgba(201, 169, 110, 0.5);
-    box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.1);
-  }
-  .section-padding { @apply px-4 sm:px-6 lg:px-8 xl:px-16 2xl:px-24; }
-  .heading-xl { @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight leading-none; font-family: var(--font-display), serif; }
-  .heading-lg { @apply text-4xl sm:text-5xl md:text-6xl font-light tracking-tight; font-family: var(--font-display), serif; }
-  .heading-md { @apply text-3xl sm:text-4xl md:text-5xl font-light tracking-tight; font-family: var(--font-display), serif; }
-  .text-gradient {
-    background: linear-gradient(135deg, #C9A96E 0%, #F7E7CE 50%, #C9A96E 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+::selection {
+  background: rgba(201, 169, 110, 0.3);
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(201, 169, 110, 0.3); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(201, 169, 110, 0.5); }
+::-webkit-scrollbar-thumb { background: rgba(201, 169, 110, 0.3); border-radius: 10px; }

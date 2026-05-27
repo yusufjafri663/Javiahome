@@ -1,186 +1,141 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import AdminLayout from '@/components/layout/AdminLayout';
-import { DollarSign, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight, FileText, PieChart, Download } from 'lucide-react';
+import { DollarSign, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import AdminShell from '@/components/AdminShell';
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const kpis = [
+  { title: 'Total Revenue', value: '₹4.2Cr', change: '+12.5%', trend: 'up' },
+  { title: 'Total Expenses', value: '₹2.8Cr', change: '+8.3%', trend: 'up' },
+  { title: 'Net Profit', value: '₹1.4Cr', change: '+18.2%', trend: 'up' },
+  { title: 'Pending Payments', value: '₹65L', change: '-5.1%', trend: 'down' },
+];
 
 const revenueData = [
-  { month: 'Jul', revenue: 2.1 },
-  { month: 'Aug', revenue: 2.8 },
-  { month: 'Sep', revenue: 3.2 },
-  { month: 'Oct', revenue: 3.8 },
-  { month: 'Nov', revenue: 4.1 },
-  { month: 'Dec', revenue: 4.5 },
+  { month: 'Jun', revenue: 45, expense: 30 },
+  { month: 'Jul', revenue: 52, expense: 35 },
+  { month: 'Aug', revenue: 48, expense: 32 },
+  { month: 'Sep', revenue: 61, expense: 38 },
+  { month: 'Oct', revenue: 58, expense: 36 },
+  { month: 'Nov', revenue: 72, expense: 42 },
 ];
 
 const transactions = [
-  { id: 1, description: 'Client Payment — Vikram Singh', type: 'Income', amount: '₹45,00,000', date: '2024-12-15', category: 'Client Payment' },
-  { id: 2, description: 'Vendor — Timber Supply Co', type: 'Expense', amount: '₹12,50,000', date: '2024-12-14', category: 'Materials' },
-  { id: 3, description: 'Client Payment — Priya Mehta', type: 'Income', amount: '₹30,00,000', date: '2024-12-13', category: 'Client Payment' },
-  { id: 4, description: 'Payroll — December', type: 'Expense', amount: '₹28,00,000', date: '2024-12-12', category: 'Payroll' },
-  { id: 5, description: 'Equipment — CNC Machine Lease', type: 'Expense', amount: '₹4,50,000', date: '2024-12-11', category: 'Equipment' },
-  { id: 6, description: 'Client Payment — Arjun Reddy', type: 'Income', amount: '₹18,00,000', date: '2024-12-10', category: 'Client Payment' },
-  { id: 7, description: 'Marketing — Google Ads', type: 'Expense', amount: '₹3,20,000', date: '2024-12-09', category: 'Marketing' },
+  { desc: 'Payment from Vikram Patel - Aurora', amount: '+₹25,50,000', date: 'Nov 15', type: 'income' },
+  { desc: 'Vendor Payment - Steel Supplier', amount: '-₹8,20,000', date: 'Nov 14', type: 'expense' },
+  { desc: 'Payment from Suresh Kumar - Horizon', amount: '+₹17,00,000', date: 'Nov 13', type: 'income' },
+  { desc: 'Factory Electricity & Utilities', amount: '-₹3,45,000', date: 'Nov 12', type: 'expense' },
+  { desc: 'Payment from Ananya Gupta - Zenith', amount: '+₹34,00,000', date: 'Nov 11', type: 'income' },
+  { desc: 'Employee Salaries - November', amount: '-₹12,80,000', date: 'Nov 10', type: 'expense' },
 ];
 
-const expenseBreakdown = [
-  { category: 'Materials', percentage: 42, amount: '₹1.89Cr' },
-  { category: 'Payroll', percentage: 28, amount: '₹1.26Cr' },
-  { category: 'Equipment', percentage: 12, amount: '₹54L' },
-  { category: 'Marketing', percentage: 8, amount: '₹36L' },
-  { category: 'Operations', percentage: 10, amount: '₹45L' },
-];
-
-export default function FinanceDashboardPage() {
-  const maxRevenue = Math.max(...revenueData.map((d) => d.revenue));
-
+export default function FinanceDashboard() {
   return (
-    <AdminLayout>
+    <AdminShell>
       <div className="space-y-8">
-        {/* Header */}
-        <motion.div
-          className="flex items-center justify-between"
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-        >
-          <div>
-            <h1 className="text-2xl font-display text-white">Finance Dashboard</h1>
-            <p className="text-white/50 mt-1">Revenue, expenses, and financial overview</p>
-          </div>
-          <button className="luxury-button-outline text-sm !px-4 !py-2">
-            <Download className="w-4 h-4" /> Export Report
-          </button>
-        </motion.div>
+        <div>
+          <h1 className="text-2xl font-serif text-white">Finance Overview</h1>
+          <p className="text-white/50 text-sm mt-1">Revenue, expenses, and financial health.</p>
+        </div>
 
-        {/* Stats */}
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-6"
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          transition={{ delay: 0.1 }}
-        >
-          {[
-            { label: 'Revenue (MTD)', value: '₹4.5Cr', change: '+12%', trend: 'up', icon: TrendingUp },
-            { label: 'Expenses (MTD)', value: '₹2.8Cr', change: '+5%', trend: 'up', icon: TrendingDown },
-            { label: 'Net Profit', value: '₹1.7Cr', change: '+22%', trend: 'up', icon: DollarSign },
-            { label: 'Pending Invoices', value: '₹85L', change: '12 invoices', trend: 'neutral', icon: FileText },
-          ].map((stat) => (
-            <div key={stat.label} className="luxury-card !p-5">
-              <div className="flex items-center justify-between mb-2">
-                <stat.icon className="w-5 h-5 text-luxury-gold" />
-                {stat.trend !== 'neutral' && (
-                  <span className={`flex items-center gap-1 text-xs ${stat.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
-                    {stat.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                    {stat.change}
-                  </span>
-                )}
+        {/* KPIs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {kpis.map((kpi, i) => (
+            <motion.div
+              key={kpi.title}
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="bg-surface border border-surface-border rounded-xl p-6"
+            >
+              <DollarSign className="w-5 h-5 text-gold mb-3" />
+              <div className="text-2xl font-serif text-white">{kpi.value}</div>
+              <div className="flex items-center justify-between mt-2">
+                <span className="text-xs text-white/40">{kpi.title}</span>
+                <span className={`flex items-center gap-0.5 text-xs ${kpi.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
+                  {kpi.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                  {kpi.change}
+                </span>
               </div>
-              <p className="text-xl font-display text-white">{stat.value}</p>
-              <p className="text-xs text-white/50 mt-1">{stat.label}</p>
-            </div>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Revenue Chart */}
+        {/* Revenue Chart (Simplified bars) */}
         <motion.div
-          className="luxury-card"
+          variants={fadeUp}
           initial="hidden"
           animate="visible"
-          variants={fadeUp}
-          transition={{ delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="bg-surface border border-surface-border rounded-xl p-6"
         >
-          <h3 className="text-lg font-display text-white mb-6">Revenue Trend (6 Months)</h3>
+          <h2 className="text-lg font-serif text-white mb-6">Revenue vs Expenses (₹ Lakhs)</h2>
           <div className="flex items-end gap-4 h-48">
             {revenueData.map((d) => (
               <div key={d.month} className="flex-1 flex flex-col items-center gap-2">
-                <span className="text-xs text-white/50">₹{d.revenue}Cr</span>
-                <div className="w-full relative">
+                <div className="w-full flex gap-1 items-end justify-center h-40">
                   <div
-                    className="w-full bg-gradient-to-t from-luxury-gold to-luxury-bronze rounded-t-lg transition-all"
-                    style={{ height: `${(d.revenue / maxRevenue) * 140}px` }}
+                    className="w-5 bg-gold rounded-t"
+                    style={{ height: `${(d.revenue / 80) * 100}%` }}
+                    title={`Revenue: ₹${d.revenue}L`}
+                  />
+                  <div
+                    className="w-5 bg-white/20 rounded-t"
+                    style={{ height: `${(d.expense / 80) * 100}%` }}
+                    title={`Expense: ₹${d.expense}L`}
                   />
                 </div>
                 <span className="text-xs text-white/40">{d.month}</span>
               </div>
             ))}
           </div>
+          <div className="flex items-center gap-6 mt-4 justify-center">
+            <div className="flex items-center gap-2 text-xs text-white/50">
+              <div className="w-3 h-3 rounded-sm bg-gold" /> Revenue
+            </div>
+            <div className="flex items-center gap-2 text-xs text-white/50">
+              <div className="w-3 h-3 rounded-sm bg-white/20" /> Expenses
+            </div>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Transactions */}
-          <motion.div
-            className="luxury-card"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ delay: 0.3 }}
-          >
-            <h3 className="text-lg font-display text-white mb-6">Recent Transactions</h3>
-            <div className="space-y-3">
-              {transactions.map((tx) => (
-                <div key={tx.id} className="flex items-center justify-between p-3 bg-white/[0.02] rounded-xl">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                      tx.type === 'Income' ? 'bg-green-500/10' : 'bg-red-500/10'
-                    }`}>
-                      {tx.type === 'Income' ? (
-                        <ArrowDownRight className="w-4 h-4 text-green-400" />
-                      ) : (
-                        <ArrowUpRight className="w-4 h-4 text-red-400" />
-                      )}
-                    </div>
-                    <div>
-                      <p className="text-sm text-white truncate max-w-[200px]">{tx.description}</p>
-                      <p className="text-xs text-white/40">{tx.date}</p>
-                    </div>
+        {/* Recent Transactions */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="bg-surface border border-surface-border rounded-xl p-6"
+        >
+          <h2 className="text-lg font-serif text-white mb-6">Recent Transactions</h2>
+          <div className="space-y-3">
+            {transactions.map((t, i) => (
+              <div key={i} className="flex items-center justify-between p-3 bg-midnight rounded-lg border border-surface-border">
+                <div className="flex items-center gap-3">
+                  {t.type === 'income' ? (
+                    <TrendingUp className="w-4 h-4 text-green-400" />
+                  ) : (
+                    <TrendingDown className="w-4 h-4 text-red-400" />
+                  )}
+                  <div>
+                    <p className="text-sm text-white/80">{t.desc}</p>
+                    <p className="text-xs text-white/30">{t.date}</p>
                   </div>
-                  <span className={`text-sm font-medium ${tx.type === 'Income' ? 'text-green-400' : 'text-red-400'}`}>
-                    {tx.type === 'Income' ? '+' : '-'}{tx.amount}
-                  </span>
                 </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Expense Breakdown */}
-          <motion.div
-            className="luxury-card"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ delay: 0.4 }}
-          >
-            <h3 className="text-lg font-display text-white mb-6 flex items-center gap-2">
-              <PieChart className="w-5 h-5 text-luxury-gold" /> Expense Breakdown
-            </h3>
-            <div className="space-y-4">
-              {expenseBreakdown.map((item) => (
-                <div key={item.category}>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-white/70">{item.category}</span>
-                    <span className="text-sm text-white">{item.amount}</span>
-                  </div>
-                  <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full bg-luxury-gold/70 rounded-full" style={{ width: `${item.percentage}%` }} />
-                  </div>
-                  <p className="text-xs text-white/30 mt-1 text-right">{item.percentage}%</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-white/5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-white/60">Total Expenses (MTD)</span>
-                <span className="text-lg font-display text-white">₹4.50 Cr</span>
+                <span className={`text-sm font-medium ${t.type === 'income' ? 'text-green-400' : 'text-red-400'}`}>
+                  {t.amount}
+                </span>
               </div>
-            </div>
-          </motion.div>
-        </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
-    </AdminLayout>
+    </AdminShell>
   );
 }

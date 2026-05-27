@@ -1,158 +1,90 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import { Leaf, Recycle, Droplets, Sun, Wind, TreePine, Zap, ArrowRight } from 'lucide-react';
+import { Recycle, Sun, Droplets, Wind, TreePine, Leaf } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
 
-const ecoMetrics = [
-  { value: '90%', label: 'Less Construction Waste', icon: Recycle },
-  { value: '60%', label: 'Energy Savings', icon: Zap },
-  { value: '40%', label: 'Water Conservation', icon: Droplets },
-  { value: '70%', label: 'Faster Construction', icon: Wind },
+const impactNumbers = [
+  { value: '90%', label: 'Less Construction Waste' },
+  { value: '60%', label: 'Carbon Reduction' },
+  { value: '40%', label: 'Energy Savings' },
+  { value: '100%', label: 'Recyclable Materials' },
 ];
 
-const sustainabilityFeatures = [
-  {
-    icon: Sun,
-    title: 'Solar Integration',
-    description: 'Every home designed for optimal solar panel placement with built-in inverter space and battery storage.',
-  },
-  {
-    icon: Droplets,
-    title: 'Rainwater Harvesting',
-    description: 'Integrated rainwater collection systems with filtration for garden and non-potable use.',
-  },
-  {
-    icon: Recycle,
-    title: 'Recycled Materials',
-    description: '30% of building materials sourced from recycled steel, reclaimed wood, and eco-friendly composites.',
-  },
-  {
-    icon: Wind,
-    title: 'Natural Ventilation',
-    description: 'Computational fluid dynamics ensures optimal air flow, reducing HVAC dependency by 40%.',
-  },
-  {
-    icon: TreePine,
-    title: 'Green Walls & Roofs',
-    description: 'Living walls and green roof options that improve insulation and local biodiversity.',
-  },
-  {
-    icon: Leaf,
-    title: 'Zero Waste Factory',
-    description: 'Our manufacturing facility recycles 99% of production waste. Target: zero waste to landfill by 2025.',
-  },
+const features = [
+  { icon: Recycle, title: 'Eco Materials', desc: 'All materials sourced from certified sustainable suppliers. Steel is recycled, wood is FSC-certified, and insulation is made from natural fibers.' },
+  { icon: Sun, title: 'Solar Integration', desc: 'Every home comes solar-ready with optional integrated photovoltaic panels generating up to 8kW of clean energy.' },
+  { icon: Droplets, title: 'Water Systems', desc: 'Advanced rainwater harvesting and greywater recycling systems reduce water consumption by up to 60%.' },
+  { icon: Wind, title: 'Smart Ventilation', desc: 'Passive cooling design with cross-ventilation reduces the need for air conditioning by up to 45%.' },
+  { icon: TreePine, title: 'Zero Waste Factory', desc: 'Our manufacturing facility operates on a zero-waste principle. 99.7% of all materials are used or recycled.' },
+  { icon: Leaf, title: 'Net Zero Ready', desc: 'Our premium models achieve net-zero energy certification, producing as much energy as they consume annually.' },
 ];
 
 export default function SustainabilityPage() {
   return (
-    <main className="bg-dark-900 min-h-screen">
+    <main className="bg-midnight min-h-screen">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-20 section-padding">
-        <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">Sustainability</span>
-            <h1 className="heading-lg text-white mt-4">
-              Building a <span className="text-gradient">Greener</span> Future
-            </h1>
-            <p className="text-xl text-white/60 mt-6 max-w-2xl">
-              Luxury and sustainability aren&apos;t opposites — they&apos;re our promise. Every Javea home is designed to minimize environmental impact while maximizing comfort.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Eco Metrics */}
-      <section className="py-24 section-padding bg-dark-800/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {ecoMetrics.map((metric, index) => (
-              <motion.div
-                key={metric.label}
-                className="text-center"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <metric.icon className="w-10 h-10 text-luxury-gold mx-auto mb-4" />
-                <p className="text-4xl font-display text-white">{metric.value}</p>
-                <p className="text-sm text-white/50 mt-2">{metric.label}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features Grid */}
-      <section className="py-24 section-padding">
+      <section className="pt-40 pb-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            className="text-center mb-16"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-20"
           >
-            <h2 className="heading-md text-white">Eco Features in Every Home</h2>
-            <p className="text-white/60 mt-4 max-w-xl mx-auto">
-              Sustainability is built into our DNA, not bolted on as an afterthought.
+            <h1 className="text-5xl md:text-6xl font-serif font-light">
+              Building <span className="text-gold">Sustainably</span>
+            </h1>
+            <p className="mt-4 text-white/60 max-w-xl mx-auto">
+              Luxury without compromise. Our commitment to the environment is woven into every module we produce.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {sustainabilityFeatures.map((feature, index) => (
+          {/* Impact Numbers */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-24">
+            {impactNumbers.map((item, i) => (
               <motion.div
-                key={feature.title}
-                className="luxury-card"
+                key={item.label}
+                variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="text-center p-8 bg-surface border border-surface-border rounded-2xl"
               >
-                <div className="w-12 h-12 bg-luxury-gold/10 rounded-xl flex items-center justify-center mb-4">
-                  <feature.icon className="w-6 h-6 text-luxury-gold" />
-                </div>
-                <h3 className="text-lg font-display text-white mb-2">{feature.title}</h3>
-                <p className="text-white/60 text-sm">{feature.description}</p>
+                <div className="text-3xl md:text-4xl font-serif text-gold">{item.value}</div>
+                <div className="mt-2 text-sm text-white/50">{item.label}</div>
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Commitment */}
-      <section className="py-24 section-padding bg-dark-800/50">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-            <TreePine className="w-12 h-12 text-luxury-gold mx-auto mb-6" />
-            <h2 className="heading-md text-white mb-6">Our 2030 Commitment</h2>
-            <div className="space-y-4 text-white/70 text-lg">
-              <p>Zero waste to landfill from all manufacturing operations.</p>
-              <p>100% renewable energy in our factories.</p>
-              <p>Plant 10,000 trees for every 1,000 homes delivered.</p>
-              <p>Carbon-negative operations by 2028.</p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 section-padding">
-        <div className="max-w-4xl mx-auto text-center luxury-card !p-12">
-          <h2 className="text-2xl font-display text-white mb-4">Build Green, Live Luxuriously</h2>
-          <p className="text-white/60 mb-8">Explore our eco-friendly homes that don&apos;t compromise on luxury.</p>
-          <Link href="/models" className="luxury-button">
-            Explore Eco Models <ArrowRight className="w-5 h-5" />
-          </Link>
+          {/* Features Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((item, i) => (
+              <motion.div
+                key={item.title}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="bg-surface border border-surface-border rounded-2xl p-8 hover:border-gold/30 transition-all duration-500"
+              >
+                <div className="w-14 h-14 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center mb-6">
+                  <item.icon className="w-6 h-6 text-gold" />
+                </div>
+                <h3 className="text-lg font-serif text-white mb-3">{item.title}</h3>
+                <p className="text-sm text-white/60 leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 

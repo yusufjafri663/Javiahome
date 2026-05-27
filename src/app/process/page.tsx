@@ -1,118 +1,86 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import { processSteps } from '@/data/models';
-import { ArrowRight, Clock, CheckCircle } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const steps = [
+  { num: '01', emoji: '💬', title: 'Initial Consultation', desc: 'Meet with our design consultants to discuss your vision, preferences, budget, and timeline. We listen intently to understand your dream home.', duration: 'Day 1-3' },
+  { num: '02', emoji: '📐', title: 'Custom Design', desc: 'Our architects create bespoke blueprints tailored to your lifestyle. Iterative revisions ensure every detail is perfect before manufacturing begins.', duration: 'Week 1-2' },
+  { num: '03', emoji: '✅', title: 'Design Approval', desc: 'Review 3D renders, material selections, and final specifications. Once approved, your home enters our production queue.', duration: 'Week 2-3' },
+  { num: '04', emoji: '🏗️', title: 'Site Preparation', desc: 'While your home is manufactured, our ground team prepares your site — foundation, utilities, and landscaping groundwork.', duration: 'Week 3-5' },
+  { num: '05', emoji: '🏭', title: 'Factory Manufacturing', desc: 'Precision engineering in our state-of-the-art facility. Each module passes 47-point quality inspection before dispatch.', duration: 'Week 4-8' },
+  { num: '06', emoji: '🚛', title: 'Module Transport', desc: 'Completed modules are carefully wrapped and transported to your site using specialized logistics designed for oversize loads.', duration: 'Week 8-9' },
+  { num: '07', emoji: '🔧', title: 'On-Site Assembly', desc: 'Our expert installation team assembles and connects all modules, integrating plumbing, electrical, and HVAC systems seamlessly.', duration: 'Week 9-11' },
+  { num: '08', emoji: '🎉', title: 'Handover & Warranty', desc: 'Final walkthrough, quality sign-off, and key handover. Your 25-year warranty begins. Welcome to your new Javea Home.', duration: 'Week 12' },
+];
 
 export default function ProcessPage() {
   return (
-    <main className="bg-dark-900 min-h-screen">
+    <main className="bg-midnight min-h-screen">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-32 pb-20 section-padding">
-        <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">Our Process</span>
-            <h1 className="heading-lg text-white mt-4">
-              From Vision to <span className="text-gradient">Reality</span>
+      <section className="pt-40 pb-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-20"
+          >
+            <h1 className="text-5xl md:text-6xl font-serif font-light">
+              Our <span className="text-gold">Process</span>
             </h1>
-            <p className="text-xl text-white/60 mt-6 max-w-2xl">
-              Our streamlined 8-step process ensures your dream home is delivered with precision, on time, and on budget.
+            <p className="mt-4 text-white/60 max-w-xl mx-auto">
+              From initial consultation to key handover, your journey with Javea Home is seamless, transparent, and exciting.
             </p>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Timeline */}
-      <section className="py-24 section-padding">
-        <div className="max-w-4xl mx-auto">
+          {/* Timeline */}
           <div className="relative">
-            {/* Vertical Line */}
-            <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-luxury-gold/50 via-luxury-gold/20 to-transparent hidden md:block" />
+            {/* Center Line */}
+            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-surface-border hidden md:block" />
 
-            <div className="space-y-12">
-              {processSteps.map((step, index) => (
+            <div className="space-y-16">
+              {steps.map((step, i) => (
                 <motion.div
-                  key={step.step}
-                  className="relative flex gap-8"
+                  key={step.num}
+                  variants={fadeUp}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  variants={fadeUp}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className={`relative flex flex-col md:flex-row items-center gap-8 ${
+                    i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+                  }`}
                 >
-                  {/* Step Number */}
-                  <div className="hidden md:flex flex-shrink-0 w-16 h-16 rounded-full bg-dark-800 border-2 border-luxury-gold/30 items-center justify-center z-10">
-                    <span className="text-luxury-gold font-display text-lg">{step.step}</span>
-                  </div>
-
                   {/* Content */}
-                  <div className="luxury-card flex-1">
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <span className="md:hidden text-luxury-gold font-mono text-sm">Step {step.step}</span>
-                        <h3 className="text-xl font-display text-white">{step.title}</h3>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-white/50 bg-white/5 px-3 py-1 rounded-full">
-                        <Clock className="w-3.5 h-3.5" />
+                  <div className={`flex-1 ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                    <div className="bg-surface border border-surface-border rounded-2xl p-8">
+                      <div className="text-3xl mb-3">{step.emoji}</div>
+                      <span className="text-gold font-serif text-lg">{step.num}</span>
+                      <h3 className="text-xl font-serif text-white mt-2 mb-3">{step.title}</h3>
+                      <p className="text-sm text-white/60 leading-relaxed">{step.desc}</p>
+                      <span className="inline-block mt-4 px-3 py-1 text-xs bg-gold/10 text-gold rounded-full border border-gold/20">
                         {step.duration}
-                      </div>
-                    </div>
-                    <p className="text-white/70">{step.description}</p>
-
-                    {/* Icon */}
-                    <div className="mt-4 flex items-center gap-2">
-                      <span className="text-2xl">{step.icon}</span>
-                      <CheckCircle className="w-5 h-5 text-green-500/50" />
+                      </span>
                     </div>
                   </div>
+
+                  {/* Center dot */}
+                  <div className="hidden md:flex w-4 h-4 rounded-full bg-gold border-4 border-midnight z-10 flex-shrink-0" />
+
+                  {/* Spacer */}
+                  <div className="flex-1 hidden md:block" />
                 </motion.div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Summary */}
-      <section className="py-24 section-padding bg-dark-800/50">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            <div className="luxury-card text-center">
-              <p className="text-3xl font-display text-luxury-gold">4-18</p>
-              <p className="text-white/60 mt-2">Weeks Total Timeline</p>
-            </div>
-            <div className="luxury-card text-center">
-              <p className="text-3xl font-display text-luxury-gold">200+</p>
-              <p className="text-white/60 mt-2">Quality Checkpoints</p>
-            </div>
-            <div className="luxury-card text-center">
-              <p className="text-3xl font-display text-luxury-gold">100%</p>
-              <p className="text-white/60 mt-2">Transparent Tracking</p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 section-padding">
-        <div className="max-w-4xl mx-auto text-center luxury-card !p-12">
-          <h2 className="text-2xl font-display text-white mb-4">Ready to Start Your Journey?</h2>
-          <p className="text-white/60 mb-8">Begin with a free consultation. Your dream home is just 8 steps away.</p>
-          <Link href="/consultation" className="luxury-button">
-            Book Free Consultation <ArrowRight className="w-5 h-5" />
-          </Link>
         </div>
       </section>
 

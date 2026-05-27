@@ -2,330 +2,291 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import { featuredModels, homeCategories, processSteps, testimonials } from '@/data/models';
-import { ArrowRight, ArrowDown, Play, Star, Shield, Clock, Leaf, Award, Bed, Bath, Maximize, Zap, ChevronRight, Quote } from 'lucide-react';
+import { ArrowRight, Clock, Shield, Leaf, Award, Star, Bed, Maximize, ArrowUpRight } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const stats = [
+  { value: '200+', label: 'Homes Delivered' },
+  { value: '12', label: 'Weeks Build Time' },
+  { value: '25yr', label: 'Structural Warranty' },
+  { value: '98%', label: 'Client Satisfaction' },
+];
+
+const models = [
+  { name: 'Aurora', tagline: 'Luxury Redefined', area: '2,400 sq ft', beds: 4, price: '₹85L', emoji: '🏛️' },
+  { name: 'Zenith', tagline: 'Peak Living', area: '3,200 sq ft', beds: 5, price: '₹1.2Cr', emoji: '✨' },
+  { name: 'Nomad', tagline: 'Compact Elegance', area: '800 sq ft', beds: 2, price: '₹32L', emoji: '🌿' },
+];
+
+const benefits = [
+  { icon: Clock, title: '60% Faster', desc: 'Factory precision means your home is ready in weeks, not months.' },
+  { icon: Shield, title: '25yr Warranty', desc: 'Industry-leading structural warranty for complete peace of mind.' },
+  { icon: Leaf, title: '90% Less Waste', desc: 'Sustainable manufacturing with minimal environmental impact.' },
+  { icon: Award, title: 'Premium Quality', desc: 'Every module passes 47-point quality inspection before delivery.' },
+];
+
+const steps = [
+  { num: '01', title: 'Consultation', desc: 'Discuss your vision with our architects' },
+  { num: '02', title: 'Design', desc: 'Custom blueprints tailored to your lifestyle' },
+  { num: '03', title: 'Manufacturing', desc: 'Precision engineering in our smart factory' },
+  { num: '04', title: 'Installation', desc: 'Seamless assembly on your prepared site' },
+];
+
+const testimonials = [
+  { stars: 5, text: 'Javea Home transformed our dream into reality. The quality exceeded every expectation we had. Truly a masterpiece.', name: 'Arjun & Priya Sharma', location: 'Bangalore' },
+  { stars: 5, text: 'From consultation to move-in, the process was seamless. Our home was ready in just 10 weeks with impeccable finish.', name: 'Rajesh Menon', location: 'Kerala' },
+];
 
 export default function HomePage() {
   return (
-    <main className="bg-dark-900 min-h-screen">
+    <main className="bg-midnight min-h-screen">
       <Navbar />
 
-      {/* Hero Section */}
+      {/* HERO */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-dark-900 via-dark-800 to-dark-900" />
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-luxury-gold/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-luxury-gold/3 rounded-full blur-3xl" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
-            <span className="inline-block px-4 py-2 bg-luxury-gold/10 border border-luxury-gold/20 rounded-full text-luxury-gold text-sm font-medium mb-8">
-              Precision-Engineered Luxury Living
-            </span>
-          </motion.div>
-
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,169,110,0.05)_0%,_transparent_70%)]" />
+        
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-20">
           <motion.h1
-            className="heading-xl text-white mb-6"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="text-5xl md:text-7xl lg:text-8xl font-serif font-light leading-tight"
           >
-            Homes Built For
+            <span className="text-white/90">Redefining</span>
             <br />
-            <span className="text-gradient">Tomorrow</span>
+            <span className="bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
+              Modern Living
+            </span>
           </motion.h1>
 
           <motion.p
-            className="text-xl text-white/60 max-w-2xl mx-auto mb-10"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-8 text-lg md:text-xl text-white/60 max-w-2xl mx-auto font-light leading-relaxed"
           >
-            Modular luxury homes delivered in weeks, not months. Designed by architects, built in factories, assembled on your land.
+            Precision-engineered modular homes that blend architectural excellence
+            with sustainable innovation. Built for those who demand extraordinary.
           </motion.p>
 
           <motion.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link href="/models" className="luxury-button">
-              Explore Models <ArrowRight className="w-5 h-5" />
+            <Link
+              href="/models"
+              className="px-8 py-4 bg-gold text-midnight font-medium rounded-full hover:bg-gold-light transition-all duration-300 flex items-center gap-2"
+            >
+              Explore Collection
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/consultation" className="luxury-button-outline">
-              <Play className="w-5 h-5" /> Watch Our Story
+            <Link
+              href="/process"
+              className="px-8 py-4 border border-white/20 text-white rounded-full hover:border-gold/50 hover:text-gold transition-all duration-300"
+            >
+              Our Process
             </Link>
           </motion.div>
 
+          {/* Stats */}
           <motion.div
-            className="flex items-center justify-center"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16"
           >
-            <ArrowDown className="w-6 h-6 text-luxury-gold animate-bounce" />
-          </motion.div>
-        </div>
-
-        {/* Stats Bar */}
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 bg-dark-800/80 backdrop-blur-xl border-t border-white/5"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { label: 'Homes Delivered', value: '500+' },
-              { label: 'Delivery Time', value: '4-16 Weeks' },
-              { label: 'Client Satisfaction', value: '98.5%' },
-              { label: 'Waste Reduction', value: '90%' },
-            ].map((stat) => (
+            {stats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="text-2xl font-display text-luxury-gold">{stat.value}</div>
-                <div className="text-sm text-white/50 mt-1">{stat.label}</div>
+                <div className="text-3xl md:text-4xl font-serif text-gold">{stat.value}</div>
+                <div className="mt-2 text-sm text-white/50">{stat.label}</div>
               </div>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
-      {/* Featured Models */}
-      <section className="py-24 section-padding">
+      {/* FEATURED MODELS */}
+      <section className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            className="text-center mb-16"
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={fadeUp}
             transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">Our Collection</span>
-            <h2 className="heading-md text-white mt-4">Featured Models</h2>
-            <p className="text-white/60 mt-4 max-w-xl mx-auto">
-              Each model is a masterpiece of engineering and design, crafted for discerning homeowners.
+            <h2 className="text-4xl md:text-5xl font-serif font-light">
+              Featured <span className="text-gold">Models</span>
+            </h2>
+            <p className="mt-4 text-white/60 max-w-xl mx-auto">
+              Each home is a masterpiece of engineering and design, crafted for modern living.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredModels.map((model, index) => (
+          <div className="grid md:grid-cols-3 gap-8">
+            {models.map((model, i) => (
               <motion.div
-                key={model.id}
-                className="luxury-card group cursor-pointer"
+                key={model.name}
+                variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: i * 0.15 }}
+                className="group bg-surface border border-surface-border rounded-2xl p-8 hover:border-gold/30 transition-all duration-500 hover:scale-[1.02]"
               >
-                {/* Image Placeholder */}
-                <div className="relative h-48 bg-gradient-to-br from-dark-600 to-dark-700 rounded-xl mb-6 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center text-white/20 text-4xl">
-                    {model.name.charAt(0)}
-                  </div>
-                  {model.isNew && (
-                    <span className="absolute top-3 right-3 px-2 py-1 bg-luxury-gold text-white text-xs rounded-full">New</span>
-                  )}
+                <div className="text-6xl mb-6">{model.emoji}</div>
+                <h3 className="text-2xl font-serif text-white">{model.name}</h3>
+                <p className="text-gold/80 text-sm mt-1">{model.tagline}</p>
+                <div className="mt-6 flex items-center gap-4 text-sm text-white/50">
+                  <span className="flex items-center gap-1"><Maximize className="w-3.5 h-3.5" /> {model.area}</span>
+                  <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5" /> {model.beds} Beds</span>
                 </div>
-
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs text-luxury-gold uppercase tracking-wider">{model.category.replace('-', ' ')}</span>
-                </div>
-                <h3 className="text-xl font-display text-white group-hover:text-luxury-gold transition-colors">{model.name}</h3>
-                <p className="text-sm text-white/40 mt-1 italic">{model.tagline}</p>
-                <p className="text-sm text-white/60 mt-3 line-clamp-2">{model.description}</p>
-
-                <div className="flex items-center gap-4 mt-4 pt-4 border-t border-white/5">
-                  <div className="flex items-center gap-1 text-white/50 text-xs">
-                    <Bed className="w-3 h-3" /> {model.specifications.bedrooms} Bed
-                  </div>
-                  <div className="flex items-center gap-1 text-white/50 text-xs">
-                    <Bath className="w-3 h-3" /> {model.specifications.bathrooms} Bath
-                  </div>
-                  <div className="flex items-center gap-1 text-white/50 text-xs">
-                    <Maximize className="w-3 h-3" /> {model.specifications.area}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between mt-4">
-                  <span className="text-luxury-gold font-display text-lg">
-                    ₹{(model.pricing.startingPrice / 100000).toFixed(1)}L
+                <div className="mt-6 flex items-center justify-between">
+                  <span className="text-2xl font-serif text-gold">{model.price}</span>
+                  <span className="text-white/40 group-hover:text-gold transition-colors">
+                    <ArrowUpRight className="w-5 h-5" />
                   </span>
-                  <Link href={`/models/${model.category}/${model.slug}`} className="text-white/60 hover:text-luxury-gold transition-colors flex items-center gap-1 text-sm">
-                    View Details <ChevronRight className="w-4 h-4" />
-                  </Link>
                 </div>
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Categories */}
-      <section className="py-24 section-padding bg-dark-800/50">
-        <div className="max-w-7xl mx-auto">
           <motion.div
-            className="text-center mb-16"
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={fadeUp}
+            className="text-center mt-12"
           >
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">Explore</span>
-            <h2 className="heading-md text-white mt-4">Home Categories</h2>
+            <Link href="/models" className="text-gold hover:text-gold-light transition-colors inline-flex items-center gap-2">
+              View All Models <ArrowRight className="w-4 h-4" />
+            </Link>
           </motion.div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-            {homeCategories.map((cat, index) => (
-              <motion.div
-                key={cat.id}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-              >
-                <Link
-                  href={`/models?category=${cat.id}`}
-                  className="luxury-card !p-6 text-center group block"
-                >
-                  <span className="text-3xl mb-3 block">{cat.icon}</span>
-                  <h3 className="text-sm font-medium text-white group-hover:text-luxury-gold transition-colors">{cat.name}</h3>
-                  <p className="text-xs text-white/40 mt-1">{cat.count} models</p>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Why Javea */}
-      <section className="py-24 section-padding">
+      {/* WHY JAVEA */}
+      <section className="py-32 px-6 bg-midnight-light">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            className="text-center mb-16"
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">Why Choose Us</span>
-            <h2 className="heading-md text-white mt-4">The Javea Difference</h2>
+            <h2 className="text-4xl md:text-5xl font-serif font-light">
+              Why <span className="text-gold">Javea Home</span>
+            </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { icon: Shield, title: '25-Year Warranty', desc: 'Structural integrity guaranteed with our industry-leading warranty program.' },
-              { icon: Clock, title: '4-16 Week Delivery', desc: 'Factory precision means predictable timelines. No weather delays, no surprises.' },
-              { icon: Leaf, title: '90% Less Waste', desc: 'Sustainable manufacturing reduces waste compared to traditional construction.' },
-              { icon: Award, title: 'Premium Quality', desc: '200+ quality checkpoints ensure every home meets luxury standards.' },
-            ].map((item, index) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {benefits.map((item, i) => (
               <motion.div
                 key={item.title}
-                className="luxury-card text-center"
+                variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="text-center p-8"
               >
-                <div className="w-14 h-14 mx-auto bg-luxury-gold/10 rounded-2xl flex items-center justify-center mb-4">
-                  <item.icon className="w-7 h-7 text-luxury-gold" />
+                <div className="w-16 h-16 mx-auto rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center mb-6">
+                  <item.icon className="w-7 h-7 text-gold" />
                 </div>
-                <h3 className="text-lg font-display text-white mb-2">{item.title}</h3>
-                <p className="text-sm text-white/60">{item.desc}</p>
+                <h3 className="text-lg font-serif text-white mb-3">{item.title}</h3>
+                <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Process Overview */}
-      <section className="py-24 section-padding bg-dark-800/50">
+      {/* PROCESS PREVIEW */}
+      <section className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            className="text-center mb-16"
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">Our Process</span>
-            <h2 className="heading-md text-white mt-4">8 Steps to Your Dream Home</h2>
+            <h2 className="text-4xl md:text-5xl font-serif font-light">
+              Our <span className="text-gold">Process</span>
+            </h2>
+            <p className="mt-4 text-white/60">From dream to reality in four seamless stages.</p>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {processSteps.map((step, index) => (
+          <div className="grid md:grid-cols-4 gap-8">
+            {steps.map((step, i) => (
               <motion.div
-                key={step.step}
-                className="luxury-card !p-6 text-center relative"
+                key={step.num}
+                variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
+                transition={{ duration: 0.6, delay: i * 0.15 }}
+                className="relative p-8 bg-surface border border-surface-border rounded-2xl"
               >
-                <span className="absolute top-3 left-3 text-xs text-luxury-gold/50 font-mono">0{step.step}</span>
-                <span className="text-2xl mb-3 block">{step.icon}</span>
-                <h3 className="text-sm font-medium text-white">{step.title}</h3>
-                <p className="text-xs text-white/50 mt-2">{step.duration}</p>
+                <span className="text-4xl font-serif text-gold/30">{step.num}</span>
+                <h3 className="mt-4 text-lg font-serif text-white">{step.title}</h3>
+                <p className="mt-2 text-sm text-white/50">{step.desc}</p>
               </motion.div>
             ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/process" className="luxury-button-outline">
-              View Full Process <ArrowRight className="w-5 h-5" />
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-24 section-padding">
+      {/* TESTIMONIALS */}
+      <section className="py-32 px-6 bg-midnight-light">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            className="text-center mb-16"
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            <span className="text-luxury-gold text-sm uppercase tracking-widest">Testimonials</span>
-            <h2 className="heading-md text-white mt-4">What Our Clients Say</h2>
+            <h2 className="text-4xl md:text-5xl font-serif font-light">
+              Client <span className="text-gold">Stories</span>
+            </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {testimonials.map((t, index) => (
+          <div className="grid md:grid-cols-2 gap-8">
+            {testimonials.map((t, i) => (
               <motion.div
-                key={t.id}
-                className="luxury-card relative"
+                key={i}
+                variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: i * 0.15 }}
+                className="bg-surface border border-surface-border rounded-2xl p-8"
               >
-                <Quote className="absolute top-6 right-6 w-8 h-8 text-luxury-gold/20" />
-                <div className="flex items-center gap-1 mb-4">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-luxury-gold fill-luxury-gold" />
+                <div className="flex gap-1 mb-4">
+                  {Array.from({ length: t.stars }).map((_, j) => (
+                    <Star key={j} className="w-4 h-4 text-gold fill-gold" />
                   ))}
                 </div>
-                <p className="text-white/80 italic mb-6">&quot;{t.review}&quot;</p>
-                <div>
-                  <p className="text-white font-medium">{t.clientName}</p>
-                  <p className="text-sm text-white/50">{t.clientLocation} • {t.modelPurchased}</p>
+                <p className="text-white/80 leading-relaxed italic">&ldquo;{t.text}&rdquo;</p>
+                <div className="mt-6 pt-6 border-t border-surface-border">
+                  <p className="text-white font-medium">{t.name}</p>
+                  <p className="text-sm text-white/50">{t.location}</p>
                 </div>
               </motion.div>
             ))}
@@ -333,29 +294,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 section-padding">
-        <motion.div
-          className="max-w-4xl mx-auto text-center luxury-card !p-16 relative overflow-hidden"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-        >
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent" />
-          <h2 className="heading-md text-white mb-4">Ready to Build Your Future?</h2>
-          <p className="text-white/60 mb-8 max-w-xl mx-auto">
-            Book a free consultation with our design experts and get a personalized proposal within 48 hours.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/consultation" className="luxury-button">
-              Book Free Consultation <ArrowRight className="w-5 h-5" />
+      {/* CTA */}
+      <section className="py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="text-4xl md:text-5xl font-serif font-light leading-tight">
+              Ready to Build Your
+              <br />
+              <span className="text-gold">Dream Home?</span>
+            </h2>
+            <p className="mt-6 text-white/60 max-w-xl mx-auto">
+              Schedule a free consultation with our design team and take the first step towards extraordinary living.
+            </p>
+            <Link
+              href="/consultation"
+              className="mt-10 inline-flex items-center gap-2 px-10 py-4 bg-gold text-midnight font-medium rounded-full hover:bg-gold-light transition-all duration-300"
+            >
+              Book Free Consultation
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/models" className="luxury-button-outline">
-              Browse Models
-            </Link>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       <Footer />
