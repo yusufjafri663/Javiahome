@@ -1,197 +1,257 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { Calendar, Clock, Video, MapPin, CheckCircle } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowRight, ArrowLeft, CheckCircle, Calendar, Phone, Video } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+
+const steps = ['Your Needs', 'Budget & Timeline', 'Contact Info', 'Schedule'];
+
+const homeTypes = ['Luxury Villa', 'Smart Home', 'Tiny Home', 'Resort Cabin', 'Farm House', 'Container Home', 'Office Pod', 'Custom'];
+const budgetRanges = ['Under ₹20L', '₹20L - ₹50L', '₹50L - ₹1Cr', '₹1Cr - ₹2Cr', 'Above ₹2Cr'];
+const timelines = ['Immediate (1-3 months)', 'Soon (3-6 months)', 'Planning (6-12 months)', 'Just Exploring'];
+const consultTypes = [
+  { type: 'video', icon: Video, label: 'Video Call', desc: '30 min virtual meeting' },
+  { type: 'phone', icon: Phone, label: 'Phone Call', desc: '20 min phone consultation' },
+  { type: 'visit', icon: Calendar, label: 'Factory Visit', desc: 'In-person tour & meeting' },
+];
 
 export default function ConsultationPage() {
-  const [step, setStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
-    name: '', email: '', phone: '', budget: '', location: '',
-    modelInterest: '', timeline: '', consultationType: 'video', date: '', time: ''
+    homeType: '',
+    budget: '',
+    timeline: '',
+    name: '',
+    email: '',
+    phone: '',
+    city: '',
+    consultType: '',
+    preferredDate: '',
+    notes: '',
   });
 
+  const handleNext = () => {
+    if (currentStep < steps.length - 1) setCurrentStep(currentStep + 1);
+    else setSubmitted(true);
+  };
+  const handleBack = () => {
+    if (currentStep > 0) setCurrentStep(currentStep - 1);
+  };
+
   return (
-    <main className="bg-luxury-midnight min-h-screen">
+    <main className="bg-dark-900 min-h-screen">
       <Navbar />
 
-      <section className="pt-32 pb-20 section-padding">
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="text-center mb-12">
-            <span className="text-luxury-gold text-sm uppercase tracking-[0.3em]">Free Consultation</span>
-            <h1 className="heading-lg text-white mt-4 mb-4">
-              Book Your Free
-              <br />
-              <span className="text-gradient">Consultation</span>
+      <section className="pt-32 pb-24 section-padding">
+        <div className="max-w-3xl mx-auto">
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
+            <span className="text-luxury-gold text-sm uppercase tracking-widest">Book Consultation</span>
+            <h1 className="heading-md text-white mt-4">
+              Let&apos;s Build Your <span className="text-gradient">Dream Home</span>
             </h1>
-            <p className="text-white/60">
-              Speak with our design experts. No obligations, just possibilities.
-            </p>
+            <p className="text-white/60 mt-4">Fill in a few details and we&apos;ll match you with the right expert.</p>
           </motion.div>
 
-          {/* Progress Steps */}
-          <div className="flex items-center justify-center gap-4 mb-12">
-            {[1, 2, 3].map((s) => (
-              <div key={s} className="flex items-center gap-2">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                  s <= step ? 'bg-luxury-gold text-white' : 'bg-white/5 text-white/30'
-                }`}>
-                  {s < step ? <CheckCircle className="w-4 h-4" /> : s}
-                </div>
-                {s < 3 && <div className={`w-12 h-0.5 ${s < step ? 'bg-luxury-gold' : 'bg-white/10'}`} />}
-              </div>
-            ))}
-          </div>
-
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="luxury-card">
-            {step === 1 && (
-              <div className="space-y-6">
-                <h3 className="text-xl font-display text-white mb-4">Your Details</h3>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Full Name *</label>
-                    <input type="text" className="luxury-input" placeholder="Your name" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} />
-                  </div>
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Email *</label>
-                    <input type="email" className="luxury-input" placeholder="your@email.com" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} />
-                  </div>
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Phone *</label>
-                    <input type="tel" className="luxury-input" placeholder="+91 XXXXX XXXXX" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} />
-                  </div>
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Budget Range</label>
-                    <select className="luxury-input" value={formData.budget} onChange={(e) => setFormData({...formData, budget: e.target.value})}>
-                      <option value="">Select budget</option>
-                      <option value="10-25L">₹10L - ₹25L</option>
-                      <option value="25-50L">₹25L - ₹50L</option>
-                      <option value="50L-1Cr">₹50L - ₹1Cr</option>
-                      <option value="1Cr+">₹1Cr+</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Location</label>
-                    <input type="text" className="luxury-input" placeholder="City / Area" value={formData.location} onChange={(e) => setFormData({...formData, location: e.target.value})} />
-                  </div>
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Interested Model</label>
-                    <select className="luxury-input" value={formData.modelInterest} onChange={(e) => setFormData({...formData, modelInterest: e.target.value})}>
-                      <option value="">Select model</option>
-                      <option value="aurora">Aurora - Luxury Villa</option>
-                      <option value="zenith">Zenith - Smart Home</option>
-                      <option value="nomad">Nomad - Tiny Home</option>
-                      <option value="horizon">Horizon - Resort Cabin</option>
-                      <option value="vertex">Vertex - Office Pod</option>
-                      <option value="terra">Terra - Farm House</option>
-                      <option value="custom">Custom Design</option>
-                      <option value="unsure">Not sure yet</option>
-                    </select>
-                  </div>
-                </div>
-                <button onClick={() => setStep(2)} className="luxury-button w-full md:w-auto">
-                  Continue
-                </button>
-              </div>
-            )}
-
-            {step === 2 && (
-              <div className="space-y-6">
-                <h3 className="text-xl font-display text-white mb-4">Consultation Type</h3>
-                <div className="grid md:grid-cols-3 gap-4">
-                  {[
-                    { type: 'video', icon: Video, label: 'Video Call', desc: 'Google Meet / Zoom' },
-                    { type: 'phone', icon: Clock, label: 'Phone Call', desc: '30-minute call' },
-                    { type: 'visit', icon: MapPin, label: 'Site Visit', desc: 'Our experience center' },
-                  ].map((option) => (
-                    <button
-                      key={option.type}
-                      onClick={() => setFormData({...formData, consultationType: option.type})}
-                      className={`p-6 rounded-xl border text-center transition-all ${
-                        formData.consultationType === option.type
-                          ? 'border-luxury-gold bg-luxury-gold/10'
-                          : 'border-white/10 bg-white/5 hover:bg-white/10'
+          {submitted ? (
+            <motion.div
+              className="luxury-card text-center mt-12 !py-16"
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+            >
+              <CheckCircle className="w-20 h-20 text-luxury-gold mx-auto mb-6" />
+              <h2 className="text-2xl font-display text-white mb-4">Booking Confirmed!</h2>
+              <p className="text-white/60 max-w-md mx-auto">
+                Our team will reach out within 24 hours to confirm your consultation time. Check your email for details.
+              </p>
+            </motion.div>
+          ) : (
+            <div className="mt-12">
+              {/* Progress */}
+              <div className="flex items-center gap-2 mb-10">
+                {steps.map((step, index) => (
+                  <div key={step} className="flex items-center gap-2 flex-1">
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center text-sm transition-all ${
+                        index <= currentStep
+                          ? 'bg-luxury-gold text-white'
+                          : 'bg-white/5 border border-white/10 text-white/40'
                       }`}
                     >
-                      <option.icon className={`w-8 h-8 mx-auto mb-3 ${
-                        formData.consultationType === option.type ? 'text-luxury-gold' : 'text-white/40'
-                      }`} />
-                      <p className="text-white font-medium text-sm">{option.label}</p>
-                      <p className="text-white/40 text-xs mt-1">{option.desc}</p>
-                    </button>
-                  ))}
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4 mt-6">
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Preferred Date</label>
-                    <input type="date" className="luxury-input" value={formData.date} onChange={(e) => setFormData({...formData, date: e.target.value})} />
+                      {index < currentStep ? <CheckCircle className="w-4 h-4" /> : index + 1}
+                    </div>
+                    <span className={`text-xs hidden sm:block ${index <= currentStep ? 'text-white' : 'text-white/40'}`}>
+                      {step}
+                    </span>
+                    {index < steps.length - 1 && (
+                      <div className={`flex-1 h-px ${index < currentStep ? 'bg-luxury-gold' : 'bg-white/10'}`} />
+                    )}
                   </div>
-                  <div>
-                    <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Preferred Time</label>
-                    <select className="luxury-input" value={formData.time} onChange={(e) => setFormData({...formData, time: e.target.value})}>
-                      <option value="">Select time</option>
-                      <option value="10:00">10:00 AM</option>
-                      <option value="11:00">11:00 AM</option>
-                      <option value="14:00">2:00 PM</option>
-                      <option value="15:00">3:00 PM</option>
-                      <option value="16:00">4:00 PM</option>
-                      <option value="17:00">5:00 PM</option>
-                    </select>
-                  </div>
-                </div>
+                ))}
+              </div>
 
-                <div className="flex gap-4">
-                  <button onClick={() => setStep(1)} className="luxury-button-outline">Back</button>
-                  <button onClick={() => setStep(3)} className="luxury-button flex-1 md:flex-initial">
-                    Confirm Booking
+              {/* Step Content */}
+              <motion.div
+                key={currentStep}
+                className="luxury-card"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                {currentStep === 0 && (
+                  <div>
+                    <h3 className="text-lg font-display text-white mb-6">What type of home are you looking for?</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      {homeTypes.map((type) => (
+                        <button
+                          key={type}
+                          onClick={() => setFormData({ ...formData, homeType: type })}
+                          className={`p-4 rounded-xl text-sm text-center transition-all ${
+                            formData.homeType === type
+                              ? 'bg-luxury-gold/10 border-2 border-luxury-gold text-luxury-gold'
+                              : 'bg-white/5 border border-white/10 text-white/60 hover:border-white/30'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {currentStep === 1 && (
+                  <div className="space-y-8">
+                    <div>
+                      <h3 className="text-lg font-display text-white mb-4">What&apos;s your budget range?</h3>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        {budgetRanges.map((range) => (
+                          <button
+                            key={range}
+                            onClick={() => setFormData({ ...formData, budget: range })}
+                            className={`p-4 rounded-xl text-sm text-center transition-all ${
+                              formData.budget === range
+                                ? 'bg-luxury-gold/10 border-2 border-luxury-gold text-luxury-gold'
+                                : 'bg-white/5 border border-white/10 text-white/60 hover:border-white/30'
+                            }`}
+                          >
+                            {range}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-display text-white mb-4">When do you plan to build?</h3>
+                      <div className="grid grid-cols-2 gap-3">
+                        {timelines.map((tl) => (
+                          <button
+                            key={tl}
+                            onClick={() => setFormData({ ...formData, timeline: tl })}
+                            className={`p-4 rounded-xl text-sm text-center transition-all ${
+                              formData.timeline === tl
+                                ? 'bg-luxury-gold/10 border-2 border-luxury-gold text-luxury-gold'
+                                : 'bg-white/5 border border-white/10 text-white/60 hover:border-white/30'
+                            }`}
+                          >
+                            {tl}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {currentStep === 2 && (
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-display text-white mb-4">Your Contact Details</h3>
+                    <input
+                      type="text"
+                      placeholder="Full Name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="luxury-input"
+                    />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <input
+                        type="email"
+                        placeholder="Email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="luxury-input"
+                      />
+                      <input
+                        type="tel"
+                        placeholder="Phone"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="luxury-input"
+                      />
+                    </div>
+                    <input
+                      type="text"
+                      placeholder="City"
+                      value={formData.city}
+                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                      className="luxury-input"
+                    />
+                  </div>
+                )}
+
+                {currentStep === 3 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-display text-white mb-4">How would you like to consult?</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {consultTypes.map((ct) => (
+                        <button
+                          key={ct.type}
+                          onClick={() => setFormData({ ...formData, consultType: ct.type })}
+                          className={`p-6 rounded-xl text-center transition-all ${
+                            formData.consultType === ct.type
+                              ? 'bg-luxury-gold/10 border-2 border-luxury-gold'
+                              : 'bg-white/5 border border-white/10 hover:border-white/30'
+                          }`}
+                        >
+                          <ct.icon className={`w-8 h-8 mx-auto mb-3 ${formData.consultType === ct.type ? 'text-luxury-gold' : 'text-white/40'}`} />
+                          <p className={`font-medium ${formData.consultType === ct.type ? 'text-luxury-gold' : 'text-white'}`}>{ct.label}</p>
+                          <p className="text-xs text-white/40 mt-1">{ct.desc}</p>
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      type="date"
+                      value={formData.preferredDate}
+                      onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
+                      className="luxury-input"
+                    />
+                    <textarea
+                      placeholder="Any additional notes or questions..."
+                      value={formData.notes}
+                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                      rows={3}
+                      className="luxury-input resize-none"
+                    />
+                  </div>
+                )}
+
+                {/* Navigation */}
+                <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/5">
+                  <button
+                    onClick={handleBack}
+                    className={`flex items-center gap-2 text-white/60 hover:text-white transition-colors ${currentStep === 0 ? 'invisible' : ''}`}
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                  <button onClick={handleNext} className="luxury-button">
+                    {currentStep === steps.length - 1 ? 'Submit Booking' : 'Continue'} <ArrowRight className="w-5 h-5" />
                   </button>
                 </div>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div className="text-center py-12">
-                <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6">
-                  <CheckCircle className="w-10 h-10 text-emerald-400" />
-                </div>
-                <h3 className="text-2xl font-display text-white mb-3">Consultation Booked!</h3>
-                <p className="text-white/50 mb-6">
-                  We&apos;ll send you a confirmation email shortly. Our design team 
-                  is excited to discuss your vision.
-                </p>
-                <div className="p-4 bg-white/5 rounded-xl inline-block">
-                  <p className="text-white/40 text-xs">Your Reference ID</p>
-                  <p className="text-luxury-gold text-lg font-mono">JH-CONS-{Math.random().toString(36).substr(2, 6).toUpperCase()}</p>
-                </div>
-              </div>
-            )}
-          </motion.div>
-
-          {/* What to expect */}
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mt-16">
-            <h3 className="text-xl font-display text-white text-center mb-8">What To Expect</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                { icon: '💬', title: 'Discuss Your Vision', desc: 'Share your requirements, preferences, and budget with our team.' },
-                { icon: '🎨', title: 'Design Options', desc: 'We\'ll suggest models and customization options that fit your needs.' },
-                { icon: '📋', title: 'Clear Next Steps', desc: 'Get a timeline, cost estimate, and clear path to your dream home.' },
-              ].map((item) => (
-                <div key={item.title} className="luxury-card text-center">
-                  <div className="text-3xl mb-3">{item.icon}</div>
-                  <h4 className="text-white font-medium mb-2">{item.title}</h4>
-                  <p className="text-white/50 text-sm">{item.desc}</p>
-                </div>
-              ))}
+              </motion.div>
             </div>
-          </motion.div>
+          )}
         </div>
       </section>
 

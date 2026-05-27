@@ -2,147 +2,171 @@
 
 import { motion } from 'framer-motion';
 import AdminLayout from '@/components/layout/AdminLayout';
-import { Factory, Users, CheckSquare, Truck, AlertTriangle, Clock, Wrench } from 'lucide-react';
+import { Factory, CheckSquare, Truck, AlertCircle, Clock, Package, Wrench, TrendingUp } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 
 const productionLines = [
-  { project: 'JH-047 (Aurora Villa)', stage: 'Steel Frame Assembly', progress: 78, worker: 'Team A', dueDate: 'Mar 20' },
-  { project: 'JH-048 (Zenith)', stage: 'Panel Manufacturing', progress: 45, worker: 'Team B', dueDate: 'Mar 28' },
-  { project: 'JH-049 (Nomad x3)', stage: 'Interior Fitting', progress: 90, worker: 'Team C', dueDate: 'Mar 18' },
-  { project: 'JH-050 (Horizon)', stage: 'Electrical & Plumbing', progress: 32, worker: 'Team A', dueDate: 'Apr 05' },
-  { project: 'JH-051 (Vertex x5)', stage: 'Cutting & Prep', progress: 15, worker: 'Team D', dueDate: 'Apr 12' },
+  { id: 1, name: 'Line A — Structural', project: 'Aurora Villa #12', status: 'Active', progress: 72, workers: 8 },
+  { id: 2, name: 'Line B — Interiors', project: 'Zenith #8', status: 'Active', progress: 45, workers: 6 },
+  { id: 3, name: 'Line C — Electrical', project: 'Nomad #25', status: 'QC Hold', progress: 88, workers: 4 },
+  { id: 4, name: 'Line D — Assembly', project: 'Horizon #15', status: 'Active', progress: 30, workers: 10 },
+  { id: 5, name: 'Line E — Finishing', project: 'Vertex #40', status: 'Completed', progress: 100, workers: 5 },
 ];
 
-const qcReports = [
-  { module: 'Module #247', status: 'passed', issues: 0, date: 'Today' },
-  { module: 'Module #246', status: 'passed', issues: 1, date: 'Yesterday' },
-  { module: 'Module #245', status: 'failed', issues: 3, date: '2 days ago' },
-  { module: 'Module #244', status: 'passed', issues: 0, date: '3 days ago' },
+const qcItems = [
+  { id: 1, module: 'Aurora #12 — Kitchen Module', checkpoints: '45/50', status: 'In Progress', inspector: 'Rajesh' },
+  { id: 2, module: 'Nomad #25 — Main Unit', checkpoints: '48/50', status: 'Failed', inspector: 'Priya', issue: 'Wiring alignment' },
+  { id: 3, module: 'Vertex #40 — Pod', checkpoints: '50/50', status: 'Passed', inspector: 'Amit' },
+  { id: 4, module: 'Horizon #15 — Bathroom', checkpoints: '30/50', status: 'In Progress', inspector: 'Sneha' },
 ];
 
-export default function FactoryDashboard() {
+const dispatch = [
+  { id: 1, project: 'Terra #7', destination: 'Coorg, Karnataka', date: '2024-12-18', modules: 4, status: 'Scheduled' },
+  { id: 2, project: 'Vertex #38', destination: 'Gurgaon, Haryana', date: '2024-12-16', modules: 1, status: 'In Transit' },
+  { id: 3, project: 'Nomad #22', destination: 'Goa', date: '2024-12-20', modules: 2, status: 'Pending QC' },
+];
+
+export default function FactoryDashboardPage() {
   return (
     <AdminLayout>
-      <motion.div initial="hidden" animate="visible" variants={stagger}>
-        <motion.div variants={fadeUp} className="mb-8">
-          <h1 className="text-3xl font-display text-white mb-2">Factory Management</h1>
-          <p className="text-white/50">Monitor production lines, quality, and dispatch.</p>
+      <div className="space-y-8">
+        {/* Header */}
+        <motion.div initial="hidden" animate="visible" variants={fadeUp}>
+          <h1 className="text-2xl font-display text-white">Factory Management</h1>
+          <p className="text-white/50 mt-1">Production lines, quality control, and dispatch</p>
         </motion.div>
 
         {/* Stats */}
-        <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.1 }}
+        >
           {[
-            { label: 'Active Production', value: '5', icon: Factory, color: 'text-blue-400' },
-            { label: 'Workers On Shift', value: '42', icon: Users, color: 'text-purple-400' },
-            { label: 'QC Pass Rate', value: '96%', icon: CheckSquare, color: 'text-emerald-400' },
-            { label: 'Ready to Dispatch', value: '3', icon: Truck, color: 'text-orange-400' },
+            { label: 'Active Lines', value: '4', icon: Factory },
+            { label: 'QC Pass Rate', value: '94%', icon: CheckSquare },
+            { label: 'Pending Dispatch', value: '3', icon: Truck },
+            { label: 'Issues', value: '1', icon: AlertCircle },
           ].map((stat) => (
-            <div key={stat.label} className="luxury-card">
-              <stat.icon className={`w-5 h-5 ${stat.color} mb-3`} />
-              <div className="text-2xl font-bold text-white">{stat.value}</div>
-              <div className="text-white/40 text-sm">{stat.label}</div>
+            <div key={stat.label} className="luxury-card !p-5">
+              <stat.icon className="w-5 h-5 text-luxury-gold mb-2" />
+              <p className="text-xl font-display text-white">{stat.value}</p>
+              <p className="text-xs text-white/50 mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Production Lines */}
-        <motion.div variants={fadeUp} className="luxury-card mb-8">
-          <h3 className="text-lg font-semibold text-white mb-6">Active Production Lines</h3>
+        <motion.div
+          className="luxury-card"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.2 }}
+        >
+          <h3 className="text-lg font-display text-white mb-6">Production Lines</h3>
           <div className="space-y-4">
             {productionLines.map((line) => (
-              <div key={line.project} className="p-4 bg-white/5 rounded-xl">
+              <div key={line.id} className="p-4 bg-white/[0.02] rounded-xl">
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <p className="text-white text-sm font-medium">{line.project}</p>
-                    <p className="text-white/40 text-xs">{line.stage} &bull; {line.worker}</p>
+                    <p className="text-sm text-white font-medium">{line.name}</p>
+                    <p className="text-xs text-white/40">{line.project}</p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-luxury-gold text-sm font-semibold">{line.progress}%</p>
-                    <p className="text-white/30 text-xs">Due: {line.dueDate}</p>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-white/40 flex items-center gap-1">
+                      <Wrench className="w-3 h-3" /> {line.workers} workers
+                    </span>
+                    <span className={`px-2 py-1 rounded-full text-xs ${
+                      line.status === 'Active' ? 'bg-green-500/10 text-green-400' :
+                      line.status === 'Completed' ? 'bg-blue-500/10 text-blue-400' :
+                      'bg-yellow-500/10 text-yellow-400'
+                    }`}>{line.status}</span>
                   </div>
                 </div>
-                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-luxury-gold to-luxury-bronze rounded-full transition-all"
-                    style={{ width: `${line.progress}%` }}
-                  />
+                <div className="flex items-center gap-3">
+                  <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${line.progress === 100 ? 'bg-blue-400' : 'bg-luxury-gold'}`}
+                      style={{ width: `${line.progress}%` }}
+                    />
+                  </div>
+                  <span className="text-xs text-white/50 w-10">{line.progress}%</span>
                 </div>
               </div>
             ))}
           </div>
         </motion.div>
 
-        {/* QC & Dispatch */}
-        <div className="grid lg:grid-cols-2 gap-8">
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Quality Control Reports</h3>
-              <div className="space-y-3">
-                {qcReports.map((report) => (
-                  <div key={report.module} className="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                    <div className="flex items-center gap-3">
-                      {report.status === 'passed' ? (
-                        <CheckSquare className="w-4 h-4 text-emerald-400" />
-                      ) : (
-                        <AlertTriangle className="w-4 h-4 text-red-400" />
-                      )}
-                      <div>
-                        <p className="text-white text-sm">{report.module}</p>
-                        <p className="text-white/30 text-xs">{report.date}</p>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        report.status === 'passed' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'
-                      }`}>
-                        {report.status === 'passed' ? 'Passed' : 'Failed'}
-                      </span>
-                      {report.issues > 0 && (
-                        <p className="text-white/30 text-xs mt-1">{report.issues} issue(s)</p>
-                      )}
-                    </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* QC */}
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.3 }}
+          >
+            <h3 className="text-lg font-display text-white mb-6">Quality Control</h3>
+            <div className="space-y-3">
+              {qcItems.map((item) => (
+                <div key={item.id} className="p-4 bg-white/[0.02] rounded-xl">
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-sm text-white">{item.module}</p>
+                    <span className={`px-2 py-0.5 rounded-full text-xs ${
+                      item.status === 'Passed' ? 'bg-green-500/10 text-green-400' :
+                      item.status === 'Failed' ? 'bg-red-500/10 text-red-400' :
+                      'bg-yellow-500/10 text-yellow-400'
+                    }`}>{item.status}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="flex items-center justify-between text-xs text-white/40">
+                    <span>Checkpoints: {item.checkpoints}</span>
+                    <span>Inspector: {item.inspector}</span>
+                  </div>
+                  {item.issue && (
+                    <p className="text-xs text-red-400 mt-2 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" /> {item.issue}
+                    </p>
+                  )}
+                </div>
+              ))}
             </div>
           </motion.div>
 
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Upcoming Dispatch</h3>
-              <div className="space-y-4">
-                {[
-                  { project: 'JH-049 Nomad (Set 1)', destination: 'Bangalore', date: 'Mar 19', status: 'Loading' },
-                  { project: 'JH-049 Nomad (Set 2)', destination: 'Bangalore', date: 'Mar 20', status: 'Ready' },
-                  { project: 'JH-044 Horizon', destination: 'Coorg', date: 'Mar 22', status: 'QC Pending' },
-                ].map((dispatch) => (
-                  <div key={dispatch.project} className="p-4 bg-white/5 rounded-xl border border-white/5">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <p className="text-white text-sm font-medium">{dispatch.project}</p>
-                        <p className="text-white/40 text-xs mt-1">To: {dispatch.destination}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-luxury-gold text-xs">{dispatch.date}</p>
-                        <span className="text-xs text-white/40">{dispatch.status}</span>
-                      </div>
-                    </div>
+          {/* Dispatch */}
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.4 }}
+          >
+            <h3 className="text-lg font-display text-white mb-6">Dispatch Schedule</h3>
+            <div className="space-y-3">
+              {dispatch.map((item) => (
+                <div key={item.id} className="p-4 bg-white/[0.02] rounded-xl">
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-sm text-white font-medium">{item.project}</p>
+                    <span className={`px-2 py-0.5 rounded-full text-xs ${
+                      item.status === 'In Transit' ? 'bg-blue-500/10 text-blue-400' :
+                      item.status === 'Scheduled' ? 'bg-green-500/10 text-green-400' :
+                      'bg-yellow-500/10 text-yellow-400'
+                    }`}>{item.status}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="flex items-center justify-between text-xs text-white/40">
+                    <span className="flex items-center gap-1"><Truck className="w-3 h-3" /> {item.destination}</span>
+                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {item.date}</span>
+                  </div>
+                  <p className="text-xs text-white/30 mt-1">{item.modules} module(s)</p>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </AdminLayout>
   );
 }

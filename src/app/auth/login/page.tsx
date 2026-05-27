@@ -1,25 +1,36 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Eye, EyeOff, Mail, Lock, Phone, ArrowRight, Globe } from 'lucide-react';
 import { useAuthStore, getRoleDashboardPath } from '@/store/authStore';
+import { Mail, Lock, ArrowRight, AlertCircle, Eye, EyeOff } from 'lucide-react';
+
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+
+const demoCredentials = [
+  { email: 'admin@javeahome.com', role: 'Super Admin' },
+  { email: 'sales@javeahome.com', role: 'Sales Manager' },
+  { email: 'client@javeahome.com', role: 'Client' },
+  { email: 'vendor@javeahome.com', role: 'Vendor' },
+  { email: 'architect@javeahome.com', role: 'Architect' },
+  { email: 'factory@javeahome.com', role: 'Factory Manager' },
+  { email: 'finance@javeahome.com', role: 'Finance' },
+];
 
 export default function LoginPage() {
-  const router = useRouter();
-  const { login, loginWithGoogle, loginWithOTP, isLoading } = useAuthStore();
-  const [loginMethod, setLoginMethod] = useState<'email' | 'otp'>('email');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [phone, setPhone] = useState('');
-  const [otp, setOtp] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState('');
+  const [loginMode, setLoginMode] = useState<'password' | 'otp'>('password');
+  const [otpSent, setOtpSent] = useState(false);
 
-  const handleEmailLogin = async (e: React.FormEvent) => {
+  const { login, isLoading } = useAuthStore();
+  const router = useRouter();
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     try {
@@ -28,266 +39,168 @@ export default function LoginPage() {
       if (user) {
         router.push(getRoleDashboardPath(user.role));
       }
-    } catch (err) {
-      setError('Invalid credentials. Try: admin@javeahome.com / demo123');
+    } catch (err: any) {
+      setError('Invalid credentials. Use demo123 as password.');
     }
   };
 
-  const handleGoogleLogin = async () => {
+  const handleDemoLogin = async (demoEmail: string) => {
+    setEmail(demoEmail);
+    setPassword('demo123');
     try {
-      await loginWithGoogle();
+      await login(demoEmail, 'demo123');
       const user = useAuthStore.getState().user;
       if (user) {
         router.push(getRoleDashboardPath(user.role));
       }
-    } catch (err) {
-      setError('Google login failed');
-    }
-  };
-
-  const handleSendOTP = () => {
-    if (phone.length >= 10) {
-      setOtpSent(true);
-    }
-  };
-
-  const handleOTPLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    try {
-      await loginWithOTP(phone, otp);
-      const user = useAuthStore.getState().user;
-      if (user) {
-        router.push(getRoleDashboardPath(user.role));
-      }
-    } catch (err) {
-      setError('Invalid OTP. Try: 123456');
+    } catch (err: any) {
+      setError('Login failed.');
     }
   };
 
   return (
-    <main className="min-h-screen bg-luxury-midnight flex">
-      {/* Left Panel - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-dark-700 to-luxury-midnight items-center justify-center p-12">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-20 w-64 h-64 bg-luxury-gold/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-20 w-96 h-96 bg-luxury-gold/3 rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-lg">
-          <Link href="/" className="flex items-center gap-3 mb-12">
-            <div className="w-12 h-12 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">J</span>
-            </div>
-            <div>
-              <h1 className="text-2xl font-display font-semibold text-white">Javea Home</h1>
-              <p className="text-xs text-luxury-gold tracking-[0.3em] uppercase">Modular Living</p>
-            </div>
-          </Link>
-          <h2 className="text-4xl font-display text-white leading-tight mb-6">
-            Welcome to Your
-            <br />
-            <span className="text-gradient">Command Center</span>
-          </h2>
-          <p className="text-white/50 leading-relaxed">
-            Access your personalized dashboard to manage projects, track progress, 
-            and collaborate with our team.
-          </p>
-
-          {/* Demo Credentials */}
-          <div className="mt-12 p-6 bg-white/5 border border-white/10 rounded-2xl">
-            <h4 className="text-white text-sm font-semibold mb-3">Demo Accounts (password: demo123)</h4>
-            <div className="space-y-2 text-xs text-white/50">
-              <p><span className="text-luxury-gold">Super Admin:</span> admin@javeahome.com</p>
-              <p><span className="text-luxury-gold">Sales CRM:</span> sales@javeahome.com</p>
-              <p><span className="text-luxury-gold">Client:</span> client@javeahome.com</p>
-              <p><span className="text-luxury-gold">Vendor:</span> vendor@javeahome.com</p>
-              <p><span className="text-luxury-gold">Architect:</span> architect@javeahome.com</p>
-              <p><span className="text-luxury-gold">Factory:</span> factory@javeahome.com</p>
-              <p><span className="text-luxury-gold">Finance:</span> finance@javeahome.com</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Panel - Login Form */}
-      <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
+    <main className="bg-dark-900 min-h-screen flex items-center justify-center p-4">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Login Form */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md"
+          className="luxury-card"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ duration: 0.6 }}
         >
-          {/* Mobile Logo */}
-          <div className="lg:hidden mb-8 text-center">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">J</span>
-              </div>
-              <span className="text-xl font-display text-white">Javea Home</span>
-            </Link>
-          </div>
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-luxury-gold to-luxury-bronze flex items-center justify-center">
+              <span className="text-white font-display text-lg font-bold">J</span>
+            </div>
+            <span className="text-xl font-display text-white">
+              Javea <span className="text-luxury-gold">Home</span>
+            </span>
+          </Link>
 
-          <h2 className="text-3xl font-display text-white mb-2">Sign In</h2>
-          <p className="text-white/50 mb-8">Access your dashboard and manage your account.</p>
+          <h1 className="text-2xl font-display text-white mb-2">Welcome Back</h1>
+          <p className="text-white/60 mb-8">Sign in to access your dashboard</p>
 
-          {/* Login Method Toggle */}
+          {/* Mode Toggle */}
           <div className="flex gap-2 mb-6">
             <button
-              onClick={() => setLoginMethod('email')}
-              className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all ${
-                loginMethod === 'email'
-                  ? 'bg-luxury-gold text-white'
-                  : 'bg-white/5 text-white/60 hover:bg-white/10'
+              onClick={() => setLoginMode('password')}
+              className={`px-4 py-2 rounded-lg text-sm transition-all ${
+                loginMode === 'password' ? 'bg-luxury-gold text-white' : 'bg-white/5 text-white/60'
               }`}
             >
-              Email & Password
+              Password
             </button>
             <button
-              onClick={() => setLoginMethod('otp')}
-              className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all ${
-                loginMethod === 'otp'
-                  ? 'bg-luxury-gold text-white'
-                  : 'bg-white/5 text-white/60 hover:bg-white/10'
+              onClick={() => setLoginMode('otp')}
+              className={`px-4 py-2 rounded-lg text-sm transition-all ${
+                loginMode === 'otp' ? 'bg-luxury-gold text-white' : 'bg-white/5 text-white/60'
               }`}
             >
-              Phone OTP
+              OTP Login
             </button>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-              {error}
+            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-xl mb-4">
+              <AlertCircle className="w-4 h-4 text-red-400" />
+              <span className="text-sm text-red-400">{error}</span>
             </div>
           )}
 
-          {loginMethod === 'email' ? (
-            <form onSubmit={handleEmailLogin} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="relative">
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+              <input
+                type="email"
+                placeholder="Email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="luxury-input !pl-12"
+                required
+              />
+            </div>
+
+            {loginMode === 'password' ? (
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-                <input
-                  type="email"
-                  placeholder="Email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="luxury-input pl-11"
-                  required
-                />
-              </div>
-              <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="luxury-input pl-11 pr-11"
+                  className="luxury-input !pl-12 !pr-12"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
-
-              <div className="flex items-center justify-between">
-                <label className="flex items-center gap-2 text-white/50 text-sm">
-                  <input type="checkbox" className="w-4 h-4 rounded accent-luxury-gold" />
-                  Remember me
-                </label>
-                <Link href="/auth/forgot-password" className="text-luxury-gold text-sm hover:underline">
-                  Forgot password?
-                </Link>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="luxury-button w-full flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                {isLoading ? (
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            ) : (
+              <div>
+                {!otpSent ? (
+                  <button
+                    type="button"
+                    onClick={() => setOtpSent(true)}
+                    className="luxury-button-outline w-full justify-center"
+                  >
+                    Send OTP
+                  </button>
                 ) : (
-                  <>
-                    Sign In
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleOTPLogin} className="space-y-4">
-              <div className="relative">
-                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-                <input
-                  type="tel"
-                  placeholder="Phone number"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="luxury-input pl-11"
-                  required
-                />
-              </div>
-
-              {!otpSent ? (
-                <button
-                  type="button"
-                  onClick={handleSendOTP}
-                  className="luxury-button w-full"
-                >
-                  Send OTP
-                </button>
-              ) : (
-                <>
                   <input
                     type="text"
                     placeholder="Enter 6-digit OTP"
-                    value={otp}
-                    onChange={(e) => setOtp(e.target.value)}
-                    className="luxury-input text-center text-2xl tracking-[0.5em]"
-                    maxLength={6}
-                    required
+                    className="luxury-input text-center text-lg tracking-widest"
                   />
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="luxury-button w-full flex items-center justify-center gap-2 disabled:opacity-50"
-                  >
-                    {isLoading ? (
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    ) : (
-                      <>Verify & Login</>
-                    )}
-                  </button>
-                </>
-              )}
-            </form>
-          )}
+                )}
+              </div>
+            )}
 
-          {/* Divider */}
-          <div className="flex items-center gap-4 my-6">
-            <div className="flex-1 h-px bg-white/10" />
-            <span className="text-white/30 text-sm">or</span>
-            <div className="flex-1 h-px bg-white/10" />
-          </div>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="luxury-button w-full justify-center"
+            >
+              {isLoading ? 'Signing in...' : 'Sign In'} <ArrowRight className="w-5 h-5" />
+            </button>
+          </form>
 
-          {/* Social Login */}
-          <button
-            onClick={handleGoogleLogin}
-            className="w-full py-3 bg-white/5 border border-white/10 rounded-xl text-white flex items-center justify-center gap-3 hover:bg-white/10 transition-colors"
-          >
-            <Globe className="w-5 h-5" />
-            Continue with Google
-          </button>
-
-          {/* Sign Up Link */}
           <p className="text-center text-white/40 text-sm mt-6">
-            Don&apos;t have an account?{' '}
-            <Link href="/auth/register" className="text-luxury-gold hover:underline">
-              Create Account
-            </Link>
+            <Link href="/" className="text-luxury-gold hover:underline">← Back to Website</Link>
           </p>
+        </motion.div>
+
+        {/* Demo Credentials */}
+        <motion.div
+          className="luxury-card"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <h2 className="text-lg font-display text-white mb-2">Demo Credentials</h2>
+          <p className="text-white/50 text-sm mb-6">Password for all: <code className="text-luxury-gold">demo123</code></p>
+
+          <div className="space-y-3">
+            {demoCredentials.map((cred) => (
+              <button
+                key={cred.email}
+                onClick={() => handleDemoLogin(cred.email)}
+                className="w-full flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl hover:border-luxury-gold/30 hover:bg-luxury-gold/5 transition-all group"
+              >
+                <div className="text-left">
+                  <p className="text-sm text-white">{cred.email}</p>
+                  <p className="text-xs text-white/40">{cred.role}</p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-white/30 group-hover:text-luxury-gold transition-colors" />
+              </button>
+            ))}
+          </div>
         </motion.div>
       </div>
     </main>

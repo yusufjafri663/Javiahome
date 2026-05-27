@@ -3,125 +3,29 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: #FFFFFF;
-    --foreground: #1A1A2E;
-    --accent: #C9A96E;
-  }
-
-  .dark {
-    --background: #0A0A0F;
-    --foreground: #F8F6F3;
-    --accent: #C9A96E;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply bg-[var(--background)] text-[var(--foreground)] antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
-
-  ::selection {
-    background-color: rgba(201, 169, 110, 0.3);
-    color: inherit;
-  }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-dark-900 text-white antialiased; }
+  ::selection { background-color: rgba(201, 169, 110, 0.3); }
 }
 
 @layer components {
   .luxury-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 transition-all duration-500 hover:border-luxury-gold/30 hover:shadow-2xl hover:shadow-luxury-gold/5;
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 transition-all duration-500 hover:border-luxury-gold/30 hover:shadow-2xl;
   }
-
-  .glass-card {
-    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-xl;
-  }
-
   .luxury-button {
-    @apply px-8 py-4 bg-luxury-gold text-white font-medium rounded-full transition-all duration-300 hover:bg-luxury-bronze hover:shadow-lg hover:shadow-luxury-gold/20 hover:-translate-y-0.5;
+    @apply px-8 py-4 bg-luxury-gold text-white font-medium rounded-full transition-all duration-300 hover:bg-luxury-bronze hover:shadow-lg hover:-translate-y-0.5 inline-flex items-center gap-2;
   }
-
   .luxury-button-outline {
-    @apply px-8 py-4 border-2 border-luxury-gold text-luxury-gold font-medium rounded-full transition-all duration-300 hover:bg-luxury-gold hover:text-white hover:shadow-lg hover:shadow-luxury-gold/20;
+    @apply px-8 py-4 border-2 border-luxury-gold text-luxury-gold font-medium rounded-full transition-all duration-300 hover:bg-luxury-gold hover:text-white inline-flex items-center gap-2;
   }
-
-  .section-padding {
-    @apply px-4 sm:px-6 lg:px-8 xl:px-16 2xl:px-24;
-  }
-
-  .heading-xl {
-    @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-light tracking-tight leading-none;
-  }
-
-  .heading-lg {
-    @apply text-4xl sm:text-5xl md:text-6xl font-display font-light tracking-tight;
-  }
-
-  .heading-md {
-    @apply text-3xl sm:text-4xl md:text-5xl font-display font-light tracking-tight;
-  }
-
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-luxury-gold via-luxury-champagne to-luxury-gold;
-  }
-
   .luxury-input {
     @apply w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/40 focus:outline-none focus:border-luxury-gold/50 focus:ring-2 focus:ring-luxury-gold/20 transition-all duration-300;
   }
-
-  .admin-card {
-    @apply bg-white dark:bg-dark-700 rounded-xl border border-gray-200 dark:border-dark-500 p-6 shadow-sm hover:shadow-md transition-shadow;
-  }
-
-  .admin-sidebar-link {
-    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-600 hover:text-gray-900 dark:hover:text-white transition-colors;
-  }
-
-  .admin-sidebar-link-active {
-    @apply flex items-center gap-3 px-4 py-3 rounded-lg bg-luxury-gold/10 text-luxury-gold border border-luxury-gold/20;
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .animate-delay-100 { animation-delay: 100ms; }
-  .animate-delay-200 { animation-delay: 200ms; }
-  .animate-delay-300 { animation-delay: 300ms; }
-  .animate-delay-400 { animation-delay: 400ms; }
-  .animate-delay-500 { animation-delay: 500ms; }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(201, 169, 110, 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 169, 110, 0.5);
-}
-
-/* Smooth page transitions */
-.page-transition-enter {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.page-transition-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  .section-padding { @apply px-4 sm:px-6 lg:px-8 xl:px-16 2xl:px-24; }
+  .heading-xl { @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-light tracking-tight leading-none; }
+  .heading-lg { @apply text-4xl sm:text-5xl md:text-6xl font-display font-light tracking-tight; }
+  .heading-md { @apply text-3xl sm:text-4xl md:text-5xl font-display font-light tracking-tight; }
+  .text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-luxury-gold via-luxury-champagne to-luxury-gold; }
+  .admin-sidebar-link { @apply flex items-center gap-3 px-4 py-3 rounded-lg text-white/60 hover:bg-white/5 hover:text-white transition-colors; }
+  .admin-sidebar-link-active { @apply flex items-center gap-3 px-4 py-3 rounded-lg bg-luxury-gold/10 text-luxury-gold border border-luxury-gold/20; }
 }

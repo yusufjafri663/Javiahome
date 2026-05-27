@@ -1,170 +1,152 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from 'lucide-react';
-import { useState } from 'react';
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: '', email: '', phone: '', subject: '', model: '', message: ''
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
   };
 
   return (
-    <main className="bg-luxury-midnight min-h-screen">
+    <main className="bg-dark-900 min-h-screen">
       <Navbar />
 
-      <section className="pt-32 pb-20 section-padding">
+      {/* Hero */}
+      <section className="pt-32 pb-16 section-padding">
         <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="text-center mb-16">
-            <span className="text-luxury-gold text-sm uppercase tracking-[0.3em]">Get In Touch</span>
-            <h1 className="heading-xl text-white mt-4">
-              Let&apos;s Build Your
-              <br />
-              <span className="text-gradient">Dream Home</span>
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
+            <span className="text-luxury-gold text-sm uppercase tracking-widest">Contact</span>
+            <h1 className="heading-lg text-white mt-4">
+              Get In <span className="text-gradient">Touch</span>
             </h1>
-            <p className="text-white/60 text-lg mt-4 max-w-2xl mx-auto">
-              Have questions? Ready to start your project? Our team is here to help.
+            <p className="text-xl text-white/60 mt-4 max-w-2xl">
+              Ready to start your modular home journey? We&apos;re here to answer every question.
             </p>
           </motion.div>
+        </div>
+      </section>
 
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Contact Info */}
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="space-y-6">
-              <div className="luxury-card">
-                <Phone className="w-6 h-6 text-luxury-gold mb-3" />
-                <h3 className="text-white font-semibold mb-2">Call Us</h3>
-                <p className="text-white/50 text-sm">Mon-Sat, 9AM - 7PM IST</p>
-                <a href="tel:+919876543210" className="text-luxury-gold text-lg font-semibold mt-2 block">+91 98765 43210</a>
-              </div>
-
-              <div className="luxury-card">
-                <Mail className="w-6 h-6 text-luxury-gold mb-3" />
-                <h3 className="text-white font-semibold mb-2">Email Us</h3>
-                <p className="text-white/50 text-sm">We reply within 24 hours</p>
-                <a href="mailto:hello@javeahome.com" className="text-luxury-gold mt-2 block">hello@javeahome.com</a>
-              </div>
-
-              <div className="luxury-card">
-                <MapPin className="w-6 h-6 text-luxury-gold mb-3" />
-                <h3 className="text-white font-semibold mb-2">Visit Us</h3>
-                <p className="text-white/50 text-sm">Javea Home Experience Center</p>
-                <p className="text-white/70 text-sm mt-2">Innovation District, Whitefield,<br />Bangalore 560066</p>
-              </div>
-
-              <div className="luxury-card">
-                <MessageCircle className="w-6 h-6 text-luxury-gold mb-3" />
-                <h3 className="text-white font-semibold mb-2">WhatsApp</h3>
-                <p className="text-white/50 text-sm">Quick responses guaranteed</p>
-                <a href="https://wa.me/919876543210" className="text-luxury-gold mt-2 block">Chat on WhatsApp</a>
-              </div>
-            </motion.div>
+      {/* Content */}
+      <section className="pb-24 section-padding">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            {/* Contact Info Cards */}
+            <div className="space-y-6">
+              {[
+                { icon: Phone, title: 'Call Us', detail: '+91 98765 43210', sub: 'Mon-Sat, 9AM-7PM IST' },
+                { icon: Mail, title: 'Email Us', detail: 'hello@javeahome.com', sub: 'We reply within 24 hours' },
+                { icon: MapPin, title: 'Visit Us', detail: 'Bangalore, Karnataka', sub: 'By appointment only' },
+                { icon: Clock, title: 'Working Hours', detail: 'Mon-Sat: 9AM-7PM', sub: 'Sunday: By appointment' },
+              ].map((item, index) => (
+                <motion.div
+                  key={item.title}
+                  className="luxury-card !p-6"
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  variants={fadeUp}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 bg-luxury-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-luxury-gold" />
+                    </div>
+                    <div>
+                      <h3 className="text-white font-medium">{item.title}</h3>
+                      <p className="text-white/70 text-sm mt-1">{item.detail}</p>
+                      <p className="text-white/40 text-xs mt-1">{item.sub}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
 
             {/* Contact Form */}
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="lg:col-span-2">
-              <div className="luxury-card">
+            <div className="lg:col-span-2">
+              <motion.div
+                className="luxury-card"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                transition={{ duration: 0.6 }}
+              >
                 {submitted ? (
                   <div className="text-center py-12">
-                    <div className="text-5xl mb-4">✅</div>
+                    <CheckCircle className="w-16 h-16 text-luxury-gold mx-auto mb-4" />
                     <h3 className="text-2xl font-display text-white mb-2">Message Sent!</h3>
-                    <p className="text-white/50">We&apos;ll get back to you within 24 hours.</p>
+                    <p className="text-white/60">We&apos;ll get back to you within 24 hours.</p>
+                    <button onClick={() => setSubmitted(false)} className="luxury-button-outline mt-6 text-sm !px-6 !py-3">
+                      Send Another Message
+                    </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Full Name *</label>
-                        <input
-                          type="text"
-                          value={formData.name}
-                          onChange={(e) => setFormData({...formData, name: e.target.value})}
-                          className="luxury-input"
-                          placeholder="Your name"
-                          required
-                        />
-                      </div>
-                      <div>
-                        <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Email *</label>
-                        <input
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => setFormData({...formData, email: e.target.value})}
-                          className="luxury-input"
-                          placeholder="your@email.com"
-                          required
-                        />
-                      </div>
-                    </div>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Phone</label>
-                        <input
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                          className="luxury-input"
-                          placeholder="+91 XXXXX XXXXX"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Interested Model</label>
-                        <select
-                          value={formData.model}
-                          onChange={(e) => setFormData({...formData, model: e.target.value})}
-                          className="luxury-input"
-                        >
-                          <option value="">Select a model</option>
-                          <option value="aurora">Aurora - Luxury Villa</option>
-                          <option value="zenith">Zenith - Smart Home</option>
-                          <option value="nomad">Nomad - Tiny Home</option>
-                          <option value="horizon">Horizon - Resort Cabin</option>
-                          <option value="vertex">Vertex - Office Pod</option>
-                          <option value="terra">Terra - Farm House</option>
-                          <option value="custom">Custom Design</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Subject</label>
+                    <h3 className="text-xl font-display text-white mb-2">Send Us a Message</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <input
                         type="text"
-                        value={formData.subject}
-                        onChange={(e) => setFormData({...formData, subject: e.target.value})}
+                        placeholder="Your Name"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="luxury-input"
-                        placeholder="How can we help?"
+                        required
                       />
-                    </div>
-                    <div>
-                      <label className="text-white/50 text-xs uppercase tracking-wider mb-2 block">Message *</label>
-                      <textarea
-                        value={formData.message}
-                        onChange={(e) => setFormData({...formData, message: e.target.value})}
-                        className="luxury-input min-h-[150px] resize-none"
-                        placeholder="Tell us about your dream home..."
+                      <input
+                        type="email"
+                        placeholder="Email Address"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="luxury-input"
                         required
                       />
                     </div>
-                    <button type="submit" className="luxury-button flex items-center gap-2">
-                      Send Message
-                      <Send className="w-4 h-4" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <input
+                        type="tel"
+                        placeholder="Phone Number"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="luxury-input"
+                      />
+                      <select
+                        value={formData.subject}
+                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                        className="luxury-input"
+                      >
+                        <option value="">Select Subject</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="models">Model Information</option>
+                        <option value="pricing">Pricing & EMI</option>
+                        <option value="consultation">Book Consultation</option>
+                        <option value="support">Support</option>
+                      </select>
+                    </div>
+                    <textarea
+                      placeholder="Your Message..."
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      rows={5}
+                      className="luxury-input resize-none"
+                      required
+                    />
+                    <button type="submit" className="luxury-button">
+                      <Send className="w-5 h-5" /> Send Message
                     </button>
                   </form>
                 )}
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>

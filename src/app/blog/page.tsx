@@ -4,134 +4,152 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { Clock, ArrowRight } from 'lucide-react';
+import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-};
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 
 const blogPosts = [
   {
     id: '1',
-    title: 'The Future of Housing: Why Modular Is The Answer',
-    excerpt: 'Explore how modular construction is revolutionizing the housing industry with faster delivery, better quality, and sustainable practices.',
+    title: 'The Future of Modular Homes in India: 2025 Trends',
+    excerpt: 'Explore how modular construction is transforming India\'s housing landscape with smart technology, sustainability, and speed.',
     category: 'Industry',
+    date: '2024-12-15',
     readTime: '8 min',
-    date: 'Mar 15, 2024',
     featured: true,
   },
   {
     id: '2',
-    title: 'Inside Our Factory: 200+ Quality Checkpoints Explained',
-    excerpt: 'Take a behind-the-scenes look at how every Javea Home module passes through our rigorous quality assurance process.',
-    category: 'Quality',
+    title: 'Why Smart Homes Are No Longer Optional',
+    excerpt: 'AI-driven climate control, security systems, and energy management — the technology making homes intelligent.',
+    category: 'Technology',
+    date: '2024-12-10',
     readTime: '6 min',
-    date: 'Mar 10, 2024',
     featured: false,
   },
   {
     id: '3',
-    title: '5 Smart Home Features That Will Change Your Life',
-    excerpt: 'From AI climate control to predictive maintenance, discover the smart features that come standard in our homes.',
-    category: 'Technology',
+    title: '5 Myths About Prefab Homes — Debunked',
+    excerpt: 'From durability concerns to design limitations, we address the most common misconceptions about modular construction.',
+    category: 'Education',
+    date: '2024-12-05',
     readTime: '5 min',
-    date: 'Mar 05, 2024',
     featured: false,
   },
   {
     id: '4',
-    title: 'Sustainable Living: How Our Homes Reduce Your Carbon Footprint by 60%',
-    excerpt: 'Learn about the eco-friendly materials, energy systems, and design principles that make Javea Homes truly green.',
-    category: 'Sustainability',
+    title: 'Inside Our Factory: How a Javea Home is Built',
+    excerpt: 'A behind-the-scenes look at our state-of-the-art manufacturing facility and the 200+ quality checkpoints.',
+    category: 'Behind the Scenes',
+    date: '2024-11-28',
     readTime: '7 min',
-    date: 'Feb 28, 2024',
     featured: false,
   },
   {
     id: '5',
-    title: 'Client Story: How the Sharma Family Got Their Dream Villa in 14 Weeks',
-    excerpt: 'A real client journey from first consultation to move-in day. See how the process unfolded.',
-    category: 'Stories',
-    readTime: '10 min',
-    date: 'Feb 20, 2024',
+    title: 'Sustainable Luxury: How We Reduce Waste by 90%',
+    excerpt: 'Our commitment to sustainability goes beyond marketing. Here\'s the data behind our eco-friendly practices.',
+    category: 'Sustainability',
+    date: '2024-11-20',
+    readTime: '6 min',
     featured: false,
   },
   {
     id: '6',
-    title: 'Modular vs Traditional: A Complete Cost Comparison',
-    excerpt: 'Breaking down the real costs of modular construction versus traditional building methods in India.',
-    category: 'Finance',
-    readTime: '9 min',
-    date: 'Feb 15, 2024',
+    title: 'Client Story: The Sharma Family\'s Aurora Villa',
+    excerpt: 'From consultation to handover in 14 weeks — how the Sharma family built their dream luxury home.',
+    category: 'Client Stories',
+    date: '2024-11-15',
+    readTime: '10 min',
     featured: false,
   },
 ];
 
 export default function BlogPage() {
+  const featuredPost = blogPosts.find((p) => p.featured);
+  const regularPosts = blogPosts.filter((p) => !p.featured);
+
   return (
-    <main className="bg-luxury-midnight min-h-screen">
+    <main className="bg-dark-900 min-h-screen">
       <Navbar />
 
-      <section className="pt-32 pb-20 section-padding">
+      {/* Hero */}
+      <section className="pt-32 pb-12 section-padding">
         <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="mb-16">
-            <span className="text-luxury-gold text-sm uppercase tracking-[0.3em]">Blog</span>
-            <h1 className="heading-lg text-white mt-4 mb-4">Insights & Stories</h1>
-            <p className="text-white/60 max-w-2xl">
-              Expert insights on modular construction, sustainable living, design trends, and client stories.
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
+            <span className="text-luxury-gold text-sm uppercase tracking-widest">Blog & Insights</span>
+            <h1 className="heading-lg text-white mt-4">
+              Design <span className="text-gradient">Journal</span>
+            </h1>
+            <p className="text-xl text-white/60 mt-4 max-w-2xl">
+              Insights on modular construction, smart home technology, sustainability, and luxury living.
             </p>
           </motion.div>
+        </div>
+      </section>
 
-          {/* Featured Post */}
-          {blogPosts.filter(p => p.featured).map((post) => (
-            <motion.div key={post.id} initial="hidden" animate="visible" variants={fadeUp} className="mb-12">
-              <div className="luxury-card lg:flex gap-8 items-center">
-                <div className="lg:w-1/2 aspect-video rounded-xl bg-gradient-to-br from-dark-600 to-dark-800 flex items-center justify-center mb-6 lg:mb-0">
-                  <span className="text-white/10 text-6xl">📰</span>
+      {/* Featured Post */}
+      {featuredPost && (
+        <section className="pb-16 section-padding">
+          <div className="max-w-7xl mx-auto">
+            <motion.div
+              className="luxury-card !p-0 overflow-hidden grid grid-cols-1 lg:grid-cols-2"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+            >
+              <div className="h-64 lg:h-auto bg-gradient-to-br from-dark-600 to-dark-700 flex items-center justify-center">
+                <BookOpen className="w-16 h-16 text-white/10" />
+              </div>
+              <div className="p-8 lg:p-12">
+                <span className="inline-block px-3 py-1 bg-luxury-gold/10 border border-luxury-gold/30 text-luxury-gold text-xs rounded-full mb-4">
+                  Featured
+                </span>
+                <h2 className="text-2xl font-display text-white mb-4">{featuredPost.title}</h2>
+                <p className="text-white/60 mb-6">{featuredPost.excerpt}</p>
+                <div className="flex items-center gap-4 text-sm text-white/40 mb-6">
+                  <span className="flex items-center gap-1"><Calendar className="w-4 h-4" /> {featuredPost.date}</span>
+                  <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
                 </div>
-                <div className="lg:w-1/2">
-                  <span className="text-luxury-gold text-xs uppercase tracking-wider">{post.category}</span>
-                  <h2 className="text-2xl font-display text-white mt-2 mb-3">{post.title}</h2>
-                  <p className="text-white/50 mb-4">{post.excerpt}</p>
-                  <div className="flex items-center gap-4 text-white/30 text-sm mb-4">
-                    <span>{post.date}</span>
-                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{post.readTime}</span>
-                  </div>
-                  <Link href={`/blog/${post.id}`} className="text-luxury-gold flex items-center gap-2 hover:gap-3 transition-all text-sm font-medium">
-                    Read Article <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
+                <button className="luxury-button-outline text-sm !px-6 !py-3">
+                  Read Article <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
             </motion.div>
-          ))}
+          </div>
+        </section>
+      )}
 
-          {/* All Posts Grid */}
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.filter(p => !p.featured).map((post) => (
-              <motion.div key={post.id} variants={fadeUp}>
-                <div className="luxury-card h-full flex flex-col">
-                  <div className="h-48 -mx-8 -mt-8 mb-6 rounded-t-2xl bg-gradient-to-br from-dark-600 to-dark-800 flex items-center justify-center">
-                    <span className="text-white/10 text-4xl">📰</span>
-                  </div>
-                  <span className="text-luxury-gold text-xs uppercase tracking-wider">{post.category}</span>
-                  <h3 className="text-lg font-display text-white mt-2 mb-2">{post.title}</h3>
-                  <p className="text-white/50 text-sm flex-1">{post.excerpt}</p>
-                  <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/5">
-                    <span className="text-white/30 text-xs">{post.date}</span>
-                    <span className="text-white/30 text-xs flex items-center gap-1">
-                      <Clock className="w-3 h-3" />{post.readTime}
-                    </span>
-                  </div>
+      {/* Blog Grid */}
+      <section className="pb-24 section-padding">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {regularPosts.map((post, index) => (
+              <motion.article
+                key={post.id}
+                className="luxury-card group cursor-pointer"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <div className="h-40 bg-gradient-to-br from-dark-600 to-dark-700 rounded-xl mb-6 flex items-center justify-center">
+                  <BookOpen className="w-10 h-10 text-white/10" />
                 </div>
-              </motion.div>
+                <span className="text-xs text-luxury-gold uppercase tracking-wider">{post.category}</span>
+                <h3 className="text-lg font-display text-white mt-2 group-hover:text-luxury-gold transition-colors">
+                  {post.title}
+                </h3>
+                <p className="text-sm text-white/60 mt-3 line-clamp-2">{post.excerpt}</p>
+                <div className="flex items-center gap-4 mt-4 pt-4 border-t border-white/5 text-xs text-white/40">
+                  <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {post.date}</span>
+                  <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {post.readTime}</span>
+                </div>
+              </motion.article>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 

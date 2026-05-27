@@ -2,138 +2,150 @@
 
 import { motion } from 'framer-motion';
 import AdminLayout from '@/components/layout/AdminLayout';
-import { 
-  Users, Phone, Calendar, FileText, TrendingUp, 
-  ArrowUpRight, Clock, CheckCircle, XCircle, AlertCircle
-} from 'lucide-react';
+import { Users, Phone, DollarSign, TrendingUp, CheckSquare, Clock, ArrowRight, MessageCircle } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-
-const pipelineStages = [
-  { name: 'New Leads', count: 45, value: '₹12.5Cr', color: 'bg-blue-500' },
-  { name: 'Contacted', count: 32, value: '₹9.2Cr', color: 'bg-indigo-500' },
-  { name: 'Qualified', count: 18, value: '₹6.8Cr', color: 'bg-purple-500' },
-  { name: 'Proposal Sent', count: 12, value: '₹5.1Cr', color: 'bg-orange-500' },
-  { name: 'Negotiation', count: 8, value: '₹3.4Cr', color: 'bg-yellow-500' },
-  { name: 'Won', count: 5, value: '₹2.1Cr', color: 'bg-emerald-500' },
+const pipeline = [
+  { stage: 'New Inquiry', count: 12, value: '₹8.5Cr', color: 'border-blue-400' },
+  { stage: 'Consultation', count: 8, value: '₹6.2Cr', color: 'border-yellow-400' },
+  { stage: 'Proposal Sent', count: 5, value: '₹4.8Cr', color: 'border-purple-400' },
+  { stage: 'Negotiation', count: 3, value: '₹3.1Cr', color: 'border-orange-400' },
+  { stage: 'Won', count: 2, value: '₹2.4Cr', color: 'border-green-400' },
 ];
 
-const todaysTasks = [
-  { task: 'Follow up with Anand Patel - Aurora Villa', time: '10:00 AM', type: 'call', done: false },
-  { task: 'Site visit with Meera Reddy - Bangalore', time: '11:30 AM', type: 'visit', done: false },
-  { task: 'Send quotation to Rahul Singh', time: '2:00 PM', type: 'quote', done: true },
-  { task: 'Meeting with Karthik - Contract discussion', time: '4:00 PM', type: 'meeting', done: false },
-  { task: 'WhatsApp follow-up batch (12 leads)', time: '5:30 PM', type: 'whatsapp', done: false },
+const tasks = [
+  { id: 1, task: 'Follow up with Vikram Singh', priority: 'High', due: 'Today', status: 'pending' },
+  { id: 2, task: 'Send proposal to Priya Mehta', priority: 'High', due: 'Today', status: 'pending' },
+  { id: 3, task: 'Schedule factory tour for Arjun', priority: 'Medium', due: 'Tomorrow', status: 'pending' },
+  { id: 4, task: 'Review Rohit Sharma contract', priority: 'Medium', due: 'Dec 18', status: 'pending' },
+  { id: 5, task: 'Prepare quote for custom villa', priority: 'Low', due: 'Dec 20', status: 'completed' },
 ];
 
-const topLeads = [
-  { name: 'Suresh Gupta', budget: '₹1.5Cr', model: 'Aurora Villa', score: 92, lastContact: '1 day ago' },
-  { name: 'Kavitha Menon', budget: '₹85L', model: 'Zenith Smart Home', score: 87, lastContact: '2 days ago' },
-  { name: 'Arjun Kapoor', budget: '₹45L', model: 'Horizon Cabin', score: 78, lastContact: '3 days ago' },
-  { name: 'Neha Agarwal', budget: '₹1.2Cr', model: 'Terra Farmhouse', score: 75, lastContact: '4 days ago' },
+const hotLeads = [
+  { name: 'Vikram Singh', model: 'Aurora Villa', budget: '₹1.5Cr', lastContact: '2 hours ago', probability: 85 },
+  { name: 'Rohit Sharma', model: 'Aurora Villa', budget: '₹1.8Cr', lastContact: '1 day ago', probability: 75 },
+  { name: 'Arjun Reddy', model: 'Nomad', budget: '₹20L', lastContact: '3 hours ago', probability: 90 },
 ];
 
-export default function CRMDashboard() {
+export default function CRMDashboardPage() {
   return (
     <AdminLayout>
-      <motion.div initial="hidden" animate="visible" variants={stagger}>
-        <motion.div variants={fadeUp} className="mb-8">
-          <h1 className="text-3xl font-display text-white mb-2">Sales CRM</h1>
-          <p className="text-white/50">Manage your sales pipeline and close more deals.</p>
+      <div className="space-y-8">
+        {/* Header */}
+        <motion.div initial="hidden" animate="visible" variants={fadeUp}>
+          <h1 className="text-2xl font-display text-white">Sales CRM</h1>
+          <p className="text-white/50 mt-1">Manage your sales pipeline and client relationships</p>
         </motion.div>
 
-        {/* KPIs */}
-        <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        {/* Quick Stats */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.1 }}
+        >
           {[
-            { label: 'Total Pipeline Value', value: '₹39.1Cr', icon: TrendingUp, change: '+₹4.2Cr' },
-            { label: 'Calls Today', value: '8/12', icon: Phone, change: '4 remaining' },
-            { label: 'Meetings This Week', value: '6', icon: Calendar, change: '2 upcoming' },
-            { label: 'Quotes Pending', value: '15', icon: FileText, change: '3 expiring soon' },
-          ].map((kpi) => (
-            <div key={kpi.label} className="luxury-card">
-              <kpi.icon className="w-5 h-5 text-luxury-gold mb-3" />
-              <div className="text-2xl font-bold text-white mb-1">{kpi.value}</div>
-              <div className="text-white/40 text-sm">{kpi.label}</div>
-              <div className="text-luxury-gold/70 text-xs mt-2">{kpi.change}</div>
+            { label: 'Active Leads', value: '30', icon: Users },
+            { label: 'Calls Today', value: '8', icon: Phone },
+            { label: 'Pipeline Value', value: '₹25Cr', icon: DollarSign },
+            { label: 'Win Rate', value: '24%', icon: TrendingUp },
+          ].map((stat) => (
+            <div key={stat.label} className="luxury-card !p-5">
+              <stat.icon className="w-5 h-5 text-luxury-gold mb-2" />
+              <p className="text-xl font-display text-white">{stat.value}</p>
+              <p className="text-xs text-white/50 mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Pipeline */}
-        <motion.div variants={fadeUp} className="luxury-card mb-8">
-          <h3 className="text-lg font-semibold text-white mb-6">Sales Pipeline</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {pipelineStages.map((stage) => (
-              <div key={stage.name} className="text-center p-4 bg-white/5 rounded-xl border border-white/5">
-                <div className={`w-3 h-3 rounded-full ${stage.color} mx-auto mb-2`} />
-                <div className="text-white text-2xl font-bold">{stage.count}</div>
-                <div className="text-white/40 text-xs mt-1">{stage.name}</div>
-                <div className="text-luxury-gold text-xs mt-1">{stage.value}</div>
+        <motion.div
+          className="luxury-card"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.2 }}
+        >
+          <h3 className="text-lg font-display text-white mb-6">Sales Pipeline</h3>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            {pipeline.map((stage) => (
+              <div key={stage.stage} className={`p-4 bg-white/[0.02] rounded-xl border-l-4 ${stage.color}`}>
+                <p className="text-sm text-white font-medium">{stage.stage}</p>
+                <p className="text-2xl font-display text-white mt-2">{stage.count}</p>
+                <p className="text-xs text-white/50 mt-1">{stage.value}</p>
               </div>
             ))}
           </div>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Today's Tasks */}
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Today&apos;s Tasks</h3>
-              <div className="space-y-3">
-                {todaysTasks.map((task, i) => (
-                  <div key={i} className={`flex items-start gap-3 p-3 rounded-lg ${task.done ? 'bg-emerald-500/5' : 'bg-white/5'}`}>
-                    <div className="mt-0.5">
-                      {task.done ? (
-                        <CheckCircle className="w-4 h-4 text-emerald-400" />
-                      ) : (
-                        <Clock className="w-4 h-4 text-white/30" />
-                      )}
-                    </div>
-                    <div className="flex-1">
-                      <p className={`text-sm ${task.done ? 'text-white/40 line-through' : 'text-white/80'}`}>
-                        {task.task}
-                      </p>
-                      <p className="text-white/30 text-xs mt-1">{task.time}</p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Tasks */}
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.3 }}
+          >
+            <h3 className="text-lg font-display text-white mb-4">Today&apos;s Tasks</h3>
+            <div className="space-y-3">
+              {tasks.map((task) => (
+                <div key={task.id} className="flex items-start gap-3 p-3 bg-white/[0.02] rounded-xl">
+                  <CheckSquare className={`w-5 h-5 mt-0.5 flex-shrink-0 ${task.status === 'completed' ? 'text-green-400' : 'text-white/30'}`} />
+                  <div className="flex-1">
+                    <p className={`text-sm ${task.status === 'completed' ? 'text-white/40 line-through' : 'text-white'}`}>{task.task}</p>
+                    <div className="flex items-center gap-3 mt-1">
+                      <span className={`text-xs px-2 py-0.5 rounded ${
+                        task.priority === 'High' ? 'bg-red-500/10 text-red-400' :
+                        task.priority === 'Medium' ? 'bg-yellow-500/10 text-yellow-400' :
+                        'bg-blue-500/10 text-blue-400'
+                      }`}>{task.priority}</span>
+                      <span className="text-xs text-white/40 flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> {task.due}
+                      </span>
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </motion.div>
 
           {/* Hot Leads */}
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Hot Leads</h3>
-              <div className="space-y-4">
-                {topLeads.map((lead) => (
-                  <div key={lead.name} className="flex items-center gap-4 p-3 bg-white/5 rounded-lg">
-                    <div className="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
-                      <span className="text-luxury-gold font-semibold text-sm">{lead.name.charAt(0)}</span>
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <p className="text-white text-sm font-medium truncate">{lead.name}</p>
-                        <span className="text-luxury-gold text-xs font-bold">{lead.score}%</span>
-                      </div>
-                      <p className="text-white/40 text-xs">{lead.model} &bull; {lead.budget}</p>
-                      <p className="text-white/30 text-xs">Last contact: {lead.lastContact}</p>
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.4 }}
+          >
+            <h3 className="text-lg font-display text-white mb-4">Hot Leads</h3>
+            <div className="space-y-4">
+              {hotLeads.map((lead) => (
+                <div key={lead.name} className="p-4 bg-white/[0.02] rounded-xl border border-white/5">
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-sm text-white font-medium">{lead.name}</p>
+                    <span className="text-xs bg-red-500/10 text-red-400 px-2 py-0.5 rounded-full">{lead.probability}%</span>
+                  </div>
+                  <p className="text-xs text-white/60">{lead.model} • {lead.budget}</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <span className="text-xs text-white/40">Last: {lead.lastContact}</span>
+                    <div className="flex gap-2">
+                      <button className="p-1.5 rounded bg-white/5 hover:bg-white/10 text-white/40 hover:text-white">
+                        <Phone className="w-3.5 h-3.5" />
+                      </button>
+                      <button className="p-1.5 rounded bg-white/5 hover:bg-white/10 text-white/40 hover:text-white">
+                        <MessageCircle className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </AdminLayout>
   );
 }

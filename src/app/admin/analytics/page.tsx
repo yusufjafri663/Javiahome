@@ -2,103 +2,136 @@
 
 import { motion } from 'framer-motion';
 import AdminLayout from '@/components/layout/AdminLayout';
-import { TrendingUp, Users, Eye, MousePointer, Globe, Clock, Monitor, Smartphone } from 'lucide-react';
+import { TrendingUp, Users, Eye, Clock, Monitor, Smartphone, Globe, ArrowUpRight } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-
-const trafficData = [
-  { page: '/models/luxury-villas/aurora', views: 2840, conversions: 12 },
-  { page: '/', views: 18420, conversions: 45 },
-  { page: '/consultation', views: 3210, conversions: 89 },
-  { page: '/models', views: 5670, conversions: 23 },
-  { page: '/process', views: 2100, conversions: 8 },
-  { page: '/contact', views: 1890, conversions: 34 },
+const trafficSources = [
+  { source: 'Organic Search', visitors: 4520, percentage: 38, color: 'bg-green-400' },
+  { source: 'Direct', visitors: 2890, percentage: 24, color: 'bg-blue-400' },
+  { source: 'Social Media', visitors: 1950, percentage: 16, color: 'bg-purple-400' },
+  { source: 'Google Ads', visitors: 1420, percentage: 12, color: 'bg-yellow-400' },
+  { source: 'Referral', visitors: 1200, percentage: 10, color: 'bg-pink-400' },
 ];
 
-const sourceData = [
-  { source: 'Google Organic', visits: 12400, percentage: 42 },
-  { source: 'Direct', visits: 5800, percentage: 20 },
-  { source: 'Instagram', visits: 4200, percentage: 14 },
-  { source: 'Google Ads', visits: 3600, percentage: 12 },
-  { source: 'WhatsApp', visits: 2100, percentage: 7 },
-  { source: 'Referrals', visits: 1500, percentage: 5 },
+const topPages = [
+  { page: '/models', title: 'Models Catalog', views: 8900, bounceRate: '32%' },
+  { page: '/', title: 'Home Page', views: 12450, bounceRate: '28%' },
+  { page: '/models/luxury-villas/aurora', title: 'Aurora Villa', views: 4200, bounceRate: '22%' },
+  { page: '/consultation', title: 'Consultation', views: 3800, bounceRate: '18%' },
+  { page: '/about', title: 'About Us', views: 3200, bounceRate: '35%' },
+  { page: '/blog', title: 'Blog', views: 2900, bounceRate: '40%' },
+];
+
+const deviceBreakdown = [
+  { device: 'Desktop', percentage: 45, icon: Monitor },
+  { device: 'Mobile', percentage: 48, icon: Smartphone },
+  { device: 'Tablet', percentage: 7, icon: Monitor },
 ];
 
 export default function AnalyticsPage() {
   return (
     <AdminLayout>
-      <motion.div initial="hidden" animate="visible" variants={stagger}>
-        <motion.div variants={fadeUp} className="mb-8">
-          <h1 className="text-3xl font-display text-white mb-2">Analytics Dashboard</h1>
-          <p className="text-white/50">Website performance and user behavior insights.</p>
+      <div className="space-y-8">
+        {/* Header */}
+        <motion.div initial="hidden" animate="visible" variants={fadeUp}>
+          <h1 className="text-2xl font-display text-white">Analytics</h1>
+          <p className="text-white/50 mt-1">Website traffic and engagement insights</p>
         </motion.div>
 
-        {/* Top Stats */}
-        <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        {/* Overview Stats */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-4 gap-6"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.1 }}
+        >
           {[
-            { label: 'Monthly Visitors', value: '29,600', change: '+18%', icon: Users },
-            { label: 'Page Views', value: '84,200', change: '+12%', icon: Eye },
-            { label: 'Avg. Session', value: '4m 32s', change: '+8%', icon: Clock },
-            { label: 'Bounce Rate', value: '32%', change: '-5%', icon: MousePointer },
+            { label: 'Total Visitors', value: '11,980', change: '+14.2%', icon: Users },
+            { label: 'Page Views', value: '45,300', change: '+8.7%', icon: Eye },
+            { label: 'Avg. Session', value: '3m 42s', change: '+12%', icon: Clock },
+            { label: 'Conversion Rate', value: '3.8%', change: '+0.5%', icon: TrendingUp },
           ].map((stat) => (
-            <div key={stat.label} className="luxury-card">
+            <div key={stat.label} className="luxury-card !p-6">
               <div className="flex items-center justify-between mb-3">
                 <stat.icon className="w-5 h-5 text-luxury-gold" />
-                <span className="text-emerald-400 text-xs">{stat.change}</span>
+                <span className="text-xs text-green-400 flex items-center gap-1">
+                  <ArrowUpRight className="w-3 h-3" /> {stat.change}
+                </span>
               </div>
-              <div className="text-2xl font-bold text-white">{stat.value}</div>
-              <div className="text-white/40 text-sm">{stat.label}</div>
+              <p className="text-2xl font-display text-white">{stat.value}</p>
+              <p className="text-sm text-white/50 mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Traffic Sources */}
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Traffic Sources</h3>
-              <div className="space-y-4">
-                {sourceData.map((source) => (
-                  <div key={source.source}>
-                    <div className="flex justify-between text-sm mb-1">
-                      <span className="text-white/70">{source.source}</span>
-                      <span className="text-white/40">{source.visits.toLocaleString()} ({source.percentage}%)</span>
-                    </div>
-                    <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-luxury-gold to-luxury-bronze rounded-full"
-                        style={{ width: `${source.percentage}%` }}
-                      />
-                    </div>
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.2 }}
+          >
+            <h3 className="text-lg font-display text-white mb-6">Traffic Sources</h3>
+            <div className="space-y-4">
+              {trafficSources.map((source) => (
+                <div key={source.source}>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm text-white/70">{source.source}</span>
+                    <span className="text-sm text-white">{source.visitors.toLocaleString()}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${source.color}`}
+                      style={{ width: `${source.percentage}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
 
-          {/* Top Pages */}
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Top Pages</h3>
+          {/* Device Breakdown */}
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.3 }}
+          >
+            <h3 className="text-lg font-display text-white mb-6">Device Breakdown</h3>
+            <div className="space-y-6">
+              {deviceBreakdown.map((device) => (
+                <div key={device.device} className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-luxury-gold/10 rounded-xl flex items-center justify-center">
+                    <device.icon className="w-6 h-6 text-luxury-gold" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm text-white">{device.device}</span>
+                      <span className="text-sm text-luxury-gold">{device.percentage}%</span>
+                    </div>
+                    <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                      <div className="h-full rounded-full bg-luxury-gold" style={{ width: `${device.percentage}%` }} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Geo Info */}
+            <div className="mt-8 pt-6 border-t border-white/5">
+              <h4 className="text-sm text-white/60 mb-4 flex items-center gap-2">
+                <Globe className="w-4 h-4" /> Top Locations
+              </h4>
               <div className="space-y-3">
-                {trafficData.map((page) => (
-                  <div key={page.page} className="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                    <div>
-                      <p className="text-white text-sm font-mono">{page.page}</p>
-                      <p className="text-white/30 text-xs">{page.views.toLocaleString()} views</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-luxury-gold text-sm font-semibold">{page.conversions}</span>
-                      <p className="text-white/30 text-xs">conversions</p>
-                    </div>
+                {['Bangalore (28%)', 'Mumbai (18%)', 'Delhi NCR (15%)', 'Hyderabad (12%)', 'Pune (9%)'].map((loc) => (
+                  <div key={loc} className="flex items-center justify-between text-sm">
+                    <span className="text-white/70">{loc.split('(')[0]}</span>
+                    <span className="text-white/50">{loc.match(/\(.*\)/)?.[0]}</span>
                   </div>
                 ))}
               </div>
@@ -106,55 +139,40 @@ export default function AnalyticsPage() {
           </motion.div>
         </div>
 
-        {/* Device & Geo */}
-        <motion.div variants={fadeUp} className="mt-8 grid md:grid-cols-2 gap-8">
-          <div className="luxury-card">
-            <h3 className="text-lg font-semibold text-white mb-6">Device Breakdown</h3>
-            <div className="space-y-4">
-              {[
-                { device: 'Mobile', percentage: 62, icon: Smartphone },
-                { device: 'Desktop', percentage: 30, icon: Monitor },
-                { device: 'Tablet', percentage: 8, icon: Monitor },
-              ].map((item) => (
-                <div key={item.device} className="flex items-center gap-4">
-                  <item.icon className="w-5 h-5 text-white/40" />
-                  <div className="flex-1">
-                    <div className="flex justify-between text-sm mb-1">
-                      <span className="text-white/70">{item.device}</span>
-                      <span className="text-luxury-gold">{item.percentage}%</span>
-                    </div>
-                    <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                      <div className="h-full bg-luxury-gold/50 rounded-full" style={{ width: `${item.percentage}%` }} />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="luxury-card">
-            <h3 className="text-lg font-semibold text-white mb-6">Top Cities</h3>
-            <div className="space-y-3">
-              {[
-                { city: 'Bangalore', visits: 8400 },
-                { city: 'Mumbai', visits: 5200 },
-                { city: 'Delhi NCR', visits: 4100 },
-                { city: 'Hyderabad', visits: 3200 },
-                { city: 'Pune', visits: 2800 },
-                { city: 'Chennai', visits: 2100 },
-              ].map((city, i) => (
-                <div key={city.city} className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="text-white/30 text-xs w-4">{i + 1}</span>
-                    <span className="text-white/70 text-sm">{city.city}</span>
-                  </div>
-                  <span className="text-white/40 text-sm">{city.visits.toLocaleString()}</span>
-                </div>
-              ))}
-            </div>
+        {/* Top Pages */}
+        <motion.div
+          className="luxury-card"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.4 }}
+        >
+          <h3 className="text-lg font-display text-white mb-6">Top Pages</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-white/5">
+                  <th className="text-left text-xs text-white/40 font-medium py-3 px-4">Page</th>
+                  <th className="text-left text-xs text-white/40 font-medium py-3 px-4">Views</th>
+                  <th className="text-left text-xs text-white/40 font-medium py-3 px-4">Bounce Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {topPages.map((page) => (
+                  <tr key={page.page} className="border-b border-white/5 last:border-0">
+                    <td className="py-3 px-4">
+                      <p className="text-sm text-white">{page.title}</p>
+                      <p className="text-xs text-white/40">{page.page}</p>
+                    </td>
+                    <td className="py-3 px-4 text-sm text-white/70">{page.views.toLocaleString()}</td>
+                    <td className="py-3 px-4 text-sm text-white/60">{page.bounceRate}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </motion.div>
-      </motion.div>
+      </div>
     </AdminLayout>
   );
 }

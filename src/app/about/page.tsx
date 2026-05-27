@@ -4,156 +4,138 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { ArrowRight, Target, Eye, Heart, Users, Building, Globe } from 'lucide-react';
+import { ArrowRight, Award, Globe, Users, Zap, Shield, Leaf, Building2 } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-};
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 
 export default function AboutPage() {
   return (
-    <main className="bg-luxury-midnight min-h-screen">
+    <main className="bg-dark-900 min-h-screen">
       <Navbar />
 
       {/* Hero */}
       <section className="pt-32 pb-20 section-padding">
         <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="max-w-4xl">
-            <span className="text-luxury-gold text-sm uppercase tracking-[0.3em]">About Us</span>
-            <h1 className="heading-xl text-white mt-4 mb-6">
-              Building The Future,
-              <br />
-              <span className="text-gradient">One Home At A Time</span>
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8 }}>
+            <span className="text-luxury-gold text-sm uppercase tracking-widest">About Javea Home</span>
+            <h1 className="heading-lg text-white mt-4">
+              Redefining How <span className="text-gradient">India Lives</span>
             </h1>
-            <p className="text-white/60 text-lg leading-relaxed max-w-3xl">
-              Javea Home was born from a simple belief: everyone deserves a home that&apos;s beautiful, 
-              sustainable, and built to last — without waiting years for it. We&apos;re reimagining 
-              how homes are created, combining cutting-edge manufacturing with architectural artistry.
+            <p className="text-xl text-white/60 mt-6 max-w-2xl">
+              Founded by Yusuf with a vision to transform India&apos;s housing landscape through precision engineering, sustainable practices, and luxury design.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Our Story */}
-      <section className="py-20 section-padding bg-dark-800/50">
+      {/* Story */}
+      <section className="py-24 section-padding bg-dark-800/50">
         <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div variants={fadeUp}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ duration: 0.6 }}>
               <h2 className="heading-md text-white mb-6">Our Story</h2>
-              <div className="space-y-4 text-white/60 leading-relaxed">
+              <div className="space-y-4 text-white/70">
                 <p>
-                  Founded by Yusuf, Javea Home emerged from a vision to disrupt India&apos;s 
-                  traditional construction industry. After witnessing countless families wait 
-                  2-3 years for homes that often fell short of expectations, Yusuf set out 
-                  to build something revolutionary.
+                  Javea Home was born from a simple observation: traditional construction in India is slow, wasteful, and unpredictable. Yusuf envisioned a future where luxury homes could be engineered in factories with automotive precision and delivered in weeks.
                 </p>
                 <p>
-                  Today, Javea Home delivers precision-engineered modular homes in 4-18 weeks — 
-                  homes that don&apos;t just meet standards, they redefine them. Our factory-controlled 
-                  manufacturing process eliminates the uncertainties of traditional construction 
-                  while reducing waste by 90%.
+                  Starting with a single prototype in 2020, Javea Home has grown to deliver over 500 homes across India. Our state-of-the-art factory combines cross-laminated timber, structural steel, and smart technology to create homes that are stronger, greener, and more beautiful than anything built on-site.
                 </p>
                 <p>
-                  From tiny homes to luxury villas, from office pods to prefab resorts — every 
-                  Javea Home is a testament to what&apos;s possible when engineering excellence 
-                  meets design vision.
+                  Today, we serve everyone from professionals seeking minimalist office pods to families building their dream luxury villas — all with the same commitment to quality, sustainability, and innovation.
                 </p>
               </div>
+              <Link href="/founder" className="luxury-button-outline mt-8">
+                Meet Our Founder <ArrowRight className="w-5 h-5" />
+              </Link>
             </motion.div>
-            <motion.div variants={fadeUp} className="relative">
-              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-dark-600 to-dark-800 flex items-center justify-center border border-white/5">
-                <div className="text-center">
-                  <div className="text-8xl mb-4">🏗️</div>
-                  <p className="text-white/30 text-sm">Our Manufacturing Facility</p>
-                </div>
+
+            <motion.div
+              className="relative"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="aspect-[4/3] bg-gradient-to-br from-dark-600 to-dark-700 rounded-2xl border border-white/10 flex items-center justify-center">
+                <Building2 className="w-24 h-24 text-luxury-gold/20" />
+              </div>
+              <div className="absolute -bottom-6 -left-6 bg-dark-800 border border-white/10 rounded-xl p-4">
+                <p className="text-luxury-gold font-display text-2xl">500+</p>
+                <p className="text-white/60 text-sm">Homes Delivered</p>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Mission, Vision, Values */}
-      <section className="py-20 section-padding">
+      <section className="py-24 section-padding">
         <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-3 gap-8">
-            <motion.div variants={fadeUp} className="luxury-card text-center">
-              <div className="w-16 h-16 rounded-2xl bg-luxury-gold/10 flex items-center justify-center mx-auto mb-6">
-                <Target className="w-8 h-8 text-luxury-gold" />
-              </div>
-              <h3 className="text-xl font-display text-white mb-4">Our Mission</h3>
-              <p className="text-white/50 text-sm leading-relaxed">
-                To make world-class modular homes accessible to every Indian family, 
-                delivering in weeks what traditional construction takes years to build.
-              </p>
-            </motion.div>
-            <motion.div variants={fadeUp} className="luxury-card text-center">
-              <div className="w-16 h-16 rounded-2xl bg-luxury-gold/10 flex items-center justify-center mx-auto mb-6">
-                <Eye className="w-8 h-8 text-luxury-gold" />
-              </div>
-              <h3 className="text-xl font-display text-white mb-4">Our Vision</h3>
-              <p className="text-white/50 text-sm leading-relaxed">
-                To become Asia&apos;s most trusted modular home brand by 2030, 
-                building 10,000 sustainable homes annually across the continent.
-              </p>
-            </motion.div>
-            <motion.div variants={fadeUp} className="luxury-card text-center">
-              <div className="w-16 h-16 rounded-2xl bg-luxury-gold/10 flex items-center justify-center mx-auto mb-6">
-                <Heart className="w-8 h-8 text-luxury-gold" />
-              </div>
-              <h3 className="text-xl font-display text-white mb-4">Our Values</h3>
-              <p className="text-white/50 text-sm leading-relaxed">
-                Uncompromising quality, radical transparency, environmental stewardship, 
-                and an obsession with customer delight drive everything we do.
-              </p>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Numbers */}
-      <section className="py-20 section-padding bg-dark-800/50">
-        <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { number: '200+', label: 'Homes Delivered', icon: Building },
-              { number: '50+', label: 'Cities Served', icon: Globe },
-              { number: '150+', label: 'Team Members', icon: Users },
-              { number: '98%', label: 'Satisfaction Rate', icon: Heart },
-            ].map((stat) => (
-              <motion.div key={stat.label} variants={fadeUp} className="text-center">
-                <stat.icon className="w-8 h-8 text-luxury-gold mx-auto mb-3" />
-                <div className="text-4xl font-display text-white mb-2">{stat.number}</div>
-                <div className="text-white/40 text-sm">{stat.label}</div>
+              {
+                title: 'Our Mission',
+                icon: Zap,
+                content: 'To make luxury modular homes accessible to every ambitious Indian family through innovation, efficiency, and uncompromising quality.',
+              },
+              {
+                title: 'Our Vision',
+                icon: Globe,
+                content: 'By 2030, to be India\'s most trusted luxury modular home brand, delivering 10,000 homes annually with zero waste to landfill.',
+              },
+              {
+                title: 'Our Values',
+                icon: Shield,
+                content: 'Precision in every detail. Sustainability in every choice. Transparency in every interaction. Innovation in every design.',
+              },
+            ].map((item, index) => (
+              <motion.div
+                key={item.title}
+                className="luxury-card text-center"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <div className="w-14 h-14 mx-auto bg-luxury-gold/10 rounded-2xl flex items-center justify-center mb-6">
+                  <item.icon className="w-7 h-7 text-luxury-gold" />
+                </div>
+                <h3 className="text-xl font-display text-white mb-4">{item.title}</h3>
+                <p className="text-white/60">{item.content}</p>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 section-padding">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-            <h2 className="heading-md text-white mb-6">Join The Modular Revolution</h2>
-            <p className="text-white/50 mb-8">
-              Whether you&apos;re looking for your dream home or want to partner with us, 
-              we&apos;d love to hear from you.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/consultation" className="luxury-button inline-flex items-center gap-2">
-                Book Consultation <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link href="/founder" className="luxury-button-outline inline-flex items-center gap-2">
-                Meet Our Founder
-              </Link>
-            </div>
-          </motion.div>
+      {/* Stats */}
+      <section className="py-24 section-padding bg-dark-800/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { value: '500+', label: 'Homes Delivered', icon: Building2 },
+              { value: '98.5%', label: 'Client Satisfaction', icon: Award },
+              { value: '200+', label: 'Team Members', icon: Users },
+              { value: '90%', label: 'Less Waste', icon: Leaf },
+            ].map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                className="text-center"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <stat.icon className="w-8 h-8 text-luxury-gold mx-auto mb-3" />
+                <p className="text-3xl font-display text-white">{stat.value}</p>
+                <p className="text-sm text-white/50 mt-2">{stat.label}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 

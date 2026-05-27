@@ -2,212 +2,195 @@
 
 import { motion } from 'framer-motion';
 import AdminLayout from '@/components/layout/AdminLayout';
-import { 
-  Building2, DollarSign, FileText, Clock, Camera, 
-  MessageCircle, Download, CheckCircle, AlertCircle, ArrowRight
-} from 'lucide-react';
+import { Building2, Clock, DollarSign, FileText, CheckCircle, Calendar, Download, MessageCircle } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
+
+const projectProgress = {
+  name: 'Aurora Villa',
+  status: 'Manufacturing',
+  progress: 45,
+  startDate: '2024-10-15',
+  estimatedDelivery: '2025-02-15',
+  currentPhase: 'Module Fabrication',
 };
 
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-
-const projectTimeline = [
-  { phase: 'Design Approved', status: 'completed', date: 'Jan 15, 2024' },
-  { phase: 'Engineering Complete', status: 'completed', date: 'Feb 01, 2024' },
-  { phase: 'Manufacturing Started', status: 'completed', date: 'Feb 10, 2024' },
-  { phase: 'Module 1 Complete', status: 'completed', date: 'Mar 01, 2024' },
-  { phase: 'Module 2 In Progress', status: 'in_progress', date: 'Mar 15, 2024' },
-  { phase: 'Quality Check', status: 'upcoming', date: 'Apr 01, 2024 (est.)' },
-  { phase: 'Transportation', status: 'upcoming', date: 'Apr 05, 2024 (est.)' },
-  { phase: 'Site Installation', status: 'upcoming', date: 'Apr 10, 2024 (est.)' },
-  { phase: 'Handover', status: 'upcoming', date: 'Apr 15, 2024 (est.)' },
+const timeline = [
+  { step: 'Consultation', status: 'completed', date: '2024-10-15' },
+  { step: 'Design Approval', status: 'completed', date: '2024-10-28' },
+  { step: 'Engineering', status: 'completed', date: '2024-11-10' },
+  { step: 'Manufacturing', status: 'in-progress', date: '2024-11-20' },
+  { step: 'Quality Check', status: 'upcoming', date: '2025-01-15' },
+  { step: 'Transport', status: 'upcoming', date: '2025-01-25' },
+  { step: 'Installation', status: 'upcoming', date: '2025-02-01' },
+  { step: 'Handover', status: 'upcoming', date: '2025-02-15' },
 ];
 
 const payments = [
-  { description: 'Booking Amount', amount: '₹5,00,000', status: 'paid', date: 'Jan 10, 2024' },
-  { description: 'Design Approval (20%)', amount: '₹17,00,000', status: 'paid', date: 'Jan 20, 2024' },
-  { description: 'Manufacturing Start (30%)', amount: '₹25,50,000', status: 'paid', date: 'Feb 10, 2024' },
-  { description: 'Module Completion (25%)', amount: '₹21,25,000', status: 'due', date: 'Apr 01, 2024' },
-  { description: 'Final Handover (25%)', amount: '₹21,25,000', status: 'upcoming', date: 'Apr 15, 2024' },
+  { id: 1, description: 'Booking Advance', amount: '₹15,00,000', status: 'Paid', date: '2024-10-15' },
+  { id: 2, description: 'Design Milestone', amount: '₹30,00,000', status: 'Paid', date: '2024-11-01' },
+  { id: 3, description: 'Manufacturing Start', amount: '₹45,00,000', status: 'Due', date: '2024-12-20' },
+  { id: 4, description: 'Pre-Delivery', amount: '₹30,00,000', status: 'Upcoming', date: '2025-01-25' },
+  { id: 5, description: 'Final Payment', amount: '₹30,00,000', status: 'Upcoming', date: '2025-02-15' },
 ];
 
-export default function ClientDashboard() {
-  const progress = 62;
-
+export default function ClientDashboardPage() {
   return (
     <AdminLayout>
-      <motion.div initial="hidden" animate="visible" variants={stagger}>
-        <motion.div variants={fadeUp} className="mb-8">
-          <h1 className="text-3xl font-display text-white mb-2">My Project Dashboard</h1>
-          <p className="text-white/50">Track your Javea Home construction in real-time.</p>
+      <div className="space-y-8">
+        {/* Header */}
+        <motion.div initial="hidden" animate="visible" variants={fadeUp}>
+          <h1 className="text-2xl font-display text-white">My Dashboard</h1>
+          <p className="text-white/50 mt-1">Track your home project progress</p>
         </motion.div>
 
-        {/* Project Overview Card */}
-        <motion.div variants={fadeUp} className="luxury-card mb-8">
-          <div className="flex flex-col lg:flex-row gap-8">
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-luxury-gold/10 flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-luxury-gold" />
-                </div>
-                <div>
-                  <h2 className="text-xl text-white font-semibold">Aurora Villa - Custom</h2>
-                  <p className="text-white/40 text-sm">Project #JH-2024-047</p>
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div>
-                  <p className="text-white/40 text-xs">Status</p>
-                  <p className="text-emerald-400 text-sm font-medium">Manufacturing</p>
-                </div>
-                <div>
-                  <p className="text-white/40 text-xs">Start Date</p>
-                  <p className="text-white text-sm">Jan 15, 2024</p>
-                </div>
-                <div>
-                  <p className="text-white/40 text-xs">Est. Completion</p>
-                  <p className="text-white text-sm">Apr 15, 2024</p>
-                </div>
-                <div>
-                  <p className="text-white/40 text-xs">Total Value</p>
-                  <p className="text-luxury-gold text-sm font-semibold">₹85,00,000</p>
-                </div>
-              </div>
-
-              {/* Progress Bar */}
-              <div>
-                <div className="flex justify-between text-sm mb-2">
-                  <span className="text-white/60">Overall Progress</span>
-                  <span className="text-luxury-gold font-semibold">{progress}%</span>
-                </div>
-                <div className="h-3 bg-white/5 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${progress}%` }}
-                    transition={{ duration: 1.5, ease: 'easeOut' }}
-                    className="h-full bg-gradient-to-r from-luxury-gold to-luxury-bronze rounded-full"
-                  />
-                </div>
-              </div>
+        {/* Project Card */}
+        <motion.div
+          className="luxury-card"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.1 }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
+            <div>
+              <h3 className="text-xl font-display text-white">{projectProgress.name}</h3>
+              <p className="text-white/50 text-sm mt-1">Status: <span className="text-luxury-gold">{projectProgress.status}</span></p>
             </div>
-
-            {/* Quick Actions */}
-            <div className="lg:w-64 space-y-3">
-              <button className="w-full py-3 bg-luxury-gold/10 border border-luxury-gold/20 rounded-xl text-luxury-gold text-sm hover:bg-luxury-gold/20 transition-colors flex items-center justify-center gap-2">
-                <Camera className="w-4 h-4" />
-                View Live Photos
-              </button>
-              <button className="w-full py-3 bg-white/5 border border-white/10 rounded-xl text-white/60 text-sm hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
-                <MessageCircle className="w-4 h-4" />
-                Chat with Manager
-              </button>
-              <button className="w-full py-3 bg-white/5 border border-white/10 rounded-xl text-white/60 text-sm hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
-                <Download className="w-4 h-4" />
-                Download Documents
-              </button>
+            <div className="mt-4 md:mt-0 flex items-center gap-2 text-sm text-white/50">
+              <Calendar className="w-4 h-4" />
+              Est. Delivery: {projectProgress.estimatedDelivery}
             </div>
+          </div>
+
+          {/* Progress Bar */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm text-white/60">Overall Progress</span>
+              <span className="text-sm text-luxury-gold font-medium">{projectProgress.progress}%</span>
+            </div>
+            <div className="h-3 bg-white/5 rounded-full overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-luxury-gold to-luxury-bronze rounded-full transition-all" style={{ width: `${projectProgress.progress}%` }} />
+            </div>
+            <p className="text-xs text-white/40 mt-2">Current: {projectProgress.currentPhase}</p>
           </div>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        {/* Quick Stats */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.2 }}
+        >
+          {[
+            { label: 'Phase', value: '4 of 8', icon: Building2 },
+            { label: 'Days Left', value: '62', icon: Clock },
+            { label: 'Paid', value: '₹45L', icon: DollarSign },
+            { label: 'Documents', value: '12', icon: FileText },
+          ].map((stat) => (
+            <div key={stat.label} className="luxury-card !p-5 text-center">
+              <stat.icon className="w-5 h-5 text-luxury-gold mx-auto mb-2" />
+              <p className="text-lg font-display text-white">{stat.value}</p>
+              <p className="text-xs text-white/50 mt-1">{stat.label}</p>
+            </div>
+          ))}
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Timeline */}
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Construction Timeline</h3>
-              <div className="space-y-4">
-                {projectTimeline.map((item, i) => (
-                  <div key={i} className="flex items-start gap-4">
-                    <div className="flex flex-col items-center">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                        item.status === 'completed' ? 'bg-emerald-500' :
-                        item.status === 'in_progress' ? 'bg-luxury-gold animate-pulse' :
-                        'bg-white/10'
-                      }`}>
-                        {item.status === 'completed' ? (
-                          <CheckCircle className="w-3 h-3 text-white" />
-                        ) : item.status === 'in_progress' ? (
-                          <Clock className="w-3 h-3 text-white" />
-                        ) : (
-                          <div className="w-2 h-2 rounded-full bg-white/30" />
-                        )}
-                      </div>
-                      {i < projectTimeline.length - 1 && (
-                        <div className={`w-0.5 h-8 mt-1 ${
-                          item.status === 'completed' ? 'bg-emerald-500/50' : 'bg-white/10'
-                        }`} />
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.3 }}
+          >
+            <h3 className="text-lg font-display text-white mb-6">Project Timeline</h3>
+            <div className="space-y-4">
+              {timeline.map((item, index) => (
+                <div key={item.step} className="flex items-start gap-4">
+                  <div className="flex flex-col items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                      item.status === 'completed' ? 'bg-green-500/20 text-green-400' :
+                      item.status === 'in-progress' ? 'bg-luxury-gold/20 text-luxury-gold' :
+                      'bg-white/5 text-white/30'
+                    }`}>
+                      {item.status === 'completed' ? (
+                        <CheckCircle className="w-4 h-4" />
+                      ) : (
+                        <span className="text-xs">{index + 1}</span>
                       )}
                     </div>
-                    <div>
-                      <p className={`text-sm ${
-                        item.status === 'completed' ? 'text-white' :
-                        item.status === 'in_progress' ? 'text-luxury-gold font-medium' :
-                        'text-white/40'
-                      }`}>
-                        {item.phase}
-                      </p>
-                      <p className="text-white/30 text-xs">{item.date}</p>
-                    </div>
+                    {index < timeline.length - 1 && (
+                      <div className={`w-px h-8 mt-1 ${item.status === 'completed' ? 'bg-green-500/30' : 'bg-white/10'}`} />
+                    )}
                   </div>
-                ))}
-              </div>
+                  <div className="pb-4">
+                    <p className={`text-sm ${item.status === 'upcoming' ? 'text-white/50' : 'text-white'}`}>{item.step}</p>
+                    <p className="text-xs text-white/40 mt-0.5">{item.date}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
 
           {/* Payments */}
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Payment Schedule</h3>
-              <div className="space-y-3">
-                {payments.map((payment, i) => (
-                  <div key={i} className={`p-4 rounded-xl border ${
-                    payment.status === 'paid' ? 'bg-emerald-500/5 border-emerald-500/20' :
-                    payment.status === 'due' ? 'bg-orange-500/5 border-orange-500/20' :
-                    'bg-white/5 border-white/5'
-                  }`}>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-white text-sm">{payment.description}</p>
-                        <p className="text-white/40 text-xs mt-1">{payment.date}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-white font-semibold text-sm">{payment.amount}</p>
-                        <span className={`text-xs ${
-                          payment.status === 'paid' ? 'text-emerald-400' :
-                          payment.status === 'due' ? 'text-orange-400' :
-                          'text-white/40'
-                        }`}>
-                          {payment.status === 'paid' ? '✓ Paid' : 
-                           payment.status === 'due' ? '⚠ Due Now' : 'Upcoming'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              
-              <div className="mt-6 p-4 bg-luxury-gold/5 border border-luxury-gold/20 rounded-xl">
-                <div className="flex justify-between items-center">
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ delay: 0.4 }}
+          >
+            <h3 className="text-lg font-display text-white mb-6">Payment Schedule</h3>
+            <div className="space-y-3">
+              {payments.map((payment) => (
+                <div key={payment.id} className="flex items-center justify-between p-4 bg-white/[0.02] rounded-xl">
                   <div>
-                    <p className="text-white/60 text-xs">Total Paid</p>
-                    <p className="text-luxury-gold font-bold">₹47,50,000</p>
+                    <p className="text-sm text-white">{payment.description}</p>
+                    <p className="text-xs text-white/40 mt-0.5">{payment.date}</p>
                   </div>
-                  <div>
-                    <p className="text-white/60 text-xs">Remaining</p>
-                    <p className="text-white font-bold">₹37,50,000</p>
+                  <div className="text-right">
+                    <p className="text-sm text-white font-medium">{payment.amount}</p>
+                    <span className={`text-xs ${
+                      payment.status === 'Paid' ? 'text-green-400' :
+                      payment.status === 'Due' ? 'text-red-400' :
+                      'text-white/40'
+                    }`}>{payment.status}</span>
                   </div>
                 </div>
-              </div>
+              ))}
+            </div>
+            <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+              <span className="text-sm text-white/60">Total Project Cost</span>
+              <span className="text-lg font-display text-luxury-gold">₹1,50,00,000</span>
             </div>
           </motion.div>
         </div>
-      </motion.div>
+
+        {/* Actions */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ delay: 0.5 }}
+        >
+          {[
+            { label: 'View Documents', icon: FileText },
+            { label: 'Download Invoice', icon: Download },
+            { label: 'Message Team', icon: MessageCircle },
+            { label: 'Schedule Visit', icon: Calendar },
+          ].map((action) => (
+            <button key={action.label} className="luxury-card !p-4 text-center hover:border-luxury-gold/50 cursor-pointer">
+              <action.icon className="w-5 h-5 text-luxury-gold mx-auto mb-2" />
+              <p className="text-xs text-white">{action.label}</p>
+            </button>
+          ))}
+        </motion.div>
+      </div>
     </AdminLayout>
   );
 }

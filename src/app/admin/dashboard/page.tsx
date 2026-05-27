@@ -2,194 +2,160 @@
 
 import { motion } from 'framer-motion';
 import AdminLayout from '@/components/layout/AdminLayout';
-import { 
-  TrendingUp, Users, DollarSign, Building2, ArrowUpRight, 
-  ArrowDownRight, Eye, ShoppingCart, UserPlus, Activity
-} from 'lucide-react';
+import { Users, DollarSign, TrendingUp, ShoppingCart, ArrowUpRight, ArrowDownRight, Activity, UserPlus, Eye } from 'lucide-react';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
+const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
 
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-
-const stats = [
-  { 
-    title: 'Total Revenue', 
-    value: '₹4.2 Cr', 
-    change: '+12.5%', 
-    isPositive: true, 
-    icon: DollarSign,
-    color: 'from-emerald-500/20 to-emerald-600/5',
-    iconColor: 'text-emerald-500'
-  },
-  { 
-    title: 'Active Leads', 
-    value: '342', 
-    change: '+8.2%', 
-    isPositive: true, 
-    icon: Users,
-    color: 'from-blue-500/20 to-blue-600/5',
-    iconColor: 'text-blue-500'
-  },
-  { 
-    title: 'Projects Active', 
-    value: '28', 
-    change: '+3', 
-    isPositive: true, 
-    icon: Building2,
-    color: 'from-purple-500/20 to-purple-600/5',
-    iconColor: 'text-purple-500'
-  },
-  { 
-    title: 'Conversion Rate', 
-    value: '14.8%', 
-    change: '-0.3%', 
-    isPositive: false, 
-    icon: TrendingUp,
-    color: 'from-orange-500/20 to-orange-600/5',
-    iconColor: 'text-orange-500'
-  },
+const statsCards = [
+  { title: 'Total Leads', value: '1,284', change: '+12.5%', trend: 'up', icon: Users },
+  { title: 'Revenue (MTD)', value: '₹4.2Cr', change: '+8.3%', trend: 'up', icon: DollarSign },
+  { title: 'Conversion Rate', value: '3.8%', change: '-0.2%', trend: 'down', icon: TrendingUp },
+  { title: 'Orders (MTD)', value: '24', change: '+18%', trend: 'up', icon: ShoppingCart },
 ];
 
 const recentLeads = [
-  { name: 'Anand Patel', email: 'anand@email.com', model: 'Aurora Villa', status: 'new', date: '2 hours ago' },
-  { name: 'Meera Reddy', email: 'meera@email.com', model: 'Zenith Smart Home', status: 'contacted', date: '5 hours ago' },
-  { name: 'Rahul Singh', email: 'rahul@email.com', model: 'Nomad Tiny Home', status: 'qualified', date: '1 day ago' },
-  { name: 'Priya Sharma', email: 'priya@email.com', model: 'Horizon Cabin', status: 'proposal_sent', date: '2 days ago' },
-  { name: 'Karthik Nair', email: 'karthik@email.com', model: 'Terra Farmhouse', status: 'negotiation', date: '3 days ago' },
+  { id: 1, name: 'Vikram Singh', email: 'vikram@email.com', model: 'Aurora Villa', status: 'Hot', date: '2024-12-15' },
+  { id: 2, name: 'Priya Mehta', email: 'priya@email.com', model: 'Zenith', status: 'Warm', date: '2024-12-14' },
+  { id: 3, name: 'Arjun Reddy', email: 'arjun@email.com', model: 'Nomad', status: 'Hot', date: '2024-12-14' },
+  { id: 4, name: 'Sneha Patel', email: 'sneha@email.com', model: 'Horizon', status: 'Cold', date: '2024-12-13' },
+  { id: 5, name: 'Karan Malhotra', email: 'karan@email.com', model: 'Terra', status: 'Warm', date: '2024-12-12' },
 ];
 
-const recentActivities = [
-  { action: 'New lead captured from website', time: '2 min ago', icon: UserPlus, color: 'text-green-400' },
-  { action: 'Quotation sent to Priya Sharma', time: '1 hour ago', icon: ShoppingCart, color: 'text-blue-400' },
-  { action: 'Payment received - ₹15L milestone', time: '3 hours ago', icon: DollarSign, color: 'text-emerald-400' },
-  { action: 'Factory QC passed for Module #247', time: '5 hours ago', icon: Activity, color: 'text-purple-400' },
-  { action: 'Blog post published: "2024 Trends"', time: '1 day ago', icon: Eye, color: 'text-orange-400' },
+const activityFeed = [
+  { id: 1, action: 'New lead captured', detail: 'Vikram Singh — Aurora Villa', time: '2 min ago', icon: UserPlus },
+  { id: 2, action: 'Consultation booked', detail: 'Priya Mehta — Video Call', time: '15 min ago', icon: Activity },
+  { id: 3, action: 'Page published', detail: 'Blog: Future of Modular Homes', time: '1 hr ago', icon: Eye },
+  { id: 4, action: 'Order confirmed', detail: 'Order #JH-0524 — Zenith Smart Home', time: '3 hr ago', icon: ShoppingCart },
 ];
 
-const statusColors: Record<string, string> = {
-  new: 'bg-green-500/20 text-green-400',
-  contacted: 'bg-blue-500/20 text-blue-400',
-  qualified: 'bg-purple-500/20 text-purple-400',
-  proposal_sent: 'bg-orange-500/20 text-orange-400',
-  negotiation: 'bg-yellow-500/20 text-yellow-400',
-};
-
-export default function AdminDashboard() {
+export default function AdminDashboardPage() {
   return (
     <AdminLayout>
-      <motion.div initial="hidden" animate="visible" variants={stagger}>
+      <div className="space-y-8">
         {/* Header */}
-        <motion.div variants={fadeUp} className="mb-8">
-          <h1 className="text-3xl font-display text-white mb-2">Welcome back, Yusuf</h1>
-          <p className="text-white/50">Here&apos;s what&apos;s happening with Javea Home today.</p>
+        <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.5 }}>
+          <h1 className="text-2xl font-display text-white">Dashboard</h1>
+          <p className="text-white/50 mt-1">Welcome back. Here&apos;s what&apos;s happening today.</p>
         </motion.div>
 
-        {/* Stats Grid */}
-        <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {stats.map((stat) => (
-            <div key={stat.title} className="luxury-card">
-              <div className="flex items-start justify-between mb-4">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center`}>
-                  <stat.icon className={`w-5 h-5 ${stat.iconColor}`} />
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {statsCards.map((stat, index) => (
+            <motion.div
+              key={stat.title}
+              className="luxury-card !p-6"
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-10 h-10 bg-luxury-gold/10 rounded-xl flex items-center justify-center">
+                  <stat.icon className="w-5 h-5 text-luxury-gold" />
                 </div>
-                <div className={`flex items-center gap-1 text-xs ${stat.isPositive ? 'text-emerald-400' : 'text-red-400'}`}>
-                  {stat.isPositive ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                <span className={`flex items-center gap-1 text-xs font-medium ${stat.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
+                  {stat.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                   {stat.change}
-                </div>
+                </span>
               </div>
-              <div className="text-2xl font-bold text-white mb-1">{stat.value}</div>
-              <div className="text-white/40 text-sm">{stat.title}</div>
-            </div>
+              <p className="text-2xl font-display text-white">{stat.value}</p>
+              <p className="text-sm text-white/50 mt-1">{stat.title}</p>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Recent Leads */}
-          <motion.div variants={fadeUp} className="lg:col-span-2">
-            <div className="luxury-card">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-white">Recent Leads</h3>
-                <a href="/admin/leads" className="text-luxury-gold text-sm hover:underline">View All</a>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-white/5">
-                      <th className="text-left py-3 text-white/40 text-xs uppercase tracking-wider">Name</th>
-                      <th className="text-left py-3 text-white/40 text-xs uppercase tracking-wider">Model Interest</th>
-                      <th className="text-left py-3 text-white/40 text-xs uppercase tracking-wider">Status</th>
-                      <th className="text-left py-3 text-white/40 text-xs uppercase tracking-wider">Time</th>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Recent Leads Table */}
+          <motion.div
+            className="lg:col-span-2 luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <h3 className="text-lg font-display text-white mb-4">Recent Leads</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b border-white/5">
+                    <th className="text-left text-xs text-white/40 font-medium py-3 px-2">Name</th>
+                    <th className="text-left text-xs text-white/40 font-medium py-3 px-2">Model</th>
+                    <th className="text-left text-xs text-white/40 font-medium py-3 px-2">Status</th>
+                    <th className="text-left text-xs text-white/40 font-medium py-3 px-2">Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentLeads.map((lead) => (
+                    <tr key={lead.id} className="border-b border-white/5 last:border-0">
+                      <td className="py-3 px-2">
+                        <p className="text-sm text-white">{lead.name}</p>
+                        <p className="text-xs text-white/40">{lead.email}</p>
+                      </td>
+                      <td className="py-3 px-2 text-sm text-white/70">{lead.model}</td>
+                      <td className="py-3 px-2">
+                        <span className={`px-2 py-1 rounded-full text-xs ${
+                          lead.status === 'Hot' ? 'bg-red-500/10 text-red-400' :
+                          lead.status === 'Warm' ? 'bg-yellow-500/10 text-yellow-400' :
+                          'bg-blue-500/10 text-blue-400'
+                        }`}>
+                          {lead.status}
+                        </span>
+                      </td>
+                      <td className="py-3 px-2 text-sm text-white/50">{lead.date}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {recentLeads.map((lead) => (
-                      <tr key={lead.email} className="border-b border-white/5 last:border-0">
-                        <td className="py-3">
-                          <div className="text-white text-sm">{lead.name}</div>
-                          <div className="text-white/40 text-xs">{lead.email}</div>
-                        </td>
-                        <td className="py-3 text-white/60 text-sm">{lead.model}</td>
-                        <td className="py-3">
-                          <span className={`px-2 py-1 rounded-full text-xs ${statusColors[lead.status]}`}>
-                            {lead.status.replace('_', ' ')}
-                          </span>
-                        </td>
-                        <td className="py-3 text-white/40 text-xs">{lead.date}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </motion.div>
 
           {/* Activity Feed */}
-          <motion.div variants={fadeUp}>
-            <div className="luxury-card">
-              <h3 className="text-lg font-semibold text-white mb-6">Recent Activity</h3>
-              <div className="space-y-4">
-                {recentActivities.map((activity, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className={`w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0 ${activity.color}`}>
-                      <activity.icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-white/70 text-sm">{activity.action}</p>
-                      <p className="text-white/30 text-xs mt-0.5">{activity.time}</p>
-                    </div>
+          <motion.div
+            className="luxury-card"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <h3 className="text-lg font-display text-white mb-4">Activity Feed</h3>
+            <div className="space-y-4">
+              {activityFeed.map((item) => (
+                <div key={item.id} className="flex items-start gap-3 pb-4 border-b border-white/5 last:border-0 last:pb-0">
+                  <div className="w-8 h-8 bg-luxury-gold/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <item.icon className="w-4 h-4 text-luxury-gold" />
                   </div>
-                ))}
-              </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-white">{item.action}</p>
+                    <p className="text-xs text-white/40 truncate">{item.detail}</p>
+                    <p className="text-xs text-white/30 mt-1">{item.time}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
 
         {/* Quick Actions */}
-        <motion.div variants={fadeUp} className="mt-8">
-          <h3 className="text-lg font-semibold text-white mb-4">Quick Actions</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {[
-              { label: 'Add Home', icon: '🏠' },
-              { label: 'New Blog', icon: '📝' },
-              { label: 'View Leads', icon: '👥' },
-              { label: 'Edit Homepage', icon: '🎨' },
-              { label: 'Analytics', icon: '📊' },
-              { label: 'Settings', icon: '⚙️' },
-            ].map((action) => (
-              <button key={action.label} className="p-4 bg-white/5 border border-white/5 rounded-xl hover:border-luxury-gold/30 hover:bg-luxury-gold/5 transition-all text-center">
-                <div className="text-2xl mb-2">{action.icon}</div>
-                <span className="text-white/60 text-xs">{action.label}</span>
-              </button>
-            ))}
-          </div>
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{ duration: 0.5, delay: 0.5 }}
+        >
+          {[
+            { label: 'Add New Lead', icon: UserPlus },
+            { label: 'Create Page', icon: Eye },
+            { label: 'View Analytics', icon: TrendingUp },
+            { label: 'Export Data', icon: Activity },
+          ].map((action) => (
+            <button key={action.label} className="luxury-card !p-4 hover:border-luxury-gold/50 text-center cursor-pointer">
+              <action.icon className="w-6 h-6 text-luxury-gold mx-auto mb-2" />
+              <p className="text-sm text-white">{action.label}</p>
+            </button>
+          ))}
         </motion.div>
-      </motion.div>
+      </div>
     </AdminLayout>
   );
 }
