@@ -1,68 +1,77 @@
 'use client';
 import { motion } from 'framer-motion';
-import { FileText, Monitor, Layers, Edit3, Eye } from 'lucide-react';
+import { FileText, Eye, Edit3 } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const mediaStats = [
-  { label: 'Total Pages', val: '7', icon: FileText },
-  { label: 'Published', val: '6', icon: Monitor },
-  { label: 'Drafts', val: '1', icon: Edit3 },
-  { label: 'Components', val: '42', icon: Layers },
+const stats = [
+  { label: 'Total Pages', value: '24' },
+  { label: 'Published', value: '18' },
+  { label: 'Drafts', value: '6' },
+  { label: 'Media Files', value: '142' },
 ];
 
 const pages = [
-  { name: 'Homepage', status: 'Published', sections: 7, lastEdit: '2 hours ago' },
-  { name: 'About', status: 'Published', sections: 4, lastEdit: '1 day ago' },
-  { name: 'Models Catalog', status: 'Published', sections: 3, lastEdit: '3 days ago' },
-  { name: 'Process', status: 'Published', sections: 2, lastEdit: '1 week ago' },
-  { name: 'Blog', status: 'Published', sections: 3, lastEdit: '2 days ago' },
-  { name: 'Contact', status: 'Published', sections: 2, lastEdit: '5 days ago' },
-  { name: 'Sustainability (v2)', status: 'Draft', sections: 5, lastEdit: '4 hours ago' },
+  { title: 'Homepage', status: 'published', lastEdit: '2 hours ago', views: '12.4k' },
+  { title: 'Models Catalog', status: 'published', lastEdit: '1 day ago', views: '8.2k' },
+  { title: 'About Us', status: 'published', lastEdit: '3 days ago', views: '3.1k' },
+  { title: 'Blog: Future of Modular', status: 'draft', lastEdit: '5 hours ago', views: '—' },
+  { title: 'Sustainability Report', status: 'published', lastEdit: '1 week ago', views: '2.8k' },
+  { title: 'New Model Launch', status: 'draft', lastEdit: '30 min ago', views: '—' },
+  { title: 'FAQ Update', status: 'draft', lastEdit: '2 days ago', views: '—' },
 ];
 
 export default function CMSPage() {
   return (
     <AdminShell>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <h1 className="font-serif text-2xl mb-8">Content Management</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <h1 className="text-ink text-[24px] font-medium mb-6">Content Management</h1>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {mediaStats.map(s => (
-            <div key={s.label} className="glass rounded-2xl p-6">
-              <div className="w-10 h-10 rounded-lg bg-[#C9A96E]/10 flex items-center justify-center mb-3">
-                <s.icon className="w-5 h-5 text-[#C9A96E]" />
-              </div>
-              <p className="text-2xl font-serif text-white">{s.val}</p>
-              <p className="text-white/40 text-sm mt-1">{s.label}</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {stats.map((s, i) => (
+            <div key={i} className="card-light p-6">
+              <p className="mono-label">{s.label}</p>
+              <p className="text-ink text-[28px] font-medium mt-1">{s.value}</p>
             </div>
           ))}
         </div>
 
-        <div className="glass rounded-2xl p-6">
-          <h3 className="font-serif text-lg mb-4">Pages</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead><tr className="text-white/40 text-left"><th className="pb-3">Page</th><th className="pb-3">Status</th><th className="pb-3">Sections</th><th className="pb-3">Last Edit</th><th className="pb-3">Actions</th></tr></thead>
-              <tbody>
-                {pages.map(p => (
-                  <tr key={p.name} className="border-b border-white/5">
-                    <td className="py-3 text-white font-medium">{p.name}</td>
-                    <td className="py-3">
-                      <span className={`px-2.5 py-1 rounded-full text-xs ${p.status === 'Published' ? 'bg-green-500/10 text-green-400' : 'bg-yellow-500/10 text-yellow-400'}`}>{p.status}</span>
-                    </td>
-                    <td className="py-3 text-white/60">{p.sections}</td>
-                    <td className="py-3 text-white/40">{p.lastEdit}</td>
-                    <td className="py-3">
-                      <div className="flex items-center gap-2">
-                        <button className="p-1.5 rounded-lg hover:bg-white/5"><Edit3 className="w-4 h-4 text-white/40" /></button>
-                        <button className="p-1.5 rounded-lg hover:bg-white/5"><Eye className="w-4 h-4 text-white/40" /></button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <div className="card-light p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-ink text-[16px] font-medium">Pages</h2>
+            <button className="btn-primary text-[13px] py-2 px-4">+ New Page</button>
           </div>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-canvas">
+                <th className="text-left py-3 mono-label">Page</th>
+                <th className="text-left py-3 mono-label">Status</th>
+                <th className="text-left py-3 mono-label">Views</th>
+                <th className="text-left py-3 mono-label">Last Edit</th>
+                <th className="text-left py-3 mono-label">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pages.map((page, i) => (
+                <tr key={i} className="border-b border-canvas">
+                  <td className="py-3 text-ink font-medium flex items-center gap-2">
+                    <FileText size={14} className="text-ash" /> {page.title}
+                  </td>
+                  <td className="py-3">
+                    <span className={`inline-flex items-center gap-1.5 text-xs ${page.status === 'published' ? 'text-ink' : 'text-fog'}`}>
+                      <span className={`w-2 h-2 rounded-full ${page.status === 'published' ? 'bg-accent' : 'bg-alert'}`} />
+                      {page.status}
+                    </span>
+                  </td>
+                  <td className="py-3 text-ash">{page.views}</td>
+                  <td className="py-3 text-fog">{page.lastEdit}</td>
+                  <td className="py-3 flex items-center gap-2">
+                    <Eye size={14} className="text-ash cursor-pointer hover:text-ink" />
+                    <Edit3 size={14} className="text-ash cursor-pointer hover:text-ink" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </motion.div>
     </AdminShell>

@@ -1,68 +1,75 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Package, DollarSign, Truck, Clock } from 'lucide-react';
+import { Package, DollarSign, Truck } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const stats = [
-  { label: 'Active Orders', val: '12', icon: Package },
-  { label: 'Total Earned', val: '₹28.4L', icon: DollarSign },
-  { label: 'Pending Delivery', val: '5', icon: Truck },
-  { label: 'Avg Lead Time', val: '6 days', icon: Clock },
+const summary = [
+  { label: 'Total Orders', value: '34', icon: Package },
+  { label: 'Revenue', value: '€142K', icon: DollarSign },
+  { label: 'Pending Delivery', value: '6', icon: Truck },
 ];
 
 const orders = [
-  { id: 'ORD-2401', material: 'Steel Frames (Grade A)', qty: '240 units', status: 'In Transit', amount: '₹4.8L', date: 'Dec 10' },
-  { id: 'ORD-2398', material: 'Insulation Panels', qty: '120 sheets', status: 'Delivered', amount: '₹2.1L', date: 'Dec 8' },
-  { id: 'ORD-2395', material: 'Smart Wiring Kit', qty: '15 sets', status: 'Processing', amount: '₹1.8L', date: 'Dec 6' },
-  { id: 'ORD-2392', material: 'Timber Cladding (FSC)', qty: '85 sqm', status: 'Delivered', amount: '₹3.2L', date: 'Dec 3' },
-  { id: 'ORD-2389', material: 'Solar Panel Kit 10kW', qty: '4 units', status: 'Delivered', amount: '₹6.4L', date: 'Nov 28' },
+  { id: 'PO-2024-089', item: 'Triple-Glazed Windows x48', project: 'Villa Serena #47', status: 'delivered', amount: '€24,600', date: 'Oct 28' },
+  { id: 'PO-2024-091', item: 'Solar Panel Kit A+', project: 'Smart Loft #15', status: 'in-transit', amount: '€8,400', date: 'Nov 2' },
+  { id: 'PO-2024-093', item: 'FSC Oak Flooring 240m²', project: 'Casa Nova #32', status: 'processing', amount: '€18,200', date: 'Nov 5' },
+  { id: 'PO-2024-095', item: 'Smart Home Hub Pro x12', project: 'Villa Serena #48', status: 'processing', amount: '€4,800', date: 'Nov 8' },
+  { id: 'PO-2024-097', item: 'Insulation Panels x200', project: 'Micro Pod #22', status: 'delivered', amount: '€12,400', date: 'Oct 15' },
+  { id: 'PO-2024-099', item: 'Cedar Cladding Pack', project: 'Forest Cabin #9', status: 'in-transit', amount: '€6,800', date: 'Nov 1' },
 ];
-
-const statusColor: Record<string, string> = {
-  'In Transit': 'bg-yellow-500/10 text-yellow-400',
-  'Delivered': 'bg-green-500/10 text-green-400',
-  'Processing': 'bg-blue-500/10 text-blue-400',
-};
 
 const paymentSummary = [
-  { label: 'Total Earned (This Month)', val: '₹8.4L' },
-  { label: 'Pending Payment', val: '₹3.2L' },
-  { label: 'Next Payment Date', val: 'Dec 20, 2024' },
+  { label: 'Paid This Month', value: '€48,200' },
+  { label: 'Pending Payment', value: '€31,400' },
+  { label: 'Next Payment', value: 'Nov 15' },
 ];
 
-export default function VendorDashboard() {
+export default function VendorDashboardPage() {
   return (
     <AdminShell>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <h1 className="font-serif text-2xl mb-8">Vendor Portal</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <h1 className="text-ink text-[24px] font-medium mb-6">Vendor Portal</h1>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {stats.map(s => (
-            <div key={s.label} className="glass rounded-2xl p-6">
-              <div className="w-10 h-10 rounded-lg bg-[#C9A96E]/10 flex items-center justify-center mb-3">
-                <s.icon className="w-5 h-5 text-[#C9A96E]" />
+        <div className="grid grid-cols-3 gap-4 mb-8">
+          {summary.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <div key={i} className="card-light p-6">
+                <Icon size={18} className="text-ash mb-3" />
+                <p className="mono-label">{s.label}</p>
+                <p className="text-ink text-[24px] font-medium mt-1">{s.value}</p>
               </div>
-              <p className="text-2xl font-serif text-white">{s.val}</p>
-              <p className="text-white/40 text-sm mt-1">{s.label}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Orders Table */}
-        <div className="glass rounded-2xl p-6 mb-6">
-          <h3 className="font-serif text-lg mb-4">Recent Orders</h3>
+        <div className="card-light p-6 mb-8">
+          <h2 className="text-ink text-[16px] font-medium mb-4">Orders</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="text-white/40 text-left"><th className="pb-3">Order ID</th><th className="pb-3">Material</th><th className="pb-3">Qty</th><th className="pb-3">Status</th><th className="pb-3">Amount</th><th className="pb-3">Date</th></tr></thead>
+              <thead>
+                <tr className="border-b border-canvas">
+                  <th className="text-left py-3 mono-label">PO #</th>
+                  <th className="text-left py-3 mono-label">Item</th>
+                  <th className="text-left py-3 mono-label">Project</th>
+                  <th className="text-left py-3 mono-label">Status</th>
+                  <th className="text-left py-3 mono-label">Amount</th>
+                  <th className="text-left py-3 mono-label">Date</th>
+                </tr>
+              </thead>
               <tbody>
-                {orders.map(o => (
-                  <tr key={o.id} className="border-b border-white/5">
-                    <td className="py-3 text-[#C9A96E] font-mono text-xs">{o.id}</td>
-                    <td className="py-3 text-white/70">{o.material}</td>
-                    <td className="py-3 text-white/50">{o.qty}</td>
-                    <td className="py-3"><span className={`px-2.5 py-1 rounded-full text-xs ${statusColor[o.status]}`}>{o.status}</span></td>
-                    <td className="py-3 text-white/60">{o.amount}</td>
-                    <td className="py-3 text-white/40">{o.date}</td>
+                {orders.map((o, i) => (
+                  <tr key={i} className="border-b border-canvas">
+                    <td className="py-3 text-ink font-mono text-[12px]">{o.id}</td>
+                    <td className="py-3 text-ink text-[13px]">{o.item}</td>
+                    <td className="py-3 text-ash text-[13px]">{o.project}</td>
+                    <td className="py-3">
+                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${o.status === 'delivered' ? 'bg-accent text-ink' : o.status === 'in-transit' ? 'bg-alert text-ink' : 'bg-canvas text-ash'}`}>
+                        {o.status}
+                      </span>
+                    </td>
+                    <td className="py-3 text-ink font-medium">{o.amount}</td>
+                    <td className="py-3 text-fog">{o.date}</td>
                   </tr>
                 ))}
               </tbody>
@@ -70,12 +77,12 @@ export default function VendorDashboard() {
           </div>
         </div>
 
-        {/* Payment Summary */}
-        <div className="grid md:grid-cols-3 gap-4">
-          {paymentSummary.map(p => (
-            <div key={p.label} className="glass rounded-2xl p-6 text-center">
-              <p className="text-white/40 text-sm mb-2">{p.label}</p>
-              <p className="text-white font-serif text-xl">{p.val}</p>
+        <div className="card-light p-6 max-w-md">
+          <h2 className="text-ink text-[16px] font-medium mb-4">Payment Summary</h2>
+          {paymentSummary.map((p, i) => (
+            <div key={i} className="flex items-center justify-between py-3 border-b border-canvas">
+              <span className="text-ash text-[13px]">{p.label}</span>
+              <span className="text-ink text-[14px] font-medium">{p.value}</span>
             </div>
           ))}
         </div>

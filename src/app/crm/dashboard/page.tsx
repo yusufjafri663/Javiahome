@@ -1,81 +1,79 @@
 'use client';
 import { motion } from 'framer-motion';
-import { CheckSquare, Users } from 'lucide-react';
+import { CheckSquare, Clock, ArrowRight } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const pipeline = [
-  { stage: 'New', count: 45, color: 'bg-blue-400' },
-  { stage: 'Contacted', count: 32, color: 'bg-yellow-400' },
-  { stage: 'Qualified', count: 18, color: 'bg-green-400' },
-  { stage: 'Proposal', count: 12, color: 'bg-purple-400' },
-  { stage: 'Negotiation', count: 8, color: 'bg-orange-400' },
-  { stage: 'Won', count: 5, color: 'bg-emerald-400' },
+const columns = [
+  { title: 'New Inquiry', count: 8, leads: [{ name: 'Carlos M.', model: 'Villa Serena', value: '€285K' }, { name: 'Emma S.', model: 'Smart Loft', value: '€210K' }] },
+  { title: 'Consultation', count: 5, leads: [{ name: 'Ahmed R.', model: 'Casa Nova', value: '€380K' }, { name: 'Tom W.', model: 'Forest Cabin', value: '€145K' }] },
+  { title: 'Proposal', count: 4, leads: [{ name: 'Sarah J.', model: 'Villa Serena', value: '€285K' }, { name: 'Maria G.', model: 'Micro Pod', value: '€89K' }] },
+  { title: 'Closed Won', count: 12, leads: [{ name: 'James L.', model: 'Casa Nova', value: '€380K' }, { name: 'Nina P.', model: 'Villa Serena', value: '€285K' }] },
 ];
 
 const tasks = [
-  { text: 'Follow up with Rahul Mehta – Villa inquiry', done: false },
-  { text: 'Send revised proposal to Arjun Patel', done: false },
-  { text: 'Schedule site visit – Priya Sharma', done: true },
-  { text: 'Update CRM notes for Neha Gupta', done: false },
-  { text: 'Prepare presentation for new leads batch', done: true },
+  { text: 'Follow up with Carlos M.', due: 'Today', priority: 'high' },
+  { text: 'Send proposal to Ahmed R.', due: 'Tomorrow', priority: 'high' },
+  { text: 'Schedule site visit - Tom W.', due: 'Thu', priority: 'medium' },
+  { text: 'Contract review - Sarah J.', due: 'Fri', priority: 'low' },
 ];
 
 const hotLeads = [
-  { name: 'Arjun Patel', model: 'Grand Estate', score: 91, budget: '₹1.5-2Cr' },
-  { name: 'Rahul Mehta', model: 'Villa Moderna', score: 85, budget: '₹80-90L' },
-  { name: 'Vikram Singh', model: 'Forest Cabin', score: 78, budget: '₹30-35L' },
-  { name: 'Priya Sharma', model: 'Smart Compact', score: 72, budget: '₹35-40L' },
+  { name: 'Carlos Martinez', score: 92, model: 'Villa Serena', action: 'Follow up call' },
+  { name: 'Ahmed Rahman', score: 88, model: 'Smart Loft', action: 'Send quote' },
+  { name: 'Sarah Johnson', score: 78, model: 'Casa Nova', action: 'Site visit' },
 ];
 
-export default function CRMDashboard() {
+export default function CRMDashboardPage() {
   return (
     <AdminShell>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <h1 className="font-serif text-2xl mb-8">CRM Dashboard</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <h1 className="text-ink text-[24px] font-medium mb-6">CRM Pipeline</h1>
 
-        {/* Pipeline */}
-        <div className="glass rounded-2xl p-6 mb-6">
-          <h3 className="font-serif text-lg mb-4">Sales Pipeline</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {pipeline.map(p => (
-              <div key={p.stage} className="text-center">
-                <div className={`w-12 h-12 rounded-full ${p.color}/20 flex items-center justify-center mx-auto mb-2`}>
-                  <span className="text-white font-serif text-lg">{p.count}</span>
-                </div>
-                <p className="text-white/50 text-xs">{p.stage}</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {columns.map((col, i) => (
+            <div key={i} className="card-light p-4">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-ink text-[13px] font-medium">{col.title}</h3>
+                <span className="w-6 h-6 rounded-full bg-canvas flex items-center justify-center text-[11px] text-ash font-medium">{col.count}</span>
               </div>
-            ))}
-          </div>
+              <div className="space-y-3">
+                {col.leads.map((lead, j) => (
+                  <div key={j} className="bg-canvas rounded-btn p-3">
+                    <p className="text-ink text-[13px] font-medium">{lead.name}</p>
+                    <p className="text-fog text-[11px] mt-0.5">{lead.model} • {lead.value}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
-          {/* Today's Tasks */}
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-serif text-lg mb-4 flex items-center gap-2"><CheckSquare className="w-5 h-5 text-[#C9A96E]" />Today&apos;s Tasks</h3>
+        <div className="grid lg:grid-cols-2 gap-4">
+          <div className="card-light p-6">
+            <h2 className="text-ink text-[16px] font-medium mb-4">Tasks</h2>
             <div className="space-y-3">
               {tasks.map((t, i) => (
-                <div key={i} className="flex items-start gap-3 py-2 border-b border-white/5">
-                  <div className={`w-4 h-4 rounded border mt-0.5 shrink-0 ${t.done ? 'bg-[#C9A96E] border-[#C9A96E]' : 'border-white/20'}`} />
-                  <span className={`text-sm ${t.done ? 'text-white/30 line-through' : 'text-white/70'}`}>{t.text}</span>
+                <div key={i} className="flex items-center gap-3 py-2 border-b border-canvas">
+                  <CheckSquare size={16} className="text-ash" />
+                  <div className="flex-1">
+                    <p className="text-ink text-[13px]">{t.text}</p>
+                  </div>
+                  <span className="mono-label text-[11px]">{t.due}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Hot Leads */}
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-serif text-lg mb-4 flex items-center gap-2"><Users className="w-5 h-5 text-[#C9A96E]" />Hot Leads</h3>
+          <div className="card-light p-6">
+            <h2 className="text-ink text-[16px] font-medium mb-4">Hot Leads</h2>
             <div className="space-y-3">
-              {hotLeads.map(l => (
-                <div key={l.name} className="glass rounded-xl p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-white font-medium text-sm">{l.name}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#C9A96E]/10 text-[#C9A96E] text-xs font-mono">{l.score}</span>
+              {hotLeads.map((l, i) => (
+                <div key={i} className="flex items-center justify-between py-2 border-b border-canvas">
+                  <div>
+                    <p className="text-ink text-[13px] font-medium">{l.name}</p>
+                    <p className="text-fog text-[11px]">{l.model} • Score: {l.score}</p>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-white/40">
-                    <span>{l.model}</span>
-                    <span>{l.budget}</span>
-                  </div>
+                  <span className="text-ash text-[12px]">{l.action}</span>
                 </div>
               ))}
             </div>

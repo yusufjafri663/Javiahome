@@ -1,101 +1,80 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Factory, Zap, CheckCircle, Truck } from 'lucide-react';
+import { Factory, CheckCircle, Truck, Zap } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const stats = [
-  { label: 'Active Lines', val: '5', icon: Factory },
-  { label: 'Units/Week', val: '12', icon: Zap },
-  { label: 'QC Pass Rate', val: '97.2%', icon: CheckCircle },
-  { label: 'Pending Dispatch', val: '3', icon: Truck },
+const production = [
+  { project: 'Villa Serena #47', stage: 'Frame Assembly', progress: 78 },
+  { project: 'Smart Loft #15', stage: 'Electrical', progress: 55 },
+  { project: 'Casa Nova #32', stage: 'Interior Fit', progress: 90 },
+  { project: 'Micro Pod #22', stage: 'Exterior Cladding', progress: 42 },
+  { project: 'Forest Cabin #9', stage: 'Foundation Prep', progress: 15 },
 ];
 
-const lines = [
-  { name: 'Steel Frame Assembly', project: 'Villa Moderna – Mehta', progress: 85 },
-  { name: 'Wall Panel Production', project: 'Smart Compact – Gupta', progress: 62 },
-  { name: 'Roof Module Fabrication', project: 'Forest Cabin – Singh', progress: 45 },
-  { name: 'Electrical Pre-wiring', project: 'Villa Moderna – Mehta', progress: 90 },
-  { name: 'Insulation & Cladding', project: 'Grand Estate – Patel', progress: 30 },
-];
-
-const qcReports = [
-  { module: 'Frame Batch #247', result: 'Pass', date: 'Today', details: 'All welds within tolerance' },
-  { module: 'Panel Batch #189', result: 'Pass', date: 'Today', details: 'Dimensional accuracy confirmed' },
-  { module: 'Roof Unit #62', result: 'Fail', date: 'Yesterday', details: 'Seal integrity issue – rework' },
-  { module: 'Wiring Set #94', result: 'Pass', date: 'Yesterday', details: 'Continuity test passed' },
+const qcChecks = [
+  { item: 'Villa Serena #47 - Frame Integrity', status: 'passed', date: 'Today' },
+  { item: 'Smart Loft #15 - Wiring Test', status: 'pending', date: 'Tomorrow' },
+  { item: 'Casa Nova #32 - Insulation Check', status: 'passed', date: 'Yesterday' },
+  { item: 'Micro Pod #22 - Moisture Barrier', status: 'failed', date: 'Today' },
+  { item: 'Casa Nova #32 - Plumbing Pressure', status: 'passed', date: 'Yesterday' },
 ];
 
 const dispatch = [
-  { project: 'Villa Moderna – Mehta', modules: 8, date: 'Dec 18, 2024' },
-  { project: 'Smart Compact – Gupta', modules: 4, date: 'Dec 22, 2024' },
-  { project: 'Forest Cabin – Singh', modules: 5, date: 'Jan 3, 2025' },
+  { project: 'Casa Nova #32', modules: 6, destination: 'Jávea, Alicante', eta: 'Nov 18' },
+  { project: 'Villa Serena #47', modules: 4, destination: 'Dénia, Alicante', eta: 'Dec 2' },
 ];
 
-export default function FactoryDashboard() {
+export default function FactoryDashboardPage() {
   return (
     <AdminShell>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <h1 className="font-serif text-2xl mb-8">Factory Operations</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <h1 className="text-ink text-[24px] font-medium mb-6">Factory Floor</h1>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {stats.map(s => (
-            <div key={s.label} className="glass rounded-2xl p-6">
-              <div className="w-10 h-10 rounded-lg bg-[#C9A96E]/10 flex items-center justify-center mb-3">
-                <s.icon className="w-5 h-5 text-[#C9A96E]" />
-              </div>
-              <p className="text-2xl font-serif text-white">{s.val}</p>
-              <p className="text-white/40 text-sm mt-1">{s.label}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Production Lines */}
-        <div className="glass rounded-2xl p-6 mb-6">
-          <h3 className="font-serif text-lg mb-4">Production Lines</h3>
+        <div className="card-light p-6 mb-8">
+          <h2 className="text-ink text-[16px] font-medium mb-4">Production Progress</h2>
           <div className="space-y-4">
-            {lines.map(l => (
-              <div key={l.name}>
-                <div className="flex justify-between text-sm mb-1">
-                  <span className="text-white/70">{l.name}</span>
-                  <span className="text-white/40">{l.progress}%</span>
+            {production.map((p, i) => (
+              <div key={i} className="flex items-center gap-4">
+                <div className="w-40">
+                  <p className="text-ink text-[13px] font-medium">{p.project}</p>
+                  <p className="text-fog text-[11px]">{p.stage}</p>
                 </div>
-                <p className="text-white/30 text-xs mb-1.5">{l.project}</p>
-                <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#C9A96E] rounded-full transition-all" style={{ width: `${l.progress}%` }} />
+                <div className="flex-1 h-3 bg-canvas rounded-full overflow-hidden">
+                  <div className="h-full bg-ink rounded-full transition-all" style={{ width: `${p.progress}%` }} />
                 </div>
+                <span className="text-ink text-[13px] font-medium w-12 text-right">{p.progress}%</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
-          {/* QC Reports */}
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-serif text-lg mb-4">QC Reports</h3>
+        <div className="grid lg:grid-cols-2 gap-4">
+          <div className="card-light p-6">
+            <h2 className="text-ink text-[16px] font-medium mb-4">QC Checks</h2>
             <div className="space-y-3">
-              {qcReports.map(q => (
-                <div key={q.module} className="flex items-start justify-between py-2 border-b border-white/5">
-                  <div>
-                    <p className="text-white/70 text-sm">{q.module}</p>
-                    <p className="text-white/30 text-xs">{q.details}</p>
+              {qcChecks.map((qc, i) => (
+                <div key={i} className="flex items-center justify-between py-2 border-b border-canvas">
+                  <div className="flex items-center gap-2">
+                    <span className={`w-2 h-2 rounded-full ${qc.status === 'passed' ? 'bg-accent' : qc.status === 'failed' ? 'bg-alert' : 'bg-canvas'}`} />
+                    <span className="text-ink text-[13px]">{qc.item}</span>
                   </div>
-                  <span className={`px-2.5 py-1 rounded-full text-xs ${q.result === 'Pass' ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'}`}>{q.result}</span>
+                  <span className="mono-label text-[11px]">{qc.date}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Dispatch Schedule */}
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-serif text-lg mb-4">Dispatch Schedule</h3>
+          <div className="card-light p-6">
+            <h2 className="text-ink text-[16px] font-medium mb-4">Dispatch Schedule</h2>
             <div className="space-y-4">
-              {dispatch.map(d => (
-                <div key={d.project} className="glass rounded-xl p-4">
-                  <p className="text-white font-medium text-sm">{d.project}</p>
-                  <div className="flex items-center justify-between text-xs text-white/40 mt-2">
-                    <span>{d.modules} modules</span>
-                    <span>{d.date}</span>
+              {dispatch.map((d, i) => (
+                <div key={i} className="bg-canvas rounded-btn p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-ink text-[13px] font-medium">{d.project}</p>
+                    <Truck size={16} className="text-ash" />
                   </div>
+                  <p className="text-ash text-[12px]">{d.modules} modules → {d.destination}</p>
+                  <p className="mono-label text-[11px] mt-1">ETA: {d.eta}</p>
                 </div>
               ))}
             </div>

@@ -1,27 +1,19 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, Phone, MoreVertical } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const statuses = ['All', 'New', 'Contacted', 'Qualified', 'Proposal', 'Negotiation'];
+const filters = ['All', 'Hot', 'Warm', 'Cold', 'Converted'];
 
 const leads = [
-  { name: 'Rahul Mehta', source: 'Website', model: 'Villa Moderna', budget: '₹80-90L', status: 'New', score: 85 },
-  { name: 'Priya Sharma', source: 'Referral', model: 'Smart Compact', budget: '₹35-40L', status: 'Contacted', score: 72 },
-  { name: 'Arjun Patel', source: 'Google Ads', model: 'Grand Estate', budget: '₹1.5-2Cr', status: 'Qualified', score: 91 },
-  { name: 'Neha Gupta', source: 'Instagram', model: 'Tiny Zen', budget: '₹20-25L', status: 'Proposal', score: 68 },
-  { name: 'Vikram Singh', source: 'Website', model: 'Forest Cabin', budget: '₹30-35L', status: 'Negotiation', score: 78 },
-  { name: 'Anita Desai', source: 'WhatsApp', model: 'Urban Pod', budget: '₹15-20L', status: 'New', score: 55 },
+  { name: 'Carlos Martinez', email: 'carlos@example.com', model: 'Villa Serena', score: 92, status: 'Hot', source: 'Website', date: '2 hours ago' },
+  { name: 'Sarah Johnson', email: 'sarah@example.com', model: 'Casa Nova', score: 78, status: 'Warm', source: 'Referral', date: '5 hours ago' },
+  { name: 'Ahmed Rahman', email: 'ahmed@example.com', model: 'Smart Loft', score: 88, status: 'Hot', source: 'Google Ads', date: '1 day ago' },
+  { name: 'Lisa Kim', email: 'lisa@example.com', model: 'Micro Pod', score: 45, status: 'Cold', source: 'Instagram', date: '2 days ago' },
+  { name: 'Tom Wilson', email: 'tom@example.com', model: 'Forest Cabin', score: 65, status: 'Warm', source: 'Website', date: '3 days ago' },
+  { name: 'Maria Garcia', email: 'maria@example.com', model: 'Villa Serena', score: 95, status: 'Converted', source: 'Referral', date: '4 days ago' },
+  { name: 'James Lee', email: 'james@example.com', model: 'Tiny Escape', score: 55, status: 'Cold', source: 'Facebook', date: '5 days ago' },
 ];
-
-const statusColor: Record<string, string> = {
-  New: 'bg-blue-500/10 text-blue-400',
-  Contacted: 'bg-yellow-500/10 text-yellow-400',
-  Qualified: 'bg-green-500/10 text-green-400',
-  Proposal: 'bg-purple-500/10 text-purple-400',
-  Negotiation: 'bg-orange-500/10 text-orange-400',
-};
 
 export default function LeadsPage() {
   const [active, setActive] = useState('All');
@@ -29,49 +21,56 @@ export default function LeadsPage() {
 
   return (
     <AdminShell>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <h1 className="font-serif text-2xl mb-8">Lead Management</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <h1 className="text-ink text-[24px] font-medium mb-6">Lead Management</h1>
 
         <div className="flex flex-wrap gap-2 mb-6">
-          {statuses.map(s => (
-            <button key={s} onClick={() => setActive(s)} className={`px-4 py-2 rounded-full text-sm transition-all ${active === s ? 'bg-[#C9A96E] text-black font-medium' : 'bg-white/5 text-white/60 hover:bg-white/10'}`}>
-              {s}
+          {filters.map((f) => (
+            <button key={f} onClick={() => setActive(f)} className={`px-4 py-2 rounded-full text-[13px] font-medium transition-colors ${active === f ? 'bg-ink text-paper' : 'bg-paper text-ash border border-canvas hover:text-ink'}`}>
+              {f}
             </button>
           ))}
         </div>
 
-        <div className="glass rounded-2xl p-6">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead><tr className="text-white/40 text-left"><th className="pb-3">Name</th><th className="pb-3">Source</th><th className="pb-3">Model</th><th className="pb-3">Budget</th><th className="pb-3">Status</th><th className="pb-3">Score</th><th className="pb-3">Actions</th></tr></thead>
-              <tbody>
-                {filtered.map(l => (
-                  <tr key={l.name} className="border-b border-white/5">
-                    <td className="py-3 text-white font-medium">{l.name}</td>
-                    <td className="py-3 text-white/60">{l.source}</td>
-                    <td className="py-3 text-white/60">{l.model}</td>
-                    <td className="py-3 text-white/60">{l.budget}</td>
-                    <td className="py-3"><span className={`px-2.5 py-1 rounded-full text-xs ${statusColor[l.status]}`}>{l.status}</span></td>
-                    <td className="py-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-16 h-1.5 bg-white/10 rounded-full overflow-hidden">
-                          <div className="h-full bg-[#C9A96E] rounded-full" style={{ width: `${l.score}%` }} />
-                        </div>
-                        <span className="text-white/40 text-xs">{l.score}</span>
+        <div className="card-light p-6">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-canvas">
+                <th className="text-left py-3 mono-label">Name</th>
+                <th className="text-left py-3 mono-label">Model</th>
+                <th className="text-left py-3 mono-label">Score</th>
+                <th className="text-left py-3 mono-label">Status</th>
+                <th className="text-left py-3 mono-label">Source</th>
+                <th className="text-left py-3 mono-label">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((lead, i) => (
+                <tr key={i} className="border-b border-canvas">
+                  <td className="py-3">
+                    <p className="text-ink font-medium">{lead.name}</p>
+                    <p className="text-fog text-[12px]">{lead.email}</p>
+                  </td>
+                  <td className="py-3 text-ash">{lead.model}</td>
+                  <td className="py-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-16 h-2 bg-canvas rounded-full overflow-hidden">
+                        <div className="h-full bg-ink rounded-full" style={{ width: `${lead.score}%` }} />
                       </div>
-                    </td>
-                    <td className="py-3">
-                      <div className="flex items-center gap-1">
-                        <button className="p-1.5 rounded-lg hover:bg-white/5"><Eye className="w-4 h-4 text-white/40" /></button>
-                        <button className="p-1.5 rounded-lg hover:bg-white/5"><Phone className="w-4 h-4 text-white/40" /></button>
-                        <button className="p-1.5 rounded-lg hover:bg-white/5"><MoreVertical className="w-4 h-4 text-white/40" /></button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      <span className="text-ink text-[12px] font-medium">{lead.score}</span>
+                    </div>
+                  </td>
+                  <td className="py-3">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${lead.status === 'Hot' ? 'bg-accent text-ink' : lead.status === 'Warm' ? 'bg-alert text-ink' : lead.status === 'Converted' ? 'bg-ink text-paper' : 'bg-canvas text-ash'}`}>
+                      {lead.status}
+                    </span>
+                  </td>
+                  <td className="py-3 text-ash">{lead.source}</td>
+                  <td className="py-3 text-fog">{lead.date}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </motion.div>
     </AdminShell>

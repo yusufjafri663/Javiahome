@@ -1,89 +1,77 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Search, Globe, Zap, Target, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { Globe, CheckCircle, TrendingUp } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 
-const stats = [
-  { label: 'SEO Score', val: '87', icon: Target },
-  { label: 'Indexed Pages', val: '24/24', icon: Globe },
-  { label: 'Page Speed', val: '92', icon: Zap },
-  { label: 'Keywords Ranked', val: '142', icon: Search },
-];
-
-const pageHealth = [
-  { page: 'Homepage', score: 95, issues: 0 },
-  { page: 'Models Catalog', score: 91, issues: 1 },
-  { page: 'Villa Moderna', score: 88, issues: 2 },
-  { page: 'About Us', score: 86, issues: 2 },
-  { page: 'Blog Index', score: 82, issues: 3 },
-  { page: 'Contact', score: 79, issues: 4 },
+const pages = [
+  { url: '/', title: 'Homepage', score: 94, status: 'healthy' },
+  { url: '/models', title: 'Models', score: 88, status: 'healthy' },
+  { url: '/about', title: 'About', score: 82, status: 'healthy' },
+  { url: '/blog', title: 'Blog', score: 72, status: 'warning' },
+  { url: '/contact', title: 'Contact', score: 68, status: 'warning' },
+  { url: '/faq', title: 'FAQ', score: 91, status: 'healthy' },
 ];
 
 const keywords = [
-  { keyword: 'modular homes india', position: 3, change: 2, up: true },
-  { keyword: 'luxury prefab homes', position: 5, change: 1, up: true },
-  { keyword: 'factory built homes bangalore', position: 2, change: 0, up: true },
-  { keyword: 'sustainable modular construction', position: 8, change: -2, up: false },
-  { keyword: 'modern prefab villas', position: 6, change: 3, up: true },
-  { keyword: 'modular home prices india', position: 11, change: -1, up: false },
+  { keyword: 'modular homes spain', position: 3, volume: '2.4K', change: '+2' },
+  { keyword: 'prefab homes javea', position: 1, volume: '890', change: '—' },
+  { keyword: 'precision engineered homes', position: 5, volume: '1.2K', change: '+1' },
+  { keyword: 'smart modular homes', position: 8, volume: '3.1K', change: '+3' },
+  { keyword: 'factory built homes europe', position: 12, volume: '1.8K', change: '-1' },
+  { keyword: 'sustainable prefab housing', position: 6, volume: '2.0K', change: '+4' },
 ];
 
 export default function SEOPage() {
   return (
     <AdminShell>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <h1 className="font-serif text-2xl mb-8">SEO Management</h1>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <h1 className="text-ink text-[24px] font-medium mb-6">SEO Dashboard</h1>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {stats.map(s => (
-            <div key={s.label} className="glass rounded-2xl p-6">
-              <div className="w-10 h-10 rounded-lg bg-[#C9A96E]/10 flex items-center justify-center mb-3">
-                <s.icon className="w-5 h-5 text-[#C9A96E]" />
-              </div>
-              <p className="text-2xl font-serif text-white">{s.val}</p>
-              <p className="text-white/40 text-sm mt-1">{s.label}</p>
-            </div>
-          ))}
+        <div className="card-light p-8 mb-8 flex items-center gap-6">
+          <div className="w-20 h-20 rounded-full border-4 border-accent flex items-center justify-center">
+            <span className="text-ink text-[24px] font-medium">86</span>
+          </div>
+          <div>
+            <p className="text-ink text-[18px] font-medium">Overall SEO Score</p>
+            <p className="text-ash text-[14px] mt-1">Good performance. 3 pages need attention.</p>
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
-          {/* Page Health */}
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-serif text-lg mb-4">Page Health</h3>
+        <div className="grid lg:grid-cols-2 gap-4 mb-8">
+          <div className="card-light p-6">
+            <h2 className="text-ink text-[16px] font-medium mb-4">Page Health</h2>
             <div className="space-y-3">
-              {pageHealth.map(p => (
-                <div key={p.page} className="flex items-center justify-between py-2 border-b border-white/5">
-                  <span className="text-white/70 text-sm">{p.page}</span>
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-12 h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div className={`h-full rounded-full ${p.score >= 90 ? 'bg-green-400' : p.score >= 80 ? 'bg-yellow-400' : 'bg-red-400'}`} style={{ width: `${p.score}%` }} />
-                      </div>
-                      <span className="text-white/40 text-xs w-6">{p.score}</span>
-                    </div>
-                    {p.issues > 0 && <span className="px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 text-xs">{p.issues}</span>}
+              {pages.map((p, i) => (
+                <div key={i} className="flex items-center justify-between py-2 border-b border-canvas">
+                  <div className="flex items-center gap-2">
+                    <span className={`w-2 h-2 rounded-full ${p.status === 'healthy' ? 'bg-accent' : 'bg-alert'}`} />
+                    <span className="text-ink text-[13px] font-medium">{p.title}</span>
+                    <span className="text-fog text-[12px]">{p.url}</span>
                   </div>
+                  <span className="text-ink text-[13px] font-medium">{p.score}/100</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Keyword Rankings */}
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-serif text-lg mb-4">Keyword Rankings</h3>
+          <div className="card-light p-6">
+            <h2 className="text-ink text-[16px] font-medium mb-4">Keyword Rankings</h2>
             <table className="w-full text-sm">
-              <thead><tr className="text-white/40 text-left"><th className="pb-3">Keyword</th><th className="pb-3">Position</th><th className="pb-3">Change</th></tr></thead>
+              <thead>
+                <tr className="border-b border-canvas">
+                  <th className="text-left py-2 mono-label">Keyword</th>
+                  <th className="text-left py-2 mono-label">Pos</th>
+                  <th className="text-left py-2 mono-label">Vol</th>
+                  <th className="text-left py-2 mono-label">Δ</th>
+                </tr>
+              </thead>
               <tbody>
-                {keywords.map(k => (
-                  <tr key={k.keyword} className="border-b border-white/5">
-                    <td className="py-2.5 text-white/70">{k.keyword}</td>
-                    <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-white/5 text-white text-xs font-mono">#{k.position}</span></td>
-                    <td className="py-2.5">
-                      <span className={`flex items-center gap-1 text-xs ${k.up ? 'text-green-400' : 'text-red-400'}`}>
-                        {k.up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                        {Math.abs(k.change)}
-                      </span>
-                    </td>
+                {keywords.map((kw, i) => (
+                  <tr key={i} className="border-b border-canvas">
+                    <td className="py-2 text-ink text-[13px]">{kw.keyword}</td>
+                    <td className="py-2 text-ink font-medium">{kw.position}</td>
+                    <td className="py-2 text-ash">{kw.volume}</td>
+                    <td className={`py-2 text-[12px] font-medium ${kw.change.startsWith('+') ? 'text-ink' : kw.change.startsWith('-') ? 'text-fog' : 'text-ash'}`}>{kw.change}</td>
                   </tr>
                 ))}
               </tbody>

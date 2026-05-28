@@ -1,60 +1,80 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Quote } from 'lucide-react';
+import { Target, Globe, Users } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 const visionStats = [
-  { val: '1000+', label: 'Homes by 2030' },
-  { val: '15', label: 'States Target' },
-  { val: 'Net Zero', label: 'Carbon Goal' },
+  { value: '1000+', label: 'Homes by 2030' },
+  { value: '15', label: 'Countries Target' },
+  { value: '€500M', label: 'Revenue Goal' },
+  { value: '0', label: 'Carbon Footprint Goal' },
 ];
 
 export default function FounderPage() {
   return (
-    <div className="min-h-screen bg-[#080810] text-white">
+    <>
       <Navbar />
-      <section className="pt-32 pb-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#C9A96E] to-[#8B6D3F] flex items-center justify-center mb-8">
-                <span className="text-white font-serif text-5xl">Y</span>
-              </div>
-              <p className="text-[#C9A96E] text-sm uppercase tracking-[0.3em] mb-2">Founder & CEO</p>
-              <h1 className="font-serif text-4xl md:text-5xl mb-2">Yusuf</h1>
-              <p className="text-white/40 mb-8">Visionary Entrepreneur & Construction Innovator</p>
-              <div className="space-y-4 text-white/60 leading-relaxed">
-                <p>With over 15 years of experience in construction and architecture, Yusuf recognized that the traditional building industry was fundamentally broken—too slow, too wasteful, and too unpredictable for modern families.</p>
-                <p>His journey began with a radical question: what if we could build homes with the same precision and efficiency as manufacturing luxury automobiles? This led to the founding of Javea Home, where factory-controlled environments produce components with millimeter accuracy.</p>
-                <p>Under his leadership, Javea Home has delivered over 200 homes across India, pioneering a construction methodology that is 60% faster, produces 90% less waste, and maintains quality standards that exceed traditional builds.</p>
-              </div>
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="space-y-8">
-              <div className="glass rounded-2xl p-8 border-l-4 border-[#C9A96E]">
-                <Quote className="w-8 h-8 text-[#C9A96E] mb-4" />
-                <p className="text-white/70 text-lg italic leading-relaxed">&ldquo;I believe every family deserves a home that is not just a shelter, but a precision-engineered sanctuary that enhances their life, respects our planet, and appreciates in value for generations.&rdquo;</p>
-                <p className="text-[#C9A96E] mt-4 font-medium">— Yusuf, Founder</p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-2xl mb-6">Vision 2030</h3>
-                <p className="text-white/50 mb-6">Our roadmap to becoming India&apos;s largest sustainable modular home builder.</p>
-                <div className="grid gap-4">
-                  {visionStats.map(s => (
-                    <div key={s.label} className="glass rounded-xl p-5 flex items-center justify-between">
-                      <span className="text-white/60 text-sm">{s.label}</span>
-                      <span className="text-[#C9A96E] font-serif text-xl">{s.val}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+      <main className="pt-[72px]">
+        <section className="py-24 bg-canvas">
+          <div className="max-w-7xl mx-auto px-6">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+              <p className="mono-label mb-4">Leadership</p>
+              <h1 className="display-text text-[48px] md:text-[80px] text-ink">THE FOUNDER</h1>
             </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section className="py-24 bg-paper">
+          <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start gap-16">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="shrink-0">
+              <div className="w-[180px] h-[180px] rounded-full bg-ink flex items-center justify-center">
+                <span className="display-text text-[72px] text-paper">Y</span>
+              </div>
+              <h2 className="display-text text-[36px] text-ink mt-6">YUSUF</h2>
+              <p className="mono-label mt-1">Founder & CEO</p>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="flex-1">
+              <p className="text-ash text-[16px] leading-[1.6] mb-6">
+                With a background spanning architecture, technology, and sustainable development, Yusuf founded Javea Home with a singular vision: to make precision-engineered housing accessible to everyone.
+              </p>
+              <p className="text-ash text-[16px] leading-[1.6] mb-6">
+                After witnessing the inefficiencies of traditional construction across three continents, he assembled a world-class team of engineers, architects, and manufacturing experts to reimagine how homes are built.
+              </p>
+              <p className="text-ash text-[16px] leading-[1.6]">
+                His approach combines automotive manufacturing principles with biophilic design philosophy — creating homes that are both technically perfect and deeply human in their livability.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="py-24 bg-canvas">
+          <div className="max-w-7xl mx-auto px-6">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-accent rounded-card p-10 md:p-16">
+              <p className="mono-label mb-4 text-ink">Founder&apos;s Note</p>
+              <p className="text-ink text-[20px] md:text-[24px] leading-[1.4] font-medium max-w-[700px]">
+                &ldquo;We are not disrupting construction — we are replacing it with something fundamentally better. A home should be as precisely engineered as an aircraft, yet feel as warm as a grandmother&apos;s kitchen.&rdquo;
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="py-24 bg-paper">
+          <div className="max-w-7xl mx-auto px-6">
+            <p className="mono-label mb-4">Vision 2030</p>
+            <h2 className="display-text text-[48px] md:text-[64px] text-ink mb-16">WHERE WE ARE HEADING</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {visionStats.map((s, i) => (
+                <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }} className="text-center">
+                  <p className="display-text text-[48px] text-ink">{s.value}</p>
+                  <p className="mono-label mt-2">{s.label}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
